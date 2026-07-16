@@ -6,6 +6,7 @@ import {
   developLinks,
   supportLinks,
 } from '../data/navLinks';
+import { YEARS_ACTIVE } from '../data/project';
 
 const year = new Date().getFullYear();
 ---
@@ -20,7 +21,7 @@ const year = new Date().getFullYear();
         </a>
         <p class="footer-mission">
           Enterprise software built on freedom. 100% open source, community
-          governed, for 11+ years.
+          governed, for {YEARS_ACTIVE}+ years.
         </p>
         <a href="/download" class="btn btn-primary footer-cta">Get iDempiere &rarr;</a>
       </div>

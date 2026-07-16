@@ -11,6 +11,21 @@ const contributors = await getTopContributors(15);
 // nothing to show, so the section drops to a single column rather than
 // rendering an empty half.
 const hasPeople = contributors.length > 0;
+
+// Split a stat value like '11+' into the integer the count-up animates and the
+// suffix it must preserve. Deliberately strict: anything that is not <digits>
+// optionally followed by + or % (e.g. '40,000+') yields count: null and renders
+// static. The animation is an enhancement and must never misrepresent the value.
+const STAT_VALUE = /^(\d+)([+%]?)$/;
+
+const stats = TRUST_STATS.map((stat) => {
+  const parts = STAT_VALUE.exec(stat.value);
+  return {
+    ...stat,
+    count: parts ? Number(parts[1]) : null,
+    suffix: parts ? parts[2] : '',
+  };
+});
 ---
 
 <section class="tc" aria-labelledby="tc-heading">
@@ -36,10 +51,17 @@ const hasPeople = contributors.length > 0;
 
       <div class="tc-col">
         <dl class="tc-stats">
-          {TRUST_STATS.map((stat) => (
+          {stats.map((stat) => (
             <div class="tc-stat">
               <dt class="tc-stat-label">{stat.label}</dt>
-              <dd class="tc-stat-value">{stat.value}</dd>
+              <dd class="tc-stat-value">
+                {stat.count === null ? stat.value : (
+                  <>
+                    <span class="sr-only">{stat.value}</span>
+                    <span aria-hidden="true"><span class="tc-stat-count" style={`--digits:${String(stat.count).length}`}>{stat.count}</span>{stat.suffix}</span>
+                  </>
+                )}
+              </dd>
               <p class="tc-stat-sublabel">{stat.sublabel}</p>
             </div>
           ))}
@@ -228,6 +250,17 @@ const hasPeople = contributors.length > 0;
     line-height: 1;
     color: var(--color-primary);
     margin: 0;
+  }
+
+  /* Holds the digits the count-up animates, so the +/% beside them never moves.
+     Cabinet Grotesk ships no tabular-figure feature, but its digits are already
+     uniform width: the wobble comes from kerning pairs ("11" is 2.8px narrower
+     than "10"). Killing kerning fixes that; reserving --digits worth of width
+     absorbs the 1-to-2 digit jump on the way up from 0. */
+  .tc-stat-count {
+    display: inline-block;
+    font-kerning: none;
+    min-width: calc(var(--digits, 1) * 1ch);
   }
 
   .tc-stat-label {
@@ -426,3 +459,61 @@ const hasPeople = contributors.length > 0;
     }
   }
 </style>
+
+<script>
+  // ─── Stat count-up ─────────────────────────────────────────────────
+  // Enhancement only. The real value is server-rendered, so with no JS, with
+  // reduced motion, or for a stat already on screen at load, the correct
+  // number is already in the DOM and we leave it untouched. The accessible
+  // value lives in a sibling .sr-only span, so the node mutated here is
+  // aria-hidden and never announced mid-count.
+  const DURATION = 1000;
+
+  // easeOutCubic — decelerates into the final value. Never exceeds 1, so the
+  // count cannot overshoot and tick back down.
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+  function countUp(el: HTMLElement, target: number) {
+    const start = performance.now();
+
+    function frame(now: number) {
+      const progress = Math.min((now - start) / DURATION, 1);
+      el.textContent = String(Math.round(easeOut(progress) * target));
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reducedMotion) {
+    const targets = new WeakMap<Element, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          observer.unobserve(el); // fire once per element, never re-run
+          countUp(el, targets.get(el)!);
+        }
+      },
+      { threshold: 1 }
+    );
+
+    for (const el of document.querySelectorAll<HTMLElement>('.tc-stat-count')) {
+      const target = Number(el.textContent);
+
+      // Skip unless we are certain we will animate: an unreadable value, or one
+      // already on screen (tall viewport, deep link) that would visibly flash
+      // back to 0 before the observer ever fires.
+      if (!Number.isFinite(target) || target <= 0) continue;
+      if (el.getBoundingClientRect().top < window.innerHeight) continue;
+
+      targets.set(el, target);
+      el.textContent = '0';
+      observer.observe(el);
+    }
+  }
+</script>

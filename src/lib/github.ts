@@ -15,7 +15,7 @@ export interface Contributor {
 }
 
 const FALLBACK: RepoStats = {
-  latestRelease: 'v10.0',
+  latestRelease: 'v13.0',
   stars: 186,
   forks: 168,
   contributors: 100,

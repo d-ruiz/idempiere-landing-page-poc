@@ -1,8 +1,9 @@
 ---
 import { getRepoStats } from '../lib/github';
+import { YEARS_ACTIVE } from '../data/project';
 
 const stats = await getRepoStats();
-const version = stats.latestRelease ?? 'v10.0';
+const version = stats.latestRelease ?? 'v13.0';
 const contributors = stats.contributors ?? 100;
 ---
 
@@ -29,10 +30,10 @@ const contributors = stats.contributors ?? 100;
         <a href="/community/get-involved" class="btn btn-ghost">Explore the Community</a>
       </div>
 
-      <div class="hero-badge" aria-label={`iDempiere ${version}, 11 or more years active, ${contributors} or more contributors`}>
+      <div class="hero-badge" aria-label={`iDempiere ${version}, ${YEARS_ACTIVE} or more years active, ${contributors} or more contributors`}>
         <span class="hero-badge-chip">{version}</span>
         <span class="hero-badge-sep" aria-hidden="true">&middot;</span>
-        <span>11+ years active</span>
+        <span>{YEARS_ACTIVE}+ years active</span>
         <span class="hero-badge-sep" aria-hidden="true">&middot;</span>
         <span>{contributors}+ contributors</span>
         <span class="hero-badge-sep" aria-hidden="true">&middot;</span>

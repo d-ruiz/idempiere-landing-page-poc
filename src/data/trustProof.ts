@@ -1,3 +1,5 @@
+import { YEARS_ACTIVE } from './project';
+
 export interface TrustStat {
   id: string;
   value: string;
@@ -17,7 +19,8 @@ export interface Organization {
 export const TRUST_STATS: TrustStat[] = [
   {
     id: 'years-active',
-    value: '11+',
+    // Derived from the founding year, not the survey, so it never goes stale.
+    value: `${YEARS_ACTIVE}+`,
     label: 'Years active',
     sublabel: 'Continuously developed since the OSGi rewrite',
   },
