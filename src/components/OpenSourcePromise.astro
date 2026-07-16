@@ -1,0 +1,127 @@
+---
+const promises = [
+  {
+    title: '100% open source. Always.',
+    desc: 'The full source is public under the GPL v2. Nothing is held back for a paid edition.',
+    href: 'https://github.com/idempiere/idempiere/blob/master/LICENSE.md',
+    linkLabel: 'Read the license',
+  },
+  {
+    title: 'No premium tier. No paid plugins in the core.',
+    desc: 'What you get from the project is what everyone gets. No bait-and-switch, no feature gate.',
+  },
+  {
+    title: 'Community governed.',
+    desc: 'No single company controls the roadmap. Decisions are made in the open, by the people who show up.',
+    href: '/community/governance',
+    linkLabel: 'Read how decisions get made',
+  },
+];
+---
+
+<section class="promise" aria-labelledby="promise-heading">
+  <div class="promise-inner">
+
+    <h2 id="promise-heading" class="promise-h2">The open source promise</h2>
+
+    <ol class="promise-list">
+      {promises.map((p, i) => (
+        <li class="promise-item">
+          <span class="promise-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="promise-content">
+            <h3 class="promise-title">{p.title}</h3>
+            <p class="promise-desc">{p.desc}</p>
+            {p.href && (
+              <a
+                href={p.href}
+                class="promise-link"
+                target={p.href.startsWith('http') ? '_blank' : undefined}
+                rel={p.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                {p.linkLabel} &rarr;
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+  </div>
+</section>
+
+<style>
+  .promise {
+    background: var(--color-surface);
+    padding: clamp(var(--space-16), 8vw, var(--space-24)) var(--space-6);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .promise-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .promise-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--color-text);
+    margin: 0 0 var(--space-12) 0;
+  }
+
+  .promise-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .promise-item {
+    display: flex;
+    gap: var(--space-6);
+    padding: var(--space-8) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .promise-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .promise-number {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text-faint);
+  }
+
+  .promise-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .promise-desc {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 60ch;
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .promise-link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 600px) {
+    .promise-item {
+      gap: var(--space-4);
+    }
+  }
+</style>

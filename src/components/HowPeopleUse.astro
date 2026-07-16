@@ -1,0 +1,195 @@
+---
+const erpFeatures = [
+  'General ledger, accounts receivable and payable, multi-currency',
+  'CRM: sales pipeline, opportunities, service requests',
+  'Supply chain: inventory, purchasing, MRP',
+  'Manufacturing: bill of materials, work orders',
+  'Human resources: payroll, leave, org structure',
+  'Web store and point of sale',
+];
+
+const platformFeatures = [
+  'OSGi plugin architecture: extend without forking core',
+  'Model-driven UI generation from your data dictionary',
+  'REST API and webhooks for integration',
+  'Multi-tenant and multi-organization by design',
+  'Bring your own business logic in Java or JavaScript',
+  'Hot-deploy plugins without downtime',
+];
+---
+
+<section class="usage" aria-labelledby="usage-heading">
+  <div class="usage-inner">
+
+    <p class="usage-eyebrow" aria-hidden="true">
+      <span class="usage-eyebrow-dot"></span>
+      Two ways to run iDempiere
+    </p>
+
+    <h2 id="usage-heading" class="usage-h2">Built for both</h2>
+
+    <p class="usage-body">
+      Some teams install iDempiere and run their business on it the same
+      week. Others use it as the foundation for something entirely their
+      own. Both are first-class.
+    </p>
+
+    <div class="usage-grid">
+
+      <article class="usage-card">
+        <span class="badge badge-primary usage-card-badge">Out of the box</span>
+        <h3 class="usage-card-title">As an ERP system</h3>
+        <p class="usage-card-desc">
+          A full-featured ERP, CRM, and SCM system. Production-proven and
+          audit-ready, with no assembly required.
+        </p>
+        <ul class="usage-card-list" role="list">
+          {erpFeatures.map((f) => <li>{f}</li>)}
+        </ul>
+        <a href="/about/solutions" class="usage-card-link">See ERP solutions &rarr;</a>
+      </article>
+
+      <article class="usage-card">
+        <span class="badge badge-neutral usage-card-badge">Build on it</span>
+        <h3 class="usage-card-title">As a development platform</h3>
+        <p class="usage-card-desc">
+          A low-code enterprise application framework. Use the OSGi core
+          and build the software your business actually needs.
+        </p>
+        <ul class="usage-card-list" role="list">
+          {platformFeatures.map((f) => <li>{f}</li>)}
+        </ul>
+        <a href="/develop/guide" class="usage-card-link">Read the developer guide &rarr;</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .usage {
+    background: var(--color-surface);
+    padding: clamp(var(--space-16), 8vw, var(--space-24)) var(--space-6);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .usage-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .usage-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .usage-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .usage-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--color-text);
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .usage-body {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 68ch;
+    margin: 0 0 var(--space-12) 0;
+  }
+
+  .usage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .usage-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: var(--space-8);
+  }
+
+  .usage-card-badge {
+    align-self: flex-start;
+    margin-bottom: var(--space-4);
+  }
+
+  .usage-card-title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .usage-card-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin: 0 0 var(--space-6) 0;
+  }
+
+  .usage-card-list {
+    list-style: none;
+    margin: 0 0 var(--space-6) 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex: 1;
+  }
+
+  .usage-card-list li {
+    position: relative;
+    padding-left: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    line-height: 1.5;
+  }
+
+  .usage-card-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+
+  .usage-card-link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 900px) {
+    .usage-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

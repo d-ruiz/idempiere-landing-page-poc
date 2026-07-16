@@ -1,0 +1,831 @@
+---
+import {
+  aboutWhy,
+  aboutExplore,
+  communityLinks,
+  developLinks,
+  supportLinks,
+} from '../data/navLinks';
+---
+
+<header class="nav-header" role="banner">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <a href="/" class="nav-logo" aria-label="iDempiere home">
+      <img src="/logo.svg" alt="iDempiere" width="84" height="32" />
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="nav-links" aria-label="Main navigation">
+      <ul class="nav-list" role="list">
+
+        <!-- About -->
+        <li class="nav-item">
+          <button
+            class="nav-trigger"
+            aria-expanded="false"
+            aria-controls="panel-about"
+            id="trigger-about"
+          >
+            About
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- About mega-panel -->
+          <div class="nav-panel nav-panel--about" id="panel-about" role="region" aria-labelledby="trigger-about">
+            <div class="nav-panel-body">
+              <div class="nav-panel-col">
+                <p class="nav-panel-heading">Why iDempiere</p>
+                <ul class="nav-panel-list" role="list">
+                  {aboutWhy.map((item) => (
+                    <li class="nav-panel-item">
+                      <a href={item.href}>
+                        <span class="nav-panel-item-label">{item.label}</span>
+                        <span class="nav-panel-item-desc">{item.desc}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="nav-panel-col nav-panel-col--explore">
+                <p class="nav-panel-heading">Explore</p>
+                <ul class="nav-panel-list" role="list">
+                  {aboutExplore.map((item) => (
+                    <li class="nav-panel-item">
+                      <a href={item.href}>
+                        <span class="nav-panel-item-label">{item.label}</span>
+                        <span class="nav-panel-item-desc">{item.desc}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="nav-panel-footer">
+              <p>Used as a full ERP out of the box. Or as a foundation to build your own enterprise apps.</p>
+            </div>
+          </div>
+        </li>
+
+        <!-- Community -->
+        <li class="nav-item">
+          <button
+            class="nav-trigger"
+            aria-expanded="false"
+            aria-controls="panel-community"
+            id="trigger-community"
+          >
+            Community
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="nav-panel" id="panel-community" role="region" aria-labelledby="trigger-community">
+            <ul class="nav-panel-list nav-panel-list--simple" role="list">
+              {communityLinks.map((item) => (
+                <li class="nav-panel-item">
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+
+        <!-- Develop -->
+        <li class="nav-item">
+          <button
+            class="nav-trigger"
+            aria-expanded="false"
+            aria-controls="panel-develop"
+            id="trigger-develop"
+          >
+            Develop
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="nav-panel" id="panel-develop" role="region" aria-labelledby="trigger-develop">
+            <ul class="nav-panel-list nav-panel-list--simple" role="list">
+              {developLinks.map((item) => (
+                <li class="nav-panel-item">
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+
+        <!-- Support -->
+        <li class="nav-item">
+          <button
+            class="nav-trigger"
+            aria-expanded="false"
+            aria-controls="panel-support"
+            id="trigger-support"
+          >
+            Support
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="nav-panel" id="panel-support" role="region" aria-labelledby="trigger-support">
+            <ul class="nav-panel-list nav-panel-list--simple" role="list">
+              {supportLinks.map((item) => (
+                <li class="nav-panel-item">
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+
+        <!-- Blog -->
+        <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Desktop CTA + Mobile hamburger -->
+    <div class="nav-actions">
+      <a href="/download" class="btn btn-primary nav-cta">Get iDempiere &rarr;</a>
+      <button
+        class="nav-hamburger"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Open navigation menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h14M3 10h14M3 14h14"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- Mobile: backdrop overlay -->
+<div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+<!-- Mobile: full-screen drawer -->
+<div
+  class="nav-drawer"
+  id="mobile-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Navigation"
+  aria-hidden="true"
+>
+  <div class="nav-drawer-header">
+    <a href="/" class="nav-logo" aria-label="iDempiere home">
+      <img src="/logo.svg" alt="iDempiere" width="84" height="32" />
+    </a>
+    <button class="nav-drawer-close" aria-label="Close navigation menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15"/>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="nav-drawer-body" aria-label="Mobile navigation">
+
+    <!-- About accordion -->
+    <div class="nav-accordion">
+      <button class="nav-accordion-trigger" aria-expanded="false" aria-controls="acc-about">
+        About
+        <svg class="nav-chevron" width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="nav-accordion-content" id="acc-about" hidden>
+        <p class="nav-accordion-group-label">Why iDempiere</p>
+        {aboutWhy.map((item) => (
+          <a href={item.href} class="nav-accordion-link">{item.label}</a>
+        ))}
+        <p class="nav-accordion-group-label" style="margin-top: 12px;">Explore</p>
+        {aboutExplore.map((item) => (
+          <a href={item.href} class="nav-accordion-link">{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Community accordion -->
+    <div class="nav-accordion">
+      <button class="nav-accordion-trigger" aria-expanded="false" aria-controls="acc-community">
+        Community
+        <svg class="nav-chevron" width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="nav-accordion-content" id="acc-community" hidden>
+        {communityLinks.map((item) => (
+          <a href={item.href} class="nav-accordion-link">{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Develop accordion -->
+    <div class="nav-accordion">
+      <button class="nav-accordion-trigger" aria-expanded="false" aria-controls="acc-develop">
+        Develop
+        <svg class="nav-chevron" width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="nav-accordion-content" id="acc-develop" hidden>
+        {developLinks.map((item) => (
+          <a href={item.href} class="nav-accordion-link">{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Support accordion -->
+    <div class="nav-accordion">
+      <button class="nav-accordion-trigger" aria-expanded="false" aria-controls="acc-support">
+        Support
+        <svg class="nav-chevron" width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="nav-accordion-content" id="acc-support" hidden>
+        {supportLinks.map((item) => (
+          <a href={item.href} class="nav-accordion-link">{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <a href="/blog" class="nav-drawer-link">Blog</a>
+  </nav>
+
+  <div class="nav-drawer-footer">
+    <a href="/download" class="btn btn-primary" style="width: 100%; justify-content: center;">
+      Get iDempiere &rarr;
+    </a>
+  </div>
+</div>
+
+<style>
+  /* ─── Header ─────────────────────────────────────────────────────── */
+  .nav-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+    height: 64px;
+    gap: var(--space-4);
+  }
+
+  /* ─── Logo ───────────────────────────────────────────────────────── */
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .nav-logo img {
+    display: block;
+    height: 32px;
+    width: auto;
+  }
+
+  /* ─── Desktop nav list ───────────────────────────────────────────── */
+  .nav-links {
+    flex: 1;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  /* ─── Nav trigger (dropdown button) ─────────────────────────────── */
+  .nav-trigger {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 10px;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, background-color 0.15s;
+    user-select: none;
+  }
+
+  .nav-trigger:hover,
+  .nav-trigger[aria-expanded='true'] {
+    color: var(--color-text);
+    background-color: var(--color-surface-2);
+  }
+
+  .nav-chevron {
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+    color: var(--color-text-faint);
+  }
+
+  .nav-trigger[aria-expanded='true'] .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* ─── Blog direct link ───────────────────────────────────────────── */
+  .nav-link {
+    display: block;
+    padding: 8px 10px;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: color 0.15s, background-color 0.15s;
+  }
+
+  .nav-link:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-2);
+  }
+
+  /* ─── Desktop CTA + hamburger ────────────────────────────────────── */
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .nav-hamburger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: none;
+    border: none;
+    color: var(--color-text);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.15s;
+  }
+
+  .nav-hamburger:hover {
+    background-color: var(--color-surface-2);
+  }
+
+  /* ─── Dropdown panels ────────────────────────────────────────────── */
+  .nav-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow:
+      0 4px 6px -1px color-mix(in oklch, var(--color-text) 6%, transparent),
+      0 12px 32px -4px color-mix(in oklch, var(--color-text) 10%, transparent);
+    min-width: 200px;
+    z-index: 100;
+    padding: var(--space-2);
+  }
+
+  .nav-panel.is-open {
+    display: block;
+    animation: panelIn 0.14s ease;
+  }
+
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* About panel — wider, two columns */
+  .nav-panel--about {
+    min-width: 580px;
+    padding: 0;
+  }
+
+  .nav-panel-body {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 0;
+    padding: var(--space-4);
+  }
+
+  .nav-panel-col {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .nav-panel-col--explore {
+    border-left: 1px solid var(--color-divider);
+    padding-left: var(--space-5);
+  }
+
+  .nav-panel-heading {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-faint);
+    margin: 0 0 var(--space-3) 0;
+    padding: 0 var(--space-2);
+  }
+
+  .nav-panel-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nav-panel-item a {
+    display: block;
+    padding: var(--space-3);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.1s;
+  }
+
+  .nav-panel-item a:hover {
+    background-color: var(--color-surface-2);
+  }
+
+  .nav-panel-item-label {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 2px;
+  }
+
+  .nav-panel-item-desc {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    line-height: 1.45;
+  }
+
+  /* Simple dropdown lists (Community, Develop, Support) */
+  .nav-panel-list--simple .nav-panel-item a {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  .nav-panel-list--simple .nav-panel-item a:hover {
+    color: var(--color-text);
+  }
+
+  /* About panel footer */
+  .nav-panel-footer {
+    border-top: 1px solid var(--color-divider);
+    padding: var(--space-3) var(--space-6);
+  }
+
+  .nav-panel-footer p {
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    margin: 0;
+    font-style: italic;
+  }
+
+  /* ─── Mobile styles ─────────────────────────────────────────────── */
+  @media (max-width: 1023px) {
+    .nav-links {
+      display: none;
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    .nav-hamburger {
+      display: flex;
+    }
+  }
+
+  /* ─── Overlay ────────────────────────────────────────────────────── */
+  .nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: color-mix(in oklch, var(--color-text) 55%, transparent);
+    z-index: 200;
+  }
+
+  .nav-overlay.is-open {
+    display: block;
+    animation: overlayIn 0.2s ease;
+  }
+
+  @keyframes overlayIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ─── Mobile drawer ─────────────────────────────────────────────── */
+  .nav-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(420px, 100%);
+    height: 100%;
+    background: var(--color-surface);
+    z-index: 201;
+    transform: translateX(100%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .nav-drawer.is-open {
+    transform: translateX(0);
+  }
+
+  .nav-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-5);
+    height: 64px;
+    border-bottom: 1px solid var(--color-border);
+    flex-shrink: 0;
+  }
+
+  .nav-drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .nav-drawer-close:hover {
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+  }
+
+  .nav-drawer-body {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  /* ─── Mobile accordion ───────────────────────────────────────────── */
+  .nav-accordion {
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .nav-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--space-4) var(--space-5);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text);
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s;
+  }
+
+  .nav-accordion-trigger:hover {
+    background-color: var(--color-surface-2);
+  }
+
+  .nav-accordion-trigger[aria-expanded='true'] .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-accordion-content {
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .nav-accordion-group-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-faint);
+    margin: var(--space-3) var(--space-2) var(--space-2);
+    padding: 0;
+  }
+
+  .nav-accordion-link {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.1s, color 0.1s;
+  }
+
+  .nav-accordion-link:hover {
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+  }
+
+  .nav-drawer-link {
+    display: block;
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-divider);
+    transition: background-color 0.15s;
+  }
+
+  .nav-drawer-link:hover {
+    background-color: var(--color-surface-2);
+  }
+
+  /* ─── Drawer footer ─────────────────────────────────────────────── */
+  .nav-drawer-footer {
+    padding: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--color-border);
+    flex-shrink: 0;
+  }
+
+  /* ─── Motion preference ─────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .nav-panel.is-open,
+    .nav-overlay.is-open { animation: none; }
+    .nav-drawer { transition: none; }
+    .nav-chevron { transition: none; }
+  }
+</style>
+
+<script>
+  // ─── Desktop dropdowns ─────────────────────────────────────────────
+  const triggers = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('.nav-trigger')
+  );
+
+  function getPanel(trigger: HTMLButtonElement) {
+    const id = trigger.getAttribute('aria-controls');
+    return id ? document.getElementById(id) : null;
+  }
+
+  function openPanel(trigger: HTMLButtonElement) {
+    closeAll();
+    trigger.setAttribute('aria-expanded', 'true');
+    getPanel(trigger)?.classList.add('is-open');
+  }
+
+  function closePanel(trigger: HTMLButtonElement) {
+    trigger.setAttribute('aria-expanded', 'false');
+    getPanel(trigger)?.classList.remove('is-open');
+  }
+
+  function closeAll() {
+    triggers.forEach(closePanel);
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = trigger.getAttribute('aria-expanded') === 'true';
+      open ? closePanel(trigger) : openPanel(trigger);
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      const links = Array.from(
+        getPanel(trigger)?.querySelectorAll<HTMLElement>('a') ?? []
+      );
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        openPanel(trigger);
+        links[0]?.focus();
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        openPanel(trigger);
+        links.at(-1)?.focus();
+      }
+    });
+  });
+
+  // Arrow navigation within panels
+  document.querySelectorAll('.nav-panel a').forEach((link) => {
+    link.addEventListener('keydown', (e) => {
+      const ke = e as KeyboardEvent;
+      const panel = (link as HTMLElement).closest<HTMLElement>('.nav-panel');
+      if (!panel) return;
+      const links = Array.from(panel.querySelectorAll<HTMLElement>('a'));
+      const i = links.indexOf(link as HTMLElement);
+
+      if (ke.key === 'ArrowDown') { ke.preventDefault(); links[(i + 1) % links.length]?.focus(); }
+      if (ke.key === 'ArrowUp')   { ke.preventDefault(); links[(i - 1 + links.length) % links.length]?.focus(); }
+      if (ke.key === 'Home')      { ke.preventDefault(); links[0]?.focus(); }
+      if (ke.key === 'End')       { ke.preventDefault(); links.at(-1)?.focus(); }
+      if (ke.key === 'Escape') {
+        const t = triggers.find((tr) => tr.getAttribute('aria-controls') === panel.id);
+        closePanel(t!);
+        t?.focus();
+      }
+      if (ke.key === 'Tab') closeAll();
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('.nav-item')) closeAll();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+  });
+
+  // ─── Mobile drawer ──────────────────────────────────────────────────
+  const hamburger = document.querySelector<HTMLButtonElement>('.nav-hamburger');
+  const drawerClose = document.querySelector<HTMLButtonElement>('.nav-drawer-close');
+  const drawer = document.getElementById('mobile-drawer');
+  const overlay = document.getElementById('nav-overlay');
+
+  function openDrawer() {
+    drawer?.classList.add('is-open');
+    overlay?.classList.add('is-open');
+    hamburger?.setAttribute('aria-expanded', 'true');
+    drawer?.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    drawerClose?.focus();
+  }
+
+  function closeDrawer() {
+    drawer?.classList.remove('is-open');
+    overlay?.classList.remove('is-open');
+    hamburger?.setAttribute('aria-expanded', 'false');
+    drawer?.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    hamburger?.focus();
+  }
+
+  hamburger?.addEventListener('click', openDrawer);
+  drawerClose?.addEventListener('click', closeDrawer);
+  overlay?.addEventListener('click', closeDrawer);
+
+  drawer?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
+
+  // ─── Mobile accordion ───────────────────────────────────────────────
+  document.querySelectorAll<HTMLButtonElement>('.nav-accordion-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const contentId = btn.getAttribute('aria-controls')!;
+      const content = document.getElementById(contentId);
+      const open = btn.getAttribute('aria-expanded') === 'true';
+
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (content) {
+        if (open) {
+          content.setAttribute('hidden', '');
+        } else {
+          content.removeAttribute('hidden');
+        }
+      }
+    });
+  });
+</script>

@@ -1,0 +1,242 @@
+---
+interface Story {
+  title: string;
+  monogram: string;
+  country: string | null;
+  label: string;
+  summary: string;
+  outcome: string;
+  quote?: string;
+}
+
+const STORIES: Story[] = [
+  {
+    title: 'Palich Ru',
+    monogram: 'PR',
+    country: 'Russia',
+    label: 'Retail',
+    summary:
+      'A retail and food business in Russia has run its day to day operations on iDempiere for more than two decades.',
+    outcome: '20+ years in continuous production use, without licensing fees.',
+    quote: 'A serious software package with no licensing cost.',
+  },
+  {
+    title: 'Triniti',
+    monogram: 'TR',
+    country: null,
+    label: 'Platform',
+    summary:
+      'Triniti evaluated several open source ERPs, including Odoo, Dolibarr, and Zoho Books, before building its platform on iDempiere.',
+    outcome: 'Live since October 2017, with no disruption to customers.',
+    quote: 'Since then, our customers have faced no disruption.',
+  },
+  {
+    title: 'U Palicha',
+    monogram: 'UP',
+    country: 'Russia',
+    label: 'Loyalty',
+    summary:
+      'A Moscow-based food retail brand runs its ERP, CRM, and loyalty program on iDempiere across 300 branded stores.',
+    outcome: 'Serves roughly 500,000 retail customers through the loyalty program.',
+  },
+  {
+    title: 'ISO 22000 certification',
+    monogram: 'ISO',
+    country: null,
+    label: 'Manufacturing',
+    summary:
+      "A food producer used iDempiere's ERP and supply chain modules to support its ISO 22000 food safety certification.",
+    outcome: 'Certification requirements met using iDempiere\'s ERP and SCM tooling.',
+  },
+];
+---
+
+<section class="showcase" aria-labelledby="showcase-heading">
+  <div class="showcase-inner">
+
+    <p class="showcase-eyebrow" aria-hidden="true">
+      <span class="showcase-eyebrow-dot"></span>
+      Real-world stories
+    </p>
+
+    <h2 id="showcase-heading" class="showcase-h2">Stories from the field</h2>
+
+    <p class="showcase-body">
+      These are not brochures. They are how real organizations, in
+      different industries and countries, actually run iDempiere day to
+      day.
+    </p>
+
+    <ul class="showcase-grid" role="list">
+      {STORIES.map((s) => (
+        <li class="showcase-card card">
+          <div class="showcase-card-head">
+            <span class="showcase-monogram" aria-hidden="true">{s.monogram}</span>
+            <span class="badge badge-primary showcase-label">{s.label}</span>
+          </div>
+
+          <h3 class="showcase-title">{s.title}</h3>
+          {s.country && <span class="showcase-country">{s.country}</span>}
+
+          <p class="showcase-summary">{s.summary}</p>
+
+          <p class="showcase-outcome">{s.outcome}</p>
+
+          {s.quote && <p class="showcase-quote">&ldquo;{s.quote}&rdquo;</p>}
+        </li>
+      ))}
+    </ul>
+
+    <a href="/about/showcase" class="showcase-cta">Explore the Showcase &rarr;</a>
+
+  </div>
+</section>
+
+<style>
+  .showcase {
+    background: var(--color-bg);
+    padding: clamp(var(--space-16), 8vw, var(--space-24)) var(--space-6);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .showcase-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ─── Eyebrow & heading ───────────────────────────────────────────── */
+  .showcase-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .showcase-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .showcase-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--color-text);
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .showcase-body {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 68ch;
+    margin: 0 0 var(--space-12) 0;
+  }
+
+  /* ─── Story grid ──────────────────────────────────────────────────── */
+  .showcase-grid {
+    list-style: none;
+    margin: 0 0 var(--space-10) 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .showcase-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+  }
+
+  .showcase-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+  }
+
+  .showcase-monogram {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--color-surface-offset);
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-xs);
+  }
+
+  .showcase-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .showcase-country {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    margin: var(--space-1) 0 var(--space-4) 0;
+  }
+
+  .showcase-title + .showcase-summary {
+    margin-top: var(--space-4);
+  }
+
+  .showcase-summary {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .showcase-outcome {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1.5;
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .showcase-quote {
+    font-size: var(--text-sm);
+    font-style: italic;
+    color: var(--color-text-faint);
+    line-height: 1.5;
+    margin: var(--space-3) 0 0 0;
+  }
+
+  /* ─── Bridge CTA ──────────────────────────────────────────────────── */
+  .showcase-cta {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  /* ─── Responsive ──────────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .showcase-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

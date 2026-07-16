@@ -1,0 +1,275 @@
+---
+import { getRepoStats } from '../lib/github';
+
+const stats = await getRepoStats();
+const version = stats.latestRelease ?? 'v10.0';
+const contributors = stats.contributors ?? 100;
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-inner">
+
+    <!-- Left: copy -->
+    <div class="hero-content">
+      <p class="hero-eyebrow" aria-hidden="true">
+        <span class="hero-eyebrow-dot"></span>
+        Open source. Community governed. Always free.
+      </p>
+
+      <h1 id="hero-heading" class="hero-h1">
+        Enterprise software<br />built on <em>freedom.</em>
+      </h1>
+
+      <p class="hero-body">
+        Use iDempiere as a full ERP, CRM, and SCM system out of the box. Or as the OSGi platform for your own enterprise applications.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="/download" class="btn btn-primary hero-btn-primary">Get iDempiere &rarr;</a>
+        <a href="/community/get-involved" class="btn btn-ghost">Explore the Community</a>
+      </div>
+
+      <div class="hero-badge" aria-label={`iDempiere ${version}, 11 or more years active, ${contributors} or more contributors`}>
+        <span class="hero-badge-chip">{version}</span>
+        <span class="hero-badge-sep" aria-hidden="true">&middot;</span>
+        <span>11+ years active</span>
+        <span class="hero-badge-sep" aria-hidden="true">&middot;</span>
+        <span>{contributors}+ contributors</span>
+        <span class="hero-badge-sep" aria-hidden="true">&middot;</span>
+        <span>GPL v2</span>
+      </div>
+    </div>
+
+    <!-- Right: architecture diagram -->
+    <div class="hero-illustration" aria-hidden="true">
+      <svg
+        viewBox="0 0 520 340"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="hero-svg"
+        role="img"
+        aria-label="iDempiere platform architecture: ERP modules connected to the OSGi platform core"
+      >
+        <title>iDempiere Platform Architecture</title>
+
+        <!-- Background -->
+        <rect width="520" height="340" rx="14" fill="#f2f5f9"/>
+
+        <!-- Vertical connector lines (behind tiles) -->
+        <!-- Top row to core -->
+        <line x1="96"  y1="80"  x2="96"  y2="96"  stroke="#cdd6e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="260" y1="80"  x2="260" y2="96"  stroke="#cdd6e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="424" y1="80"  x2="424" y2="96"  stroke="#cdd6e2" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Core to bottom row -->
+        <line x1="96"  y1="184" x2="96"  y2="200" stroke="#cdd6e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="260" y1="184" x2="260" y2="200" stroke="#cdd6e2" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="424" y1="184" x2="424" y2="200" stroke="#cdd6e2" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Bottom row to runtime -->
+        <line x1="260" y1="260" x2="260" y2="276" stroke="#cdd6e2" stroke-width="1.5" stroke-linecap="round"/>
+
+        <!-- ── Top row: ERP modules ─────────────────────────────────── -->
+        <!-- Accounting -->
+        <rect x="20" y="20" width="152" height="60" rx="7" fill="white" stroke="#cdd6e2" stroke-width="1"/>
+        <text x="96" y="46" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="600" fill="#4a6077">Accounting</text>
+        <text x="96" y="64" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">GL · AR · AP · Tax</text>
+
+        <!-- CRM -->
+        <rect x="184" y="20" width="152" height="60" rx="7" fill="white" stroke="#cdd6e2" stroke-width="1"/>
+        <text x="260" y="46" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="600" fill="#4a6077">CRM</text>
+        <text x="260" y="64" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">Sales · Service · Pipeline</text>
+
+        <!-- Supply Chain -->
+        <rect x="348" y="20" width="152" height="60" rx="7" fill="white" stroke="#cdd6e2" stroke-width="1"/>
+        <text x="424" y="46" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="600" fill="#4a6077">Supply Chain</text>
+        <text x="424" y="64" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">Inventory · Purchase · MRP</text>
+
+        <!-- ── Platform Core (primary blue) ────────────────────────── -->
+        <rect x="20" y="96" width="480" height="88" rx="7" fill="#1074b4"/>
+        <!-- Subtle inner shine -->
+        <rect x="21" y="97" width="478" height="40" rx="6" fill="rgba(255,255,255,0.06)" stroke="none"/>
+
+        <text x="260" y="132" text-anchor="middle" font-family="Cabinet Grotesk, Helvetica Neue, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.4" fill="white">iDempiere Platform</text>
+        <text x="260" y="155" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10.5" fill="rgba(255,255,255,0.62)">OSGi Plugin Architecture · Role-Based Access · Multi-Tenant · REST API</text>
+
+        <!-- ── Bottom row: more modules ────────────────────────────── -->
+        <!-- HR -->
+        <rect x="20" y="200" width="152" height="60" rx="7" fill="white" stroke="#cdd6e2" stroke-width="1"/>
+        <text x="96" y="226" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="600" fill="#4a6077">Human Resources</text>
+        <text x="96" y="244" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">Payroll · Leave · Org</text>
+
+        <!-- Manufacturing -->
+        <rect x="184" y="200" width="152" height="60" rx="7" fill="white" stroke="#cdd6e2" stroke-width="1"/>
+        <text x="260" y="226" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="600" fill="#4a6077">Manufacturing</text>
+        <text x="260" y="244" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">BOM · Work Orders · MRP</text>
+
+        <!-- Your Plugin — dashed, invitation to builders -->
+        <rect x="348" y="200" width="152" height="60" rx="7" fill="rgba(208,230,245,0.45)" stroke="#1074b4" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="424" y="226" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="700" fill="#1074b4">Your Plugin</text>
+        <text x="424" y="244" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#4a6077">Build anything on top</text>
+
+        <!-- ── OSGi Runtime bar ─────────────────────────────────────── -->
+        <rect x="20" y="276" width="480" height="44" rx="7" fill="#e8edf4" stroke="#cdd6e2" stroke-width="1"/>
+        <text x="260" y="296" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="11" font-weight="600" fill="#4a6077">OSGi Runtime (Eclipse Equinox)</text>
+        <text x="260" y="312" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">Modularity · Lifecycle Management · Hot Deploy</text>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-divider);
+    padding: clamp(var(--space-16), 8vw, var(--space-24)) var(--space-6) clamp(var(--space-20), 10vw, var(--space-32));
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(var(--space-12), 6vw, var(--space-20));
+    align-items: center;
+  }
+
+  /* ─── Eyebrow ─────────────────────────────────────────────────────── */
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .hero-eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ─── Heading ─────────────────────────────────────────────────────── */
+  .hero-h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.0;
+    color: var(--color-text);
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .hero-h1 em {
+    font-style: normal;
+    color: var(--color-primary);
+  }
+
+  /* ─── Body copy ───────────────────────────────────────────────────── */
+  .hero-body {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    margin: 0 0 var(--space-8) 0;
+    max-width: 42ch;
+  }
+
+  /* ─── CTAs ────────────────────────────────────────────────────────── */
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  .hero-btn-primary {
+    font-size: var(--text-base);
+    padding: 13px 24px;
+  }
+
+  /* ─── Maturity badge ──────────────────────────────────────────────── */
+  .hero-badge {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+  }
+
+  .hero-badge-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--color-primary-highlight);
+    color: var(--color-primary);
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: var(--text-xs);
+  }
+
+  .hero-badge-sep {
+    color: var(--color-divider);
+  }
+
+  /* ─── Illustration ────────────────────────────────────────────────── */
+  .hero-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-svg {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    filter: drop-shadow(0 4px 16px color-mix(in oklch, #1074b4 12%, transparent));
+  }
+
+  /* ─── Responsive ──────────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-illustration {
+      display: none;
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.5rem, 8vw, 3.5rem);
+    }
+
+    .hero-body {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-ctas {
+      flex-direction: column;
+    }
+
+    .hero-ctas .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* ─── Dark mode ───────────────────────────────────────────────────── */
+  [data-theme='dark'] .hero {
+    background: var(--color-surface);
+    border-bottom-color: var(--color-divider);
+  }
+
+  /* ─── Motion ──────────────────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-svg {
+      filter: none;
+    }
+  }
+</style>
