@@ -1,0 +1,126 @@
+{
+  "capturedAt": "2026-07-16",
+  "source": "https://api.github.com/repos/idempiere/idempiere/contributors?per_page=20",
+  "contributors": [
+    {
+      "login": "CarlosRuiz-globalqss",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/744634?v=4&s=120",
+      "profileUrl": "https://github.com/CarlosRuiz-globalqss",
+      "contributions": 5672
+    },
+    {
+      "login": "hengsin",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/152246?v=4&s=120",
+      "profileUrl": "https://github.com/hengsin",
+      "contributions": 4002
+    },
+    {
+      "login": "hieplq",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/4666285?v=4&s=120",
+      "profileUrl": "https://github.com/hieplq",
+      "contributions": 652
+    },
+    {
+      "login": "nmicoud",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/58596990?v=4&s=120",
+      "profileUrl": "https://github.com/nmicoud",
+      "contributions": 444
+    },
+    {
+      "login": "red1org",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/721255?v=4&s=120",
+      "profileUrl": "https://github.com/red1org",
+      "contributions": 373
+    },
+    {
+      "login": "etantg",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/51374241?v=4&s=120",
+      "profileUrl": "https://github.com/etantg",
+      "contributions": 340
+    },
+    {
+      "login": "d-ruiz",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/12065321?v=4&s=120",
+      "profileUrl": "https://github.com/d-ruiz",
+      "contributions": 258
+    },
+    {
+      "login": "dpansheriya",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/7995590?v=4&s=120",
+      "profileUrl": "https://github.com/dpansheriya",
+      "contributions": 193
+    },
+    {
+      "login": "PeterTakacs300",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/93127072?v=4&s=120",
+      "profileUrl": "https://github.com/PeterTakacs300",
+      "contributions": 143
+    },
+    {
+      "login": "uthadehikaru",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/5566935?v=4&s=120",
+      "profileUrl": "https://github.com/uthadehikaru",
+      "contributions": 72
+    },
+    {
+      "login": "ThomasBayen",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/72027348?v=4&s=120",
+      "profileUrl": "https://github.com/ThomasBayen",
+      "contributions": 40
+    },
+    {
+      "login": "muriloht",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/5605206?v=4&s=120",
+      "profileUrl": "https://github.com/muriloht",
+      "contributions": 39
+    },
+    {
+      "login": "igorpojzl",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/59439434?v=4&s=120",
+      "profileUrl": "https://github.com/igorpojzl",
+      "contributions": 37
+    },
+    {
+      "login": "VitorHenri",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/82419632?v=4&s=120",
+      "profileUrl": "https://github.com/VitorHenri",
+      "contributions": 25
+    },
+    {
+      "login": "HideakiHagiwara",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/58879487?v=4&s=120",
+      "profileUrl": "https://github.com/HideakiHagiwara",
+      "contributions": 24
+    },
+    {
+      "login": "joseleite550",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/122051639?v=4&s=120",
+      "profileUrl": "https://github.com/joseleite550",
+      "contributions": 24
+    },
+    {
+      "login": "tony-tspc",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/10568324?v=4&s=120",
+      "profileUrl": "https://github.com/tony-tspc",
+      "contributions": 22
+    },
+    {
+      "login": "laydasalasc",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/63860761?v=4&s=120",
+      "profileUrl": "https://github.com/laydasalasc",
+      "contributions": 16
+    },
+    {
+      "login": "saulojg",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/689455?v=4&s=120",
+      "profileUrl": "https://github.com/saulojg",
+      "contributions": 13
+    },
+    {
+      "login": "matheus-marcelinux",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/18215826?v=4&s=120",
+      "profileUrl": "https://github.com/matheus-marcelinux",
+      "contributions": 13
+    }
+  ]
+}

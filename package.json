@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "refresh:contributors": "node scripts/refresh-contributors.mjs",
     "astro": "astro"
   },
   "dependencies": {

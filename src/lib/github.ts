@@ -1,3 +1,5 @@
+import snapshot from '../data/contributors.json';
+
 export interface RepoStats {
   latestRelease: string;
   stars: number;
@@ -10,14 +12,6 @@ export interface Contributor {
   avatarUrl: string;
   profileUrl: string;
   contributions: number;
-}
-
-export interface RecentCommit {
-  message: string;
-  authorLogin: string | null;
-  authorName: string;
-  url: string;
-  date: string;
 }
 
 const FALLBACK: RepoStats = {
@@ -60,6 +54,26 @@ export async function getRepoStats(): Promise<RepoStats> {
   }
 }
 
+// The API hands back full-size avatars (~460px) for a 40px slot. Ask the CDN
+// for a size that suits the display instead, matching the snapshot's URLs.
+const AVATAR_PX = 120;
+
+function sizedAvatar(url: string): string {
+  try {
+    const u = new URL(url);
+    u.searchParams.set('s', String(AVATAR_PX));
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * Live contributors, falling back to the committed snapshot in
+ * src/data/contributors.json when the API is unavailable or rate limited
+ * (unauthenticated builds get 60 requests per hour, per IP).
+ * Refresh the snapshot with: npm run refresh:contributors
+ */
 export async function getTopContributors(count = 8): Promise<Contributor[]> {
   try {
     const headers = { Accept: 'application/vnd.github.v3+json' };
@@ -67,7 +81,7 @@ export async function getTopContributors(count = 8): Promise<Contributor[]> {
       `https://api.github.com/repos/idempiere/idempiere/contributors?per_page=${count}`,
       { headers }
     );
-    if (!res.ok) return [];
+    if (!res.ok) return snapshot.contributors.slice(0, count);
 
     const data = (await res.json()) as Array<{
       login: string;
@@ -76,40 +90,17 @@ export async function getTopContributors(count = 8): Promise<Contributor[]> {
       contributions: number;
     }>;
 
+    if (!Array.isArray(data) || data.length === 0) {
+      return snapshot.contributors.slice(0, count);
+    }
+
     return data.map((c) => ({
       login: c.login,
-      avatarUrl: c.avatar_url,
+      avatarUrl: sizedAvatar(c.avatar_url),
       profileUrl: c.html_url,
       contributions: c.contributions,
     }));
   } catch {
-    return [];
-  }
-}
-
-export async function getRecentCommits(count = 4): Promise<RecentCommit[]> {
-  try {
-    const headers = { Accept: 'application/vnd.github.v3+json' };
-    const res = await fetch(
-      `https://api.github.com/repos/idempiere/idempiere/commits?per_page=${count}`,
-      { headers }
-    );
-    if (!res.ok) return [];
-
-    const data = (await res.json()) as Array<{
-      html_url: string;
-      commit: { message: string; author: { name: string; date: string } };
-      author: { login: string } | null;
-    }>;
-
-    return data.map((c) => ({
-      message: c.commit.message.split('\n')[0],
-      authorLogin: c.author?.login ?? null,
-      authorName: c.commit.author.name,
-      url: c.html_url,
-      date: c.commit.author.date,
-    }));
-  } catch {
-    return [];
+    return snapshot.contributors.slice(0, count);
   }
 }

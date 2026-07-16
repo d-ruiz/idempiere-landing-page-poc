@@ -1,0 +1,278 @@
+---
+interface ContributionPath {
+  title: string;
+  desc: string;
+  ctaLabel: string;
+  href: string;
+}
+
+const PATHS: ContributionPath[] = [
+  {
+    title: 'Code and plugins',
+    desc: 'Fix bugs, build plugins, or ship new features in Java. All experience levels are welcome, from a first pull request to a shipped plugin.',
+    ctaLabel: 'Browse open issues',
+    href: 'https://idempiere.atlassian.net/secure/Dashboard.jspa?selectPageId=10000',
+  },
+  {
+    title: 'Documentation',
+    desc: 'Keep the wiki and developer docs accurate for the next person who needs them. No code required.',
+    ctaLabel: 'Join the docs channel',
+    href: 'https://mattermost.idempiere.org/idempiere/channels/documentation',
+  },
+  {
+    title: 'Testing and bug triage',
+    desc: 'Try new features before release, confirm bugs, and help maintainers reproduce issues faster.',
+    ctaLabel: 'Read the bug reporting guide',
+    href: 'https://wiki.idempiere.org/en/Bug_Reporting_Guidelines',
+  },
+  {
+    title: 'Community support',
+    desc: 'Answer a question in the forum or chat. It is one of the easiest ways to start contributing today.',
+    ctaLabel: 'Visit the support forum',
+    href: 'https://groups.google.com/g/idempiere',
+  },
+  {
+    title: 'Translation, design, and events',
+    desc: 'Translate the interface into your language, improve the UI, or organize a local meetup.',
+    ctaLabel: 'See all the ways to help',
+    href: 'https://idempiere.org/makeidempiere/',
+  },
+];
+
+const FUNDS = [
+  { label: 'Infrastructure', desc: 'Servers for the demo instance, build pipelines, and package hosting.' },
+  { label: 'Community events', desc: 'Meetups, conference presence, and the annual community survey.' },
+  { label: 'Documentation', desc: 'Keeping the wiki and developer docs current with each release.' },
+  { label: 'Development bounties', desc: 'Paying contributors for specific fixes and features the community prioritizes.' },
+];
+---
+
+<section class="cd" aria-labelledby="cd-heading">
+  <div class="cd-inner">
+
+    <h2 id="cd-heading" class="cd-h2">
+      iDempiere is free because people choose to keep it that way.
+    </h2>
+
+    <div class="cd-grid">
+
+      <div class="cd-path" aria-labelledby="cd-contribute-heading">
+        <h3 id="cd-contribute-heading" class="cd-path-h3">Contribute</h3>
+        <p class="cd-path-lede">
+          iDempiere is built by the people who use it. Code is only one way in.
+          Pick the one that fits your skills and your time.
+        </p>
+
+        <ul class="cd-list" role="list">
+          {PATHS.map((p) => (
+            <li class="cd-item">
+              <h4 class="cd-item-title">{p.title}</h4>
+              <p class="cd-item-desc">{p.desc}</p>
+              <a href={p.href} class="cd-item-link" target="_blank" rel="noopener noreferrer">
+                {p.ctaLabel} &rarr;
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="https://mattermost.idempiere.org"
+          class="btn btn-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Join the Community
+        </a>
+      </div>
+
+      <div class="cd-path cd-donate" aria-labelledby="cd-donate-heading">
+        <h3 id="cd-donate-heading" class="cd-path-h3">Donate</h3>
+        <p class="cd-path-lede">
+          No company underwrites this project. It runs on volunteer time and the
+          donations of people and organizations who get value from it and want it
+          to keep going. Every contribution, of any size, funds real work.
+        </p>
+
+        <p class="cd-funds-label">What donations fund</p>
+        <ul class="cd-funds-list" role="list">
+          {FUNDS.map((f) => (
+            <li>
+              <span class="cd-funds-item-label">{f.label}</span>
+              <span class="cd-funds-item-desc">{f.desc}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a href="/donate" class="btn btn-primary">Donate to iDempiere</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .cd {
+    background: var(--color-bg);
+    padding: clamp(var(--space-20), 9vw, var(--space-32)) var(--space-6);
+  }
+
+  .cd-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .cd-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--color-text);
+    max-width: 24ch;
+    margin: 0 0 var(--space-12) 0;
+  }
+
+  /* ─── Two paths side by side ──────────────────────────────────────── */
+  .cd-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(var(--space-10), 5vw, var(--space-16));
+    align-items: start;
+  }
+
+  .cd-path {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cd-path-h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--color-text);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .cd-path-lede {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 54ch;
+    margin: 0 0 var(--space-8) 0;
+  }
+
+  /* ─── Contribute list ─────────────────────────────────────────────── */
+  .cd-list {
+    list-style: none;
+    margin: 0 0 var(--space-8) 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .cd-item {
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .cd-item-title {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .cd-item-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 56ch;
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .cd-item-link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  /* ─── Donate card ─────────────────────────────────────────────────── */
+  .cd-donate {
+    background: var(--color-primary-highlight);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: var(--space-8);
+  }
+
+  .cd-funds-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .cd-funds-list {
+    list-style: none;
+    margin: 0 0 var(--space-8) 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    width: 100%;
+  }
+
+  .cd-funds-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .cd-funds-list li:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .cd-funds-item-label {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .cd-funds-item-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── Responsive ──────────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .cd-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cd-h2 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .cd-path .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* ─── Dark mode ───────────────────────────────────────────────────── */
+  [data-theme='dark'] .cd-donate {
+    background: var(--color-surface-2);
+  }
+</style>

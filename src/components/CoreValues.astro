@@ -1,12 +1,23 @@
 ---
-const VALUES = [
+interface Value {
+  title: string;
+  desc: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const VALUES: Value[] = [
   {
     title: 'Freedom',
-    desc: 'No lock-in. iDempiere is fully open source under GPL v2, so you keep control of your data, your code, and your roadmap.',
+    desc: 'The full source is public under GPL v2. Nothing is held back for a paid edition, there are no paid plugins in the core, and what you get from the project is what everyone gets. You keep control of your data, your code, and your roadmap.',
+    href: 'https://github.com/idempiere/idempiere/blob/master/LICENSE.md',
+    linkLabel: 'Read the license',
   },
   {
     title: 'Community',
-    desc: 'A skilled, welcoming community spans dozens of countries and supports implementors, developers, and end users alike.',
+    desc: 'No single company controls the roadmap. Decisions are made in the open, by the people who show up, across a skilled community that spans dozens of countries and supports implementors, developers, and end users alike.',
+    href: '/community/governance',
+    linkLabel: 'Read how decisions get made',
   },
   {
     title: 'High quality',
@@ -43,23 +54,11 @@ const AUDIENCE_ROWS = [
 <section class="values" aria-labelledby="values-heading">
   <div class="values-inner">
 
-    <p class="values-eyebrow" aria-hidden="true">
-      <span class="values-eyebrow-dot"></span>
-      Freedom &middot; Community &middot; Quality &middot; Flexibility
-    </p>
-
     <h2 id="values-heading" class="values-h2">Why iDempiere matters</h2>
 
     <div class="values-columns">
 
       <div class="values-left">
-        <p class="values-intro">
-          iDempiere gives organizations freedom from lock-in, the backing of
-          a skilled global community, a mature and production-tested
-          codebase, and the flexibility to fit real business processes
-          instead of the other way around.
-        </p>
-
         <ul class="values-list" role="list">
           {VALUES.map((v) => (
             <li class="value-item">
@@ -67,6 +66,16 @@ const AUDIENCE_ROWS = [
               <div>
                 <h3 class="value-title">{v.title}</h3>
                 <p class="value-desc">{v.desc}</p>
+                {v.href && (
+                  <a
+                    href={v.href}
+                    class="value-link"
+                    target={v.href.startsWith('http') ? '_blank' : undefined}
+                    rel={v.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  >
+                    {v.linkLabel} &rarr;
+                  </a>
+                )}
               </div>
             </li>
           ))}
@@ -111,7 +120,7 @@ const AUDIENCE_ROWS = [
 <style>
   .values {
     background: var(--color-bg);
-    padding: clamp(var(--space-16), 8vw, var(--space-24)) var(--space-6);
+    padding: clamp(var(--space-12), 6vw, var(--space-20)) var(--space-6);
   }
 
   .values-inner {
@@ -119,27 +128,7 @@ const AUDIENCE_ROWS = [
     margin: 0 auto;
   }
 
-  /* ─── Eyebrow & heading ───────────────────────────────────────────── */
-  .values-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--text-xs);
-    font-weight: 700;
-    color: var(--color-primary);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 0 0 var(--space-5) 0;
-  }
-
-  .values-eyebrow-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
-  }
-
+  /* ─── Heading ─────────────────────────────────────────────────────── */
   .values-h2 {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
@@ -156,14 +145,6 @@ const AUDIENCE_ROWS = [
     grid-template-columns: 1.15fr 0.85fr;
     gap: var(--space-16);
     margin: 0 0 var(--space-14) 0;
-  }
-
-  .values-intro {
-    font-size: var(--text-base);
-    color: var(--color-text-muted);
-    line-height: 1.6;
-    max-width: 56ch;
-    margin: 0 0 var(--space-8) 0;
   }
 
   /* ─── Value list (left) ───────────────────────────────────────────── */
@@ -207,6 +188,14 @@ const AUDIENCE_ROWS = [
     line-height: 1.6;
     max-width: 46ch;
     margin: 0;
+  }
+
+  .value-link {
+    display: inline-block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-top: var(--space-3);
   }
 
   /* ─── Proof block (right) ─────────────────────────────────────────── */
