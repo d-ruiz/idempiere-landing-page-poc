@@ -13,7 +13,6 @@ const contributors = stats.contributors ?? 100;
     <!-- Left: copy -->
     <div class="hero-content">
       <p class="hero-eyebrow" aria-hidden="true">
-        <span class="hero-eyebrow-dot"></span>
         Open source. Community governed. Always free.
       </p>
 
@@ -71,47 +70,47 @@ const contributors = stats.contributors ?? 100;
         <!-- ── Top row: ERP modules ─────────────────────────────────── -->
         <!-- Accounting -->
         <rect x="20" y="20" width="152" height="60" rx="7" fill="white" stroke="#cdd6e2" stroke-width="1"/>
-        <text x="96" y="46" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="600" fill="#4a6077">Accounting</text>
-        <text x="96" y="64" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">GL · AR · AP · Tax</text>
+        <text x="96" y="46" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-mod-label" font-size="12" font-weight="600" fill="#4a6077">Accounting</text>
+        <text x="96" y="64" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-sub" font-size="10" fill="#5a7490">GL · AR · AP · Tax</text>
 
         <!-- CRM -->
         <rect x="184" y="20" width="152" height="60" rx="7" fill="white" stroke="#cdd6e2" stroke-width="1"/>
-        <text x="260" y="46" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="600" fill="#4a6077">CRM</text>
-        <text x="260" y="64" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">Sales · Service · Pipeline</text>
+        <text x="260" y="46" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-mod-label" font-size="12" font-weight="600" fill="#4a6077">CRM</text>
+        <text x="260" y="64" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-sub" font-size="10" fill="#5a7490">Sales · Service · Pipeline</text>
 
         <!-- Supply Chain -->
         <rect x="348" y="20" width="152" height="60" rx="7" fill="white" stroke="#cdd6e2" stroke-width="1"/>
-        <text x="424" y="46" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="600" fill="#4a6077">Supply Chain</text>
-        <text x="424" y="64" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">Inventory · Purchase · MRP</text>
+        <text x="424" y="46" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-mod-label" font-size="12" font-weight="600" fill="#4a6077">Supply Chain</text>
+        <text x="424" y="64" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-sub" font-size="10" fill="#5a7490">Inventory · Purchase · MRP</text>
 
         <!-- ── Platform Core (primary blue) ────────────────────────── -->
         <rect x="20" y="96" width="480" height="88" rx="7" fill="#1074b4"/>
         <!-- Subtle inner shine -->
         <rect x="21" y="97" width="478" height="40" rx="6" fill="rgba(255,255,255,0.06)" stroke="none"/>
 
-        <text x="260" y="132" text-anchor="middle" font-family="Cabinet Grotesk, Helvetica Neue, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.4" fill="white">iDempiere Platform</text>
-        <text x="260" y="155" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10.5" fill="rgba(255,255,255,0.62)">OSGi Plugin Architecture · Role-Based Access · Multi-Tenant · REST API</text>
+        <text x="260" y="132" text-anchor="middle" font-family="Cabinet Grotesk, Helvetica Neue, sans-serif" class="svg-core-title" font-size="17" font-weight="800" letter-spacing="-0.4" fill="white">iDempiere Platform</text>
+        <text x="260" y="155" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-sub" font-size="10.5" fill="rgba(255,255,255,0.62)">OSGi Plugin Architecture · Role-Based Access · Multi-Tenant · REST API</text>
 
         <!-- ── Bottom row: more modules ────────────────────────────── -->
         <!-- HR -->
         <rect x="20" y="200" width="152" height="60" rx="7" fill="white" stroke="#cdd6e2" stroke-width="1"/>
-        <text x="96" y="226" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="600" fill="#4a6077">Human Resources</text>
-        <text x="96" y="244" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">Payroll · Leave · Org</text>
+        <text x="96" y="226" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-mod-label" font-size="12" font-weight="600" fill="#4a6077">Human Resources</text>
+        <text x="96" y="244" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-sub" font-size="10" fill="#5a7490">Payroll · Leave · Org</text>
 
         <!-- Manufacturing -->
         <rect x="184" y="200" width="152" height="60" rx="7" fill="white" stroke="#cdd6e2" stroke-width="1"/>
-        <text x="260" y="226" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="600" fill="#4a6077">Manufacturing</text>
-        <text x="260" y="244" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">BOM · Work Orders · MRP</text>
+        <text x="260" y="226" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-mod-label" font-size="12" font-weight="600" fill="#4a6077">Manufacturing</text>
+        <text x="260" y="244" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-sub" font-size="10" fill="#5a7490">BOM · Work Orders · MRP</text>
 
         <!-- Your Plugin — dashed, invitation to builders -->
         <rect x="348" y="200" width="152" height="60" rx="7" fill="rgba(208,230,245,0.45)" stroke="#1074b4" stroke-width="1.5" stroke-dasharray="5 3"/>
-        <text x="424" y="226" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="12" font-weight="700" fill="#1074b4">Your Plugin</text>
-        <text x="424" y="244" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#4a6077">Build anything on top</text>
+        <text x="424" y="226" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-mod-label" font-size="12" font-weight="700" fill="#1074b4">Your Plugin</text>
+        <text x="424" y="244" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-sub" font-size="10" fill="#4a6077">Build anything on top</text>
 
         <!-- ── OSGi Runtime bar ─────────────────────────────────────── -->
         <rect x="20" y="276" width="480" height="44" rx="7" fill="#e8edf4" stroke="#cdd6e2" stroke-width="1"/>
-        <text x="260" y="296" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="11" font-weight="600" fill="#4a6077">OSGi Runtime (Eclipse Equinox)</text>
-        <text x="260" y="312" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="10" fill="#8da3b8">Modularity · Lifecycle Management · Hot Deploy</text>
+        <text x="260" y="296" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-rt-label" font-size="11" font-weight="600" fill="#4a6077">OSGi Runtime (Eclipse Equinox)</text>
+        <text x="260" y="312" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" class="svg-sub" font-size="10" fill="#5a7490">Modularity · Lifecycle Management · Hot Deploy</text>
       </svg>
     </div>
 
@@ -136,23 +135,12 @@ const contributors = stats.contributors ?? 100;
 
   /* ─── Eyebrow ─────────────────────────────────────────────────────── */
   .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
     font-size: var(--text-xs);
     font-weight: 700;
     color: var(--color-primary);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-label);
     margin: 0 0 var(--space-5) 0;
-  }
-
-  .hero-eyebrow-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
   }
 
   /* ─── Heading ─────────────────────────────────────────────────────── */
@@ -160,7 +148,7 @@ const contributors = stats.contributors ?? 100;
     font-family: var(--font-display);
     font-size: var(--text-3xl);
     font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: var(--tracking-display);
     line-height: 1.0;
     color: var(--color-text);
     margin: 0 0 var(--space-5) 0;
@@ -237,16 +225,36 @@ const contributors = stats.contributors ?? 100;
       grid-template-columns: 1fr;
     }
 
-    .hero-illustration {
-      display: none;
-    }
-
     .hero-h1 {
       font-size: clamp(2.5rem, 8vw, 3.5rem);
     }
 
     .hero-body {
       max-width: none;
+    }
+
+    /* The diagram carries the platform metaphor, so it stacks under the copy
+       here rather than being dropped. The viewBox scales to roughly 0.63 at
+       375px, which puts the sub-labels at ~6px, so they come out and the
+       remaining labels grow to hold their tiles. Each label then has to
+       re-center, since the sub-label underneath it was balancing it before. */
+    .svg-sub {
+      display: none;
+    }
+
+    .svg-mod-label {
+      font-size: 15.5px;
+      transform: translateY(9px);
+    }
+
+    .svg-core-title {
+      font-size: 22px;
+      transform: translateY(14px);
+    }
+
+    .svg-rt-label {
+      font-size: 15px;
+      transform: translateY(6px);
     }
   }
 

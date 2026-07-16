@@ -55,7 +55,6 @@ const STORIES: Story[] = [
   <div class="showcase-inner">
 
     <p class="showcase-eyebrow" aria-hidden="true">
-      <span class="showcase-eyebrow-dot"></span>
       Real-world stories
     </p>
 
@@ -68,8 +67,8 @@ const STORIES: Story[] = [
     </p>
 
     <ul class="showcase-grid" role="list">
-      {STORIES.map((s) => (
-        <li class="showcase-card card">
+      {STORIES.map((s, i) => (
+        <li class:list={['showcase-card', 'card', { 'showcase-card-lead': i === 0 }]}>
           <div class="showcase-card-head">
             <span class="showcase-monogram" aria-hidden="true">{s.monogram}</span>
             <span class="badge badge-primary showcase-label">{s.label}</span>
@@ -106,30 +105,19 @@ const STORIES: Story[] = [
 
   /* ─── Eyebrow & heading ───────────────────────────────────────────── */
   .showcase-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
     font-size: var(--text-xs);
     font-weight: 700;
     color: var(--color-primary);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-label);
     margin: 0 0 var(--space-5) 0;
-  }
-
-  .showcase-eyebrow-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
   }
 
   .showcase-h2 {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: var(--tracking-heading);
     line-height: 1.05;
     color: var(--color-text);
     margin: 0 0 var(--space-5) 0;
@@ -151,12 +139,53 @@ const STORIES: Story[] = [
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-6);
+    /* Natural card heights. Stretching four stories of different lengths to a
+       common row height is what made this read as a template grid. */
+    align-items: start;
   }
 
   .showcase-card {
     display: flex;
     flex-direction: column;
     background: var(--color-surface);
+  }
+
+  /* Twenty years in production is the strongest evidence here, so it leads at
+     full width rather than sharing a row as one of four equals. The three
+     behind it end ragged, which is what four stories of unequal weight
+     honestly look like. */
+  .showcase-card-lead {
+    grid-column: 1 / -1;
+    padding: var(--space-10);
+  }
+
+  /* The head is space-between so the badge sits at the card's right edge. Once
+     the card goes full width that pushes it a metre away from the monogram it
+     belongs to, so here the two stay together. */
+  .showcase-card-lead .showcase-card-head {
+    justify-content: flex-start;
+    gap: var(--space-4);
+  }
+
+  .showcase-card-lead .showcase-title {
+    font-size: var(--text-xl);
+  }
+
+  .showcase-card-lead .showcase-summary {
+    font-size: var(--text-base);
+    max-width: 62ch;
+  }
+
+  .showcase-card-lead .showcase-quote {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.3;
+    color: var(--color-text);
+    max-width: 34ch;
+    margin-top: var(--space-5);
   }
 
   .showcase-card-head {

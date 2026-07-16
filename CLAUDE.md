@@ -4,7 +4,7 @@
 
 This is the official website for **iDempiere**, a powerful open-source enterprise application platform. It is not a product page — it is a community hub. The goal is not to sell, but to:
 
-1. Demonstrate that iDempiere is **robust, mature, and actively maintained** after 11+ years
+1. Demonstrate that iDempiere is **robust, mature, and actively maintained** after more than a decade
 2. Show the **community** behind the project: active, skilled, welcoming
 3. Make it unmistakably clear that this is **100% free and open source** — no open-core, no vendor lock-in, no tricks
 4. Encourage people to **join the community and contribute**
@@ -22,7 +22,7 @@ iDempiere is used both as a **full ERP/CRM/SCM system out of the box** and as a 
 - Build the palette around these two anchors. Derive neutrals (surfaces, borders, text) and accents from the primary blue using OKLCH for perceptually accurate tints and shades.
 
 ### Core Values (design and copy must reflect these)
-- **Freedom** — No lock-in, no vendor control, no restrictions.
+- **Freedom** — No lock-in, no vendor control, no restrictions. GPL v2 licensed.
 - **Community** — Supported by a worldwide network of skilled contributors, developers, implementors, and end-users.
 - **High Quality** — Proven in production. Has passed compliance audits in many countries.
 - **Flexibility** — The software adapts to the business — not the other way around. Highly customizable via OSGi plugin architecture.
@@ -45,16 +45,22 @@ iDempiere is used both as a **full ERP/CRM/SCM system out of the box** and as a 
 
 ## Tech Stack
 
-- **Framework:** Astro 5 (latest stable)
-- **Styling:** Tailwind CSS v4
+- **Framework:** Astro 7 (`^7.1.0`)
+- **Styling:** Tailwind CSS v4, wired through the `@tailwindcss/vite` plugin in `astro.config.mjs` (not the `@astrojs/tailwind` integration)
 - **Language:** TypeScript
-- **Content:** Astro Content Collections for Blog and Showcase
-- **Icons:** Lucide icons via `@lucide/astro`
+- **Icons:** inline SVG, hand-written in each component. `@lucide/astro` is in `dependencies` but **nothing imports it** — either use it or drop it, do not assume it is in play.
 - **Fonts:**
   - Display: `Cabinet Grotesk` (Fontshare) — bold, confident, not corporate
   - Body: `Satoshi` (Fontshare) — clean, readable, modern
-- **Build-time data:** Fetch GitHub API stats (contributors, latest release, commit count) at build time using Astro `fetch()` in `.astro` components
-- **Animations:** Subtle scroll-reveal using Intersection Observer. Respect `prefers-reduced-motion`.
+- **Build-time data:** `src/lib/github.ts` fetches GitHub stats at build time (`getRepoStats`, `getTopContributors`). See "Build-Time GitHub Data" below.
+- **Animations:** Subtle scroll-reveal using Intersection Observer. Respect `prefers-reduced-motion`. One implementation exists — the stat count-up in `TrustCommunity.astro`. Treat it as the reference pattern.
+
+### Not built yet
+
+Do not assume these exist just because they are described further down:
+
+- **Content Collections** — there is no `src/content/` and no `src/content/config.ts`. `Showcase.astro` is a hardcoded `STORIES` const. Blog does not exist.
+- **Routes** — only `src/pages/index.astro` and `src/pages/design-test.astro` exist. Every `navLinks` destination (`/download`, `/about/*`, `/community/*`, `/develop/*`, `/support/*`) is currently a dead link.
 
 ---
 
@@ -159,65 +165,63 @@ Dropdown behavior: click-triggered only, never hover. Panels close on outside cl
 
 ### Homepage Sections (in order)
 
-#### 1. Hero
+`src/pages/index.astro` renders exactly six sections. `Nav` and `Footer` come from `src/layouts/Base.astro`, not from the page.
+
+The page was deliberately consolidated from nine sections down to these six. The rules that drove it are standing guidance — hold the line on them:
+
+- **Each claim is made once**, in the section that owns it. If you catch yourself restating "no lock-in" or "community governed" in a new section, fold it into the value card that already owns it instead.
+- **Vary the rhythm.** Not every section gets the eyebrow + h2 + body triplet, and section padding deliberately differs (Trust & Community and Contribute & Donate breathe wider; Core Values is tighter).
+- **One destination per path.** No two links to the same content in one section.
+
+#### 1. Hero — `Hero.astro`
 - Headline: broad enough to cover both ERP and platform use cases
 - Sub-copy: one sentence acknowledging the dual nature (ERP out-of-the-box OR build your own enterprise apps on the platform)
-- Primary CTA: "Get iDempiere"
-- Secondary CTA: "Explore the Community" (ghost button)
-- Live maturity badge: "v[latest] · 11+ years active · [N] contributors"
-- No stock photography. Use a clean UI screenshot or abstract geometric that reflects the OSGi/modular architecture metaphor.
+- Primary CTA: "Get iDempiere". Secondary CTA: "Explore the Community" (ghost button)
+- Live maturity badge: `v[latest] · {YEARS_ACTIVE}+ years active · [N] contributors · GPL v2`, all resolved at build time
+- No stock photography. Uses an inline SVG architecture diagram reflecting the OSGi/modular metaphor.
 
-#### 2. Trust Bar
-- 4–5 bold statistics pulled at build time from GitHub or displayed as static values:
-  - Years active
-  - Contributors
-  - Countries with deployments
-  - Plugin count
-  - Compliance audits passed (if data available)
-- No copy beyond the numbers and their labels. Let the numbers speak.
+#### 2. Trust & Community — `TrustCommunity.astro`
+Merged from the old Trust Bar + Community Spotlight. Proof and the people behind it belong together; split apart they restated each other.
 
-#### 3. How People Use iDempiere
-- Two cards or tabs: "As an ERP System" and "As a Development Platform"
+- Two sub-columns: **left** = stats + organization tiles, **right** = contributor list
+- The four stats are Years active, Countries represented, Median users (largest deployment), Have contributed back. Sourced from the 2025 community survey except years active, which is computed. No copy beyond numbers and labels — let them speak.
+- Stat values count up on scroll (see "Animations"). Contributor rows are avatar + login + commit count, from `getTopContributors(15)`.
+- Degrades to a **single column** when contributor data is unavailable, rather than rendering an empty half.
+- **No activity/commit/ticket feed.** It was built and deliberately removed. Do not reintroduce one.
+
+#### 3. How People Use iDempiere — `HowPeopleUse.astro`
+- Two cards: "As an ERP system" and "As a development platform"
 - ERP card: full-featured ERP/CRM/SCM, production-proven, audit-ready
 - Platform card: OSGi framework, low-code enterprise app builder, bring your own business logic
-- This section resolves the dual-audience tension cleanly and immediately
+- Resolves the dual-audience tension cleanly and immediately
 
-#### 4. Core Values
-- Four values with short, honest descriptions — not marketing slogans:
-  - **Freedom** — No lock-in. No vendor. No open-core. Apache/MPL licensed and community-governed.
-  - **Community** — 11+ years of active contributors, worldwide. Not a company project.
-  - **High Quality** — Proven in regulated industries. Compliance audits passed in multiple countries.
-  - **Flexibility** — Adapts to your processes. Built on OSGi, so nothing is hardcoded.
-- Avoid icon-in-colored-circle layout. Use a 2x2 grid with typography-led cards.
+#### 4. Core Values — `CoreValues.astro`
+Also carries the open-source promise, which used to be its own section. The promise's claims now live inside the value cards that own them:
 
-#### 5. Community Spotlight
-- This is the emotional core of the page. Show the humans.
-- Recent activity: latest commits, forum posts, or releases (fetched at build time or static snapshot)
-- Contributor count or avatar grid
-- One or two authentic community quotes (from real members if available)
-- Link to Mattermost and community forum
-- CTA: "Join the Community"
+- **Freedom** — no paid tier, no paid plugins in the core, nothing held back. Carries the license link (GPL v2).
+- **Community** — no single company controls the roadmap; decisions made in the open. Carries the governance link.
+- **High Quality** — proven in regulated industries. Compliance audits passed in multiple countries.
+- **Flexibility** — adapts to your processes. Built on OSGi, so nothing is hardcoded.
 
-#### 6. Open Source Promise
-- Short, clear, no fluff
-- Three statements:
-  1. 100% open source. Always. (link to license)
-  2. No premium tier. No paid plugins in the core. No bait-and-switch.
-  3. Community governed. No single company controls the roadmap.
-- Simple layout. Let the words carry the weight.
+Do not add a separate "Open Source Promise" section back. Avoid icon-in-colored-circle layout; typography-led cards.
 
-#### 7. Support the Project (Donations)
-- This deserves its own full section with context, NOT a nav button
+#### 5. Showcase — `Showcase.astro`
+- Real deployment stories, each with monogram, label, summary, outcome, optional quote
+- Must include at least one non-ERP (platform) use case
+- Currently a hardcoded `STORIES` const — no content collection behind it yet
+
+#### 6. Contribute & Donate — `ContributeDonate.astro`
+Merged from the old Get Involved + Support the Project. One heading frames both: contribute time or money.
+
+- Two paths side by side: **Contribute** (5 routes in: code, docs, testing, community support, translation/design/events) and **Donate**
 - Framing: "iDempiere is free because people choose to keep it that way"
-- Explain what donations fund: infrastructure, community events, documentation, development bounties
-- Primary CTA: "Donate to iDempiere" (warm, not transactional)
-- Secondary: "Other ways to contribute" (code, docs, testing, translation)
-- Use a warm visual treatment — this section should feel human and grateful, not like a fundraising campaign
+- Donate column explains what donations fund: infrastructure, community events, documentation, development bounties. Warm visual treatment — grateful, not a fundraising campaign.
+- **Exactly one CTA per column**: "Join the Community" and "Donate to iDempiere". Donations stay here, never in the nav.
 
-#### 8. Footer
-- Full nav tree in columns (this is where the 19+ subpages live without crowding the header)
-- Logo + one-line mission statement
-- License info + GitHub link + social links (Mattermost, Google Groups)
+#### Footer — `Footer.astro` (via `Base.astro`)
+- Full nav tree in columns (where the subpages live without crowding the header)
+- Logo + one-line mission statement (uses `YEARS_ACTIVE`)
+- License info (GPL v2) + GitHub link + social links (Mattermost, Google Groups)
 - "Get iDempiere" repeated once as a footer CTA
 - Copyright
 
@@ -240,39 +244,47 @@ These exist but the homepage wireframe is the priority. Build these after the ho
 
 ## Astro-Specific Implementation Notes
 
-### Content Collections
+### Data sources
 
-Define in `src/content/config.ts`:
-- `blog` collection — posts with title, date, author, tags, excerpt
-- `showcase` collection — entries with title, description, category (`erp` | `platform`), country, logo
+- **`src/data/project.ts`** — `FOUNDING_YEAR` (2011) and `YEARS_ACTIVE`, computed at build time. **Never hardcode a year count in copy.** Import `YEARS_ACTIVE`. Consumers: `Hero.astro` (badge text + aria-label), `Footer.astro` (mission line), `trustProof.ts` (the years-active stat). Because this is a static build, the value freezes at build time — the site must be rebuilt at least once a year to stay accurate.
+- **`src/data/trustProof.ts`** — `TRUST_STATS` and `TRUST_ORGANIZATIONS` (14 orgs). Stats come from the 2025 community survey (88 respondents) and are the single source of truth. Do not duplicate a stat's value elsewhere in a derived field.
+- **`src/data/contributors.json`** — committed snapshot of the top 20 contributors. Keys: `capturedAt`, `source`, `contributors`.
+- **`src/data/navLinks.ts`** — nav trees shared by `Nav.astro` and `Footer.astro`.
 
 ### Build-Time GitHub Data
 
-Fetch in a shared `src/lib/github.ts` utility used by homepage components:
+`src/lib/github.ts` exports two functions, both awaited in component frontmatter:
 
-```ts
-// src/lib/github.ts
-export async function getRepoStats() {
-  const repo = await fetch('https://api.github.com/repos/idempiere/idempiere').then(r => r.json());
-  const contributors = await fetch('https://api.github.com/repos/idempiere/idempiere/contributors?per_page=1&anon=true', {
-    headers: { 'Accept': 'application/vnd.github.v3+json' }
-  });
-  const latestRelease = await fetch('https://api.github.com/repos/idempiere/idempiere/releases/latest').then(r => r.json());
-  return {
-    stars: repo.stargazers_count,
-    forks: repo.forks_count,
-    latestRelease: latestRelease.tag_name,
-  };
-}
+- **`getRepoStats()`** — repo, latest release, and total contributor count (parsed from the `Link` header's `rel="last"` page). On failure returns a hardcoded `FALLBACK` const. Does **not** use the snapshot.
+- **`getTopContributors(count)`** — top contributors. On any failure (non-ok, empty, throw) returns `snapshot.contributors.slice(0, count)` from `contributors.json`. Avatars are normalized to `?s=120` for a 40px slot.
+
+**Rate limiting — read this before touching the fetch layer.** `github.ts` sends no `Authorization` header, so builds are **always unauthenticated**: 60 requests/hour per IP. Hitting that limit is routine during local dev, because the dev server re-renders on every save. The committed snapshot is what keeps a rate-limited build correct — it is not decoration. `GITHUB_TOKEN` is honored **only** by the refresh script, not by builds; wiring it into `github.ts` would be a real improvement.
+
+Refresh the snapshot with:
+
+```bash
+npm run refresh:contributors
 ```
 
-Use `Astro.glob` or `getCollection` for blog and showcase pages.
+`scripts/refresh-contributors.mjs` reads the official API first (so the snapshot matches what a normal build renders), honors `GITHUB_TOKEN`, and falls back to `github.com/.../graphs/contributors-data` — a different host with a separate rate budget. That fallback attributes commits slightly differently (it disagreed with the API by up to ~40% on some counts), so it warns when used and is a last resort.
+
+### Content Collections — not built
+
+There is no `src/content/`. When adding it, define in `src/content/config.ts`:
+- `blog` collection — posts with title, date, author, tags, excerpt
+- `showcase` collection — entries with title, description, category (`erp` | `platform`), country, logo
+
+`Showcase.astro` currently holds its stories in a local const and would migrate to the `showcase` collection.
 
 ### Routing
 
+**What exists today:** only `src/pages/index.astro` and `src/pages/design-test.astro` (a standalone design-system reference page that does not use `Base.astro`). Every nav and footer link to the routes below is currently dead — the nav trees in `navLinks.ts` are built out ahead of the pages.
+
+Planned tree:
+
 ```
 src/pages/
-  index.astro          ← Homepage
+  index.astro          ← Homepage (built)
   donate.astro         ← Dedicated donation page
   blog/
     index.astro
@@ -294,10 +306,10 @@ src/pages/
 
 ### SEO
 
-- Use `@astrojs/sitemap`
+- `@astrojs/sitemap` is configured in `astro.config.mjs`; `site` is set to `https://idempiere.org`
 - Preserve URL slugs from the current WordPress site where possible to avoid losing search equity
 - Every page: `<title>`, `<meta name="description">`, Open Graph tags
-- Use the `<SEO>` component pattern in a shared `src/components/SEO.astro`
+- SEO lives in `src/layouts/Base.astro` — it takes `title`/`description` props and derives the canonical URL from `Astro.site`. There is no `SEO.astro` component; pass props to `Base` instead of building one.
 
 ---
 
@@ -313,25 +325,32 @@ src/pages/
 - No sticky cookie banner + sticky header + sticky footer stacking on mobile
 - No colored side borders on cards
 - No em dashes in copy
+- No restating the same claim in a second section — fold it into the one that owns it
+- No hardcoded year counts or license names in copy — import `YEARS_ACTIVE`, and the license is GPL v2
+- No mock, dummy, or invented contributors. If real data is unavailable, use the snapshot or show nothing.
+- No staggered stat reveals or bouncy/overshooting counters — that is the SaaS-template tell
 
 ---
 
 ## Quality Checklist Before Shipping
 
-- [ ] Homepage renders correctly at 375px (mobile) and 1280px+ (desktop)
+- [ ] Homepage renders correctly at 375px (mobile) and 1280px+ (desktop), with no horizontal overflow
 - [ ] All nav dropdowns work on mobile (touch)
-- [ ] Trust Bar numbers are real (fetched or manually verified)
+- [ ] Trust stats are real (fetched or manually verified against the survey)
+- [ ] Years active and license are never hardcoded — years come from `YEARS_ACTIVE`, the license is GPL v2
 - [ ] "Get iDempiere" is the clearest primary action on every page
 - [ ] Donation section has context, not just a button
 - [ ] Showcase includes at least one non-ERP use case
-- [ ] No placeholder content shipped
-- [ ] GitHub stats fetch gracefully degrades if API is unavailable (show static fallback values)
-- [ ] `prefers-reduced-motion` respected in all animations
+- [ ] No placeholder content shipped, and **no invented people or fabricated data** — contributor names, avatars and counts must be real (live API or the committed snapshot), never mock
+- [ ] No claim is restated across sections
+- [x] GitHub data degrades gracefully when the API is rate limited — `getTopContributors` falls back to `contributors.json`, `getRepoStats` to its `FALLBACK` const
+- [ ] `prefers-reduced-motion` respected in all animations. JS-driven motion (the count-up) needs a `matchMedia` guard — a CSS `@media` block cannot stop it
+- [ ] JS-driven enhancements degrade: the real value is server-rendered and correct with no JS
 - [ ] All images have `alt`, `width`, `height`, `loading="lazy"`
 - [ ] Semantic HTML: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`
 - [ ] One `<h1>` per page, heading hierarchy never skips levels
-- [ ] `@astrojs/sitemap` configured
-- [ ] Open Graph tags on every page
+- [x] `@astrojs/sitemap` configured
+- [x] Open Graph tags (in `Base.astro`)
 
 ---
 

@@ -31,21 +31,7 @@ const stats = TRUST_STATS.map((stat) => {
 <section class="tc" aria-labelledby="tc-heading">
   <div class="tc-inner">
 
-    <p class="tc-eyebrow" aria-hidden="true">
-      <span class="tc-eyebrow-dot"></span>
-      Community &amp; adoption
-    </p>
-
     <h2 id="tc-heading" class="tc-h2">Used in production, built in the open</h2>
-
-    <p class="tc-body">
-      iDempiere is not a hobby project. Our 2025 community survey collected 88
-      responses from 36 countries, and the deployments described range from
-      small teams of 10 people to a single implementation supporting more than
-      40,000 users. The organizations that use it most also contribute the most
-      back, and every release is shaped by contributors, implementors, and end
-      users working in the open.
-    </p>
 
     <div class:list={['tc-grid', { 'tc-grid-single': !hasPeople }]}>
 
@@ -133,44 +119,18 @@ const stats = TRUST_STATS.map((stat) => {
     margin: 0 auto;
   }
 
-  /* ─── Eyebrow ─────────────────────────────────────────────────────── */
-  .tc-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--text-xs);
-    font-weight: 700;
-    color: var(--color-primary);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 0 0 var(--space-5) 0;
-  }
-
-  .tc-eyebrow-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
-  }
-
-  /* ─── Heading & copy ──────────────────────────────────────────────── */
+  /* ─── Heading ─────────────────────────────────────────────────────── */
+  /* No eyebrow and no lede here. The stats are the argument, and any prose
+     summarising them would just restate the numbers sitting right below. */
   .tc-h2 {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: var(--tracking-heading);
     line-height: 1.05;
     color: var(--color-text);
-    margin: 0 0 var(--space-5) 0;
-  }
-
-  .tc-body {
-    font-size: var(--text-base);
-    color: var(--color-text-muted);
-    line-height: 1.6;
-    max-width: 68ch;
     margin: 0 0 var(--space-12) 0;
+    max-width: 20ch;
   }
 
   /* ─── Two sub-columns: proof (left) / people (right) ──────────────── */
@@ -204,50 +164,31 @@ const stats = TRUST_STATS.map((stat) => {
   }
 
   /* ─── Stats (2x2) ─────────────────────────────────────────────────── */
+  /* Previously boxed in by a top/bottom border, a vertical rule between the
+     columns and a rule between the rows. Six hairlines around four numbers
+     read as a table. The numbers are large enough to hold the grid on their
+     own, so the rules are gone and the space does the separating. */
   .tc-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6) var(--space-8);
-    margin: 0 0 var(--space-10) 0;
-    padding: var(--space-8) 0;
-    border-top: 1px solid var(--color-divider);
-    border-bottom: 1px solid var(--color-divider);
+    gap: var(--space-10) var(--space-8);
+    margin: 0 0 var(--space-12) 0;
   }
 
   .tc-stat {
     display: flex;
     flex-direction: column;
-    position: relative;
   }
 
-  /* Right-hand column of each row gets a vertical rule */
-  .tc-stat:nth-child(even) {
-    padding-left: var(--space-6);
-  }
-
-  .tc-stat:nth-child(even)::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 2px;
-    bottom: 2px;
-    width: 1px;
-    background: var(--color-divider);
-  }
-
-  /* Second row sits below a horizontal rule */
-  .tc-stat:nth-child(n + 3) {
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--color-divider);
-  }
-
+  /* The largest type on the page after the h1. This section's whole job is
+     the evidence, so the evidence is what carries the scale. */
   .tc-stat-value {
     order: 1;
     font-family: var(--font-display);
-    font-size: var(--text-2xl);
+    font-size: clamp(2.75rem, 1.5rem + 4vw, 4.25rem);
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    line-height: 0.95;
     color: var(--color-primary);
     margin: 0;
   }
@@ -426,20 +367,7 @@ const stats = TRUST_STATS.map((stat) => {
   @media (max-width: 480px) {
     .tc-stats {
       grid-template-columns: 1fr;
-    }
-
-    /* Single column: no vertical rules, every stat after the first gets a rule */
-    .tc-stat:nth-child(even) {
-      padding-left: 0;
-    }
-
-    .tc-stat:nth-child(even)::before {
-      display: none;
-    }
-
-    .tc-stat:not(:first-child) {
-      padding-top: var(--space-6);
-      border-top: 1px solid var(--color-divider);
+      gap: var(--space-8);
     }
 
     .tc-org-grid,

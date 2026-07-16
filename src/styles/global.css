@@ -18,6 +18,19 @@
   --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
   --text-3xl:  clamp(2.5rem,   1rem    + 4vw,    5rem);
 
+  /* Optical tracking. Large display type needs more negative tracking than
+     small type to look evenly spaced, so track by size rather than applying
+     one value to every heading. */
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.03em;
+  --tracking-tight:   -0.02em;
+  --tracking-label:    0.08em;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
   /* Spacing (4px base) */
   --space-1:  4px;
   --space-2:  8px;
@@ -53,7 +66,9 @@
   /* Text */
   --color-text:           #14202e;
   --color-text-muted:     #4a6077;
-  --color-text-faint:     #8da3b8;
+  /* Was #8da3b8, which read at 2.6:1 on white and failed AA everywhere it was
+     used as text (hero badge, stat sublabels, contributor counts). */
+  --color-text-faint:     #5a7490;
   --color-text-inverse:   #ffffff;
 
   /* Semantic */
@@ -71,8 +86,10 @@
   --color-divider:        #243648;
   --color-border:         #2d4259;
   --color-text:           #c8d8e8;
-  --color-text-muted:     #6b8aaa;
-  --color-text-faint:     #3d5a77;
+  /* Both lifted: #6b8aaa/#3d5a77 fell to 3.8:1 and 1.9:1 on the lighter dark
+     surfaces. These clear 4.5:1 on bg, surface, and surface-2 alike. */
+  --color-text-muted:     #93b0c9;
+  --color-text-faint:     #7ba0be;
   --color-text-inverse:   #0d1520;
   --color-primary:        #4da3e0;
   --color-primary-hover:  #2b8fd4;
@@ -118,6 +135,12 @@ a:hover {
   color: var(--color-primary-hover);
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 /* ─── Utility Classes ────────────────────────────────────────────────────────── */
 
 /* Surfaces */
@@ -144,7 +167,7 @@ a:hover {
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 2px solid transparent;
   cursor: pointer;
   text-decoration: none;
@@ -192,7 +215,7 @@ a:hover {
 .card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: var(--space-6);
 }
 

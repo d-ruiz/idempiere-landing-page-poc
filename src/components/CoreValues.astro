@@ -62,21 +62,18 @@ const AUDIENCE_ROWS = [
         <ul class="values-list" role="list">
           {VALUES.map((v) => (
             <li class="value-item">
-              <span class="value-marker" aria-hidden="true"></span>
-              <div>
-                <h3 class="value-title">{v.title}</h3>
-                <p class="value-desc">{v.desc}</p>
-                {v.href && (
-                  <a
-                    href={v.href}
-                    class="value-link"
-                    target={v.href.startsWith('http') ? '_blank' : undefined}
-                    rel={v.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  >
-                    {v.linkLabel} &rarr;
-                  </a>
-                )}
-              </div>
+              <h3 class="value-title">{v.title}</h3>
+              <p class="value-desc">{v.desc}</p>
+              {v.href && (
+                <a
+                  href={v.href}
+                  class="value-link"
+                  target={v.href.startsWith('http') ? '_blank' : undefined}
+                  rel={v.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {v.linkLabel} &rarr;
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -132,8 +129,8 @@ const AUDIENCE_ROWS = [
   .values-h2 {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: var(--tracking-heading);
     line-height: 1.05;
     color: var(--color-text);
     margin: 0 0 var(--space-12) 0;
@@ -154,10 +151,11 @@ const AUDIENCE_ROWS = [
     padding: 0;
   }
 
+  /* Typography-led: the blue bar that used to run down the left of every item
+     was a colored side border, and it was doing the separating that the rule
+     and the title weight should be doing. */
   .value-item {
-    display: flex;
-    gap: var(--space-4);
-    padding: var(--space-5) 0;
+    padding: var(--space-6) 0;
     border-top: 1px solid var(--color-divider);
   }
 
@@ -165,28 +163,21 @@ const AUDIENCE_ROWS = [
     padding-bottom: 0;
   }
 
-  .value-marker {
-    flex-shrink: 0;
-    width: 3px;
-    align-self: stretch;
-    background: var(--color-primary);
-    border-radius: 2px;
-  }
-
   .value-title {
     font-family: var(--font-display);
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-heading);
+    line-height: 1.1;
     color: var(--color-text);
-    margin: 0 0 var(--space-2) 0;
+    margin: 0 0 var(--space-3) 0;
   }
 
   .value-desc {
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
     color: var(--color-text-muted);
     line-height: 1.6;
-    max-width: 46ch;
+    max-width: 58ch;
     margin: 0;
   }
 
