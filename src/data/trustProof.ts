@@ -1,4 +1,34 @@
+import type { ImageMetadata } from 'astro';
 import { YEARS_ACTIVE } from './project';
+
+import adaxa from '../assets/logos/adaxa.png';
+import bxService from '../assets/logos/bx-service.png';
+import chuckBoecking from '../assets/logos/chuck-boecking.png';
+import cloudempiere from '../assets/logos/cloudempiere.png';
+import devco from '../assets/logos/devco.svg';
+import globalqss from '../assets/logos/globalqss.jpg';
+import jpiere from '../assets/logos/jpiere.png';
+import logilite from '../assets/logos/logilite.png';
+import reka from '../assets/logos/reka.png';
+import tgi from '../assets/logos/tgi.png';
+import trekGlobal from '../assets/logos/trek-global.jpg';
+import upalicha from '../assets/logos/upalicha.png';
+import zuellig from '../assets/logos/zuellig.png';
+
+// Circular flags, vendored from circle-flags. See src/assets/flags/README.md for
+// why these are files and not emoji.
+import flagAU from '../assets/flags/au.svg';
+import flagBR from '../assets/flags/br.svg';
+import flagCO from '../assets/flags/co.svg';
+import flagDE from '../assets/flags/de.svg';
+import flagFR from '../assets/flags/fr.svg';
+import flagID from '../assets/flags/id.svg';
+import flagIN from '../assets/flags/in.svg';
+import flagJP from '../assets/flags/jp.svg';
+import flagRU from '../assets/flags/ru.svg';
+import flagSK from '../assets/flags/sk.svg';
+import flagTH from '../assets/flags/th.svg';
+import flagUS from '../assets/flags/us.svg';
 
 export interface TrustStat {
   id: string;
@@ -9,10 +39,9 @@ export interface TrustStat {
 
 export interface Organization {
   name: string;
-  monogram: string;
   country: string | null;
-  flag: string | null; // emoji flag(s), space-separated when an org spans multiple countries
-  logoSrc?: string; // reserved for a future real-logo swap-in; unused today
+  flag: ImageMetadata | null; // one circular flag; an org spanning countries picks its base
+  logo: ImageMetadata;
 }
 
 // Source: 2025 iDempiere community survey (survey-3046528.xlsx), 88 valid respondents.
@@ -46,20 +75,25 @@ export const TRUST_STATS: TrustStat[] = [
 
 // Source: idempiere.org/organizations, /solutions, /showcase (fetched 2026-07-03).
 // This is a curated subset: the organizations known to use iDempiere the most
-// and to contribute the most back to the project, not the full list.
+// and to contribute the most back to the project, not the full list. The
+// section renders that caveat in its own copy, so keep the two in agreement:
+// an org that does not regularly contribute back does not belong here.
+//
+// Every entry carries a real logo. An organization without one does not belong
+// here: there is no monogram or initials fallback any more, so adding an org
+// means adding its asset to src/assets/logos first.
 export const TRUST_ORGANIZATIONS: Organization[] = [
-  { name: 'Trek Global', monogram: 'TG', country: 'USA', flag: '🇺🇸' },
-  { name: 'JPiere', monogram: 'JP', country: 'Japan', flag: '🇯🇵' },
-  { name: 'BX Service GmbH', monogram: 'BX', country: 'Germany', flag: '🇩🇪' },
-  { name: 'Chuck Boecking Academy', monogram: 'CB', country: 'USA', flag: '🇺🇸' },
-  { name: 'Adaxa', monogram: 'AD', country: 'Australia', flag: '🇦🇺' },
-  { name: 'dev&Co', monogram: 'DC', country: 'Brazil', flag: '🇧🇷' },
-  { name: 'Cloudempiere', monogram: 'CE', country: 'Slovakia', flag: '🇸🇰' },
-  { name: 'Logilite', monogram: 'LO', country: 'India', flag: '🇮🇳' },
-  { name: 'U Palicha', monogram: 'UP', country: 'Russia', flag: '🇷🇺' },
-  { name: 'Zuellig Industrial', monogram: 'ZI', country: 'Thailand', flag: '🇹🇭' },
-  { name: 'Quality Systems and Solutions', monogram: 'QS', country: 'Colombia', flag: '🇨🇴' },
-  { name: 'TGI – Techniques Gestion Informatique', monogram: 'TGI', country: 'France', flag: '🇫🇷' },
-  { name: 'Reka Estu Digital', monogram: 'RE', country: 'Indonesia', flag: '🇮🇩' },
-  { name: 'S-Piere Technology Consultancy WLL', monogram: 'SP', country: 'Bahrain · USA · India', flag: '🇧🇭 🇺🇸 🇮🇳' },
+  { name: 'Trek Global', country: 'USA', flag: flagUS, logo: trekGlobal },
+  { name: 'JPiere', country: 'Japan', flag: flagJP, logo: jpiere },
+  { name: 'BX Service GmbH', country: 'Germany', flag: flagDE, logo: bxService },
+  { name: 'Chuck Boecking Academy', country: 'USA', flag: flagUS, logo: chuckBoecking },
+  { name: 'Adaxa', country: 'Australia', flag: flagAU, logo: adaxa },
+  { name: 'dev&Co', country: 'Brazil', flag: flagBR, logo: devco },
+  { name: 'Cloudempiere', country: 'Slovakia', flag: flagSK, logo: cloudempiere },
+  { name: 'Logilite', country: 'India', flag: flagIN, logo: logilite },
+  { name: 'U Palicha', country: 'Russia', flag: flagRU, logo: upalicha },
+  { name: 'Zuellig Industrial', country: 'Thailand', flag: flagTH, logo: zuellig },
+  { name: 'Quality Systems and Solutions', country: 'Colombia', flag: flagCO, logo: globalqss },
+  { name: 'TGI – Techniques Gestion Informatique', country: 'France', flag: flagFR, logo: tgi },
+  { name: 'Reka Estu Digital', country: 'Indonesia', flag: flagID, logo: reka },
 ];

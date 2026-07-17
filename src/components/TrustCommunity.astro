@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { TRUST_STATS, TRUST_ORGANIZATIONS } from '../data/trustProof';
 import { getTopContributors } from '../lib/github';
 
@@ -25,6 +26,23 @@ const stats = TRUST_STATS.map((stat) => {
     count: parts ? Number(parts[1]) : null,
     suffix: parts ? parts[2] : '',
   };
+});
+
+// Real logos, so the aspect ratios are whatever each organization happens to
+// use: from 1:1 (U Palicha) to 5.3:1 (Zuellig). Fitting each one inside a box
+// that caps *both* width and height is what keeps a wide wordmark and a square
+// mark at comparable visual weight. A wordmark hits the width cap and renders
+// short; a square mark hits the height cap and stays narrow.
+const LOGO_BOX_W = 132;
+const LOGO_BOX_H = 44;
+
+// Computing the fitted size here rather than leaving it to object-fit means the
+// width/height attributes Astro emits are the real rendered size, so the tiles
+// hold their space before the images decode.
+const organizations = TRUST_ORGANIZATIONS.map((org) => {
+  const ratio = org.logo.width / org.logo.height;
+  const width = Math.round(Math.min(LOGO_BOX_W, LOGO_BOX_H * ratio));
+  return { ...org, width, height: Math.round(width / ratio) };
 });
 ---
 
@@ -53,20 +71,39 @@ const stats = TRUST_STATS.map((stat) => {
           ))}
         </dl>
 
-        <h3 class="tc-col-h3">Organizations that use and build it</h3>
+        <div class="tc-org-head">
+          <h3 class="tc-col-h3">Organizations that give back the most</h3>
+          <p class="tc-org-lede">
+            Many more organizations run iDempiere. These are the ones contributing to the project
+            on a regular basis, and a good place to start if you
+            want help.
+          </p>
+        </div>
 
         <ul class="tc-org-grid" role="list">
-          {TRUST_ORGANIZATIONS.map((org) => (
+          {organizations.map((org) => (
             <li class="tc-org-tile card">
-              <div class="tc-org-top">
-                <span class="tc-org-monogram" aria-hidden="true">{org.monogram}</span>
-                {org.flag && <span class="tc-org-flag" aria-hidden="true">{org.flag}</span>}
+              <div class="tc-org-plate">
+                <Image
+                  src={org.logo}
+                  alt=""
+                  width={org.width}
+                  height={org.height}
+                  densities={[2]}
+                />
               </div>
               <span class="tc-org-name">{org.name}</span>
-              {org.country && <span class="tc-org-country">{org.country}</span>}
+              <div class="tc-org-meta">
+                {org.flag && (
+                  <Image class="tc-org-flag" src={org.flag} alt="" width={18} height={18} />
+                )}
+                {org.country && <span class="tc-org-country">{org.country}</span>}
+              </div>
             </li>
           ))}
         </ul>
+
+        <a href="/community/organizations" class="tc-link tc-org-link">See all organizations &rarr;</a>
       </div>
 
       {hasPeople && (
@@ -221,6 +258,26 @@ const stats = TRUST_STATS.map((stat) => {
   }
 
   /* ─── Organization grid ───────────────────────────────────────────── */
+  /* The tiles are a curated selection, not the full population of users, so the
+     lede has to say so: 13 logos with no caveat read as "these are the only
+     ones". Muted and small, because the stats above it are the argument here
+     and a second block of body-weight prose would compete with them. */
+  .tc-org-head {
+    margin-bottom: var(--space-5);
+  }
+
+  .tc-org-head .tc-col-h3 {
+    margin-bottom: var(--space-2);
+  }
+
+  .tc-org-lede {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin: 0;
+    max-width: 60ch;
+  }
+
   .tc-org-grid {
     list-style: none;
     margin: 0;
@@ -234,7 +291,10 @@ const stats = TRUST_STATS.map((stat) => {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-2);
+    gap: var(--space-3);
+    /* Lighter than the .card default of --space-6. 24px of padding around a
+       44px-tall logo leaves the plate looking stranded. */
+    padding: var(--space-4);
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
 
@@ -243,31 +303,26 @@ const stats = TRUST_STATS.map((stat) => {
     transform: translateY(-2px);
   }
 
-  .tc-org-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-  }
-
-  .tc-org-monogram {
-    width: 40px;
-    height: 40px;
+  /* These are the logos each organization actually publishes, and they do not
+     agree with each other: Zuellig is pure black on transparent and would
+     disappear on the dark theme, while Trek Global, Quality Systems and
+     Logilite have a white background baked into the file and would show as a
+     white box on it. A constant white plate resolves both without per-logo
+     filters, which would wreck the colored marks (Adaxa, Reka, Logilite).
+     In light mode it sits on the white card and is invisible. It stays white
+     in dark mode by design, so do not switch it to a surface token. */
+  .tc-org-plate {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
-    background: var(--color-surface-offset);
-    border: 1px solid var(--color-border);
-    color: var(--color-primary);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--text-xs);
+    width: 100%;
+    height: 60px;
+    border-radius: var(--radius-sm);
+    background: #ffffff;
   }
 
-  .tc-org-flag {
-    font-size: var(--text-lg);
-    line-height: 1;
+  .tc-org-plate img {
+    display: block;
   }
 
   .tc-org-name {
@@ -277,10 +332,31 @@ const stats = TRUST_STATS.map((stat) => {
     line-height: 1.3;
   }
 
+  .tc-org-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: auto;
+  }
+
+  /* The artwork is already a circle (a 512x512 square masked to one), so there
+     is nothing to crop here: it only needs sizing. Emoji flags were the obvious
+     alternative and are the wrong tool. Cropping one to a circle mangles the
+     vertical tricolours, the glyphs are wavy and leave gaps in the corners,
+     every platform draws them differently, and Windows draws no flag at all. */
+  .tc-org-flag {
+    display: block;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    /* Stops the pale flags (Japan) dissolving into the card behind them */
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+    border-radius: 50%;
+  }
+
   .tc-org-country {
     font-size: var(--text-xs);
     color: var(--color-text-faint);
-    margin-top: auto;
   }
 
   /* ─── Contributor list (avatar + login + count) ───────────────────── */
@@ -341,6 +417,13 @@ const stats = TRUST_STATS.map((stat) => {
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-primary);
+  }
+
+  /* Matches the gap the contributor list's own margin-bottom gives the link
+     below it, so both columns' links sit at the same rhythm. */
+  .tc-org-link {
+    display: inline-block;
+    margin-top: var(--space-6);
   }
 
   /* ─── Responsive ──────────────────────────────────────────────────── */

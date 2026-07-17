@@ -137,11 +137,14 @@ const AUDIENCE_ROWS = [
   }
 
   /* ─── Two-column layout ───────────────────────────────────────────── */
+  /* --space-14 is not in the scale (it jumps 12 to 16), so this margin used to
+     be invalid and collapse to 0, leaving the audience strip crowded against
+     the last value. */
   .values-columns {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     gap: var(--space-16);
-    margin: 0 0 var(--space-14) 0;
+    margin: 0 0 var(--space-16) 0;
   }
 
   /* ─── Value list (left) ───────────────────────────────────────────── */
@@ -155,7 +158,7 @@ const AUDIENCE_ROWS = [
      was a colored side border, and it was doing the separating that the rule
      and the title weight should be doing. */
   .value-item {
-    padding: var(--space-6) 0;
+    padding: var(--space-8) 0;
     border-top: 1px solid var(--color-divider);
   }
 
@@ -190,8 +193,13 @@ const AUDIENCE_ROWS = [
   }
 
   /* ─── Proof block (right) ─────────────────────────────────────────── */
+  /* White on a near-white section background left this floating with only a
+     hairline to hold it. The tinted surface is what separates it, so the border
+     can go and it reads as an aside rather than a card that lost its shadow. */
   .values-proof {
-    padding: var(--space-8);
+    background-color: var(--color-surface-2);
+    border: none;
+    padding: var(--space-10);
   }
 
   .values-proof-label {
@@ -200,7 +208,7 @@ const AUDIENCE_ROWS = [
     color: var(--color-text-faint);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    margin: 0 0 var(--space-5) 0;
+    margin: 0 0 var(--space-6) 0;
   }
 
   .proof-list {
@@ -209,13 +217,15 @@ const AUDIENCE_ROWS = [
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    gap: var(--space-6);
   }
 
+  /* Was --text-sm, which set the summary smaller than the copy it summarises.
+     This is the scannable version, so it reads at body size. */
   .proof-item {
     display: flex;
-    gap: var(--space-3);
-    font-size: var(--text-sm);
+    gap: var(--space-4);
+    font-size: var(--text-base);
     color: var(--color-text);
     line-height: 1.55;
   }

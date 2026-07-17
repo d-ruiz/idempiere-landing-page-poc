@@ -45,6 +45,7 @@ export const communityLinks: NavLink[] = [
   { label: 'Mattermost Chat', href: '/community/mattermost' },
   { label: 'Community Forum', href: '/community/forum' },
   { label: 'Contributors', href: '/community/contributors' },
+  { label: 'Organizations', href: '/community/organizations' },
   { label: 'Events', href: '/community/events' },
   { label: 'Code of Conduct', href: '/community/code-of-conduct' },
   { label: 'Governance', href: '/community/governance' },
