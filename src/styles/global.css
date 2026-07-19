@@ -126,6 +126,13 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text);
 }
 
+/* The one device for emphasis inside a heading: the word the section turns on,
+   in primary blue rather than italic. At most one per heading. */
+h1 em, h2 em, h3 em {
+  font-style: normal;
+  color: var(--color-primary);
+}
+
 a {
   color: var(--color-primary);
   text-decoration: none;
