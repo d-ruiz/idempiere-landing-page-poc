@@ -3,8 +3,8 @@ import { getRepoStats } from '../lib/github';
 import { YEARS_ACTIVE } from '../data/project';
 
 const stats = await getRepoStats();
-const version = stats.latestRelease ?? 'v13.0';
-const contributors = stats.contributors ?? 100;
+// getRepoStats() falls back per field, so both values are always present.
+const { latestRelease: version, contributors } = stats;
 ---
 
 <section class="hero" aria-labelledby="hero-heading">
@@ -250,12 +250,6 @@ const contributors = stats.contributors ?? 100;
       width: 100%;
       justify-content: center;
     }
-  }
-
-  /* ─── Dark mode ───────────────────────────────────────────────────── */
-  [data-theme='dark'] .hero {
-    background: var(--color-surface);
-    border-bottom-color: var(--color-divider);
   }
 
   /* ─── Motion ──────────────────────────────────────────────────────── */

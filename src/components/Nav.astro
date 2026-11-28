@@ -179,7 +179,7 @@ import {
   role="dialog"
   aria-modal="true"
   aria-label="Navigation"
-  aria-hidden="true"
+  inert
 >
   <div class="nav-drawer-header">
     <a href="/" class="nav-logo" aria-label="iDempiere home">
@@ -776,7 +776,12 @@ import {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAll();
+    if (e.key !== 'Escape') return;
+    const open = triggers.find((t) => t.getAttribute('aria-expanded') === 'true');
+    closeAll();
+    // Return focus to the trigger, as the in-panel Escape handler does, so
+    // keyboard users are not dropped back at the top of the page.
+    open?.focus();
   });
 
   // ─── Mobile drawer ──────────────────────────────────────────────────
@@ -789,7 +794,9 @@ import {
     drawer?.classList.add('is-open');
     overlay?.classList.add('is-open');
     hamburger?.setAttribute('aria-expanded', 'true');
-    drawer?.setAttribute('aria-hidden', 'false');
+    // The closed drawer is only translated off-screen, so `inert` is what keeps
+    // its links out of the Tab order and the accessibility tree.
+    drawer?.removeAttribute('inert');
     document.body.style.overflow = 'hidden';
     drawerClose?.focus();
   }
@@ -798,7 +805,7 @@ import {
     drawer?.classList.remove('is-open');
     overlay?.classList.remove('is-open');
     hamburger?.setAttribute('aria-expanded', 'false');
-    drawer?.setAttribute('aria-hidden', 'true');
+    drawer?.setAttribute('inert', '');
     document.body.style.overflow = '';
     hamburger?.focus();
   }
@@ -808,7 +815,28 @@ import {
   overlay?.addEventListener('click', closeDrawer);
 
   drawer?.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDrawer();
+    if (e.key === 'Escape') {
+      closeDrawer();
+      return;
+    }
+
+    // aria-modal promises focus stays inside: wrap Tab at both ends.
+    if (e.key === 'Tab' && drawer) {
+      const focusable = Array.from(
+        drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+      ).filter((el) => !el.closest('[hidden]'));
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      if (!first || !last) return;
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   // ─── Mobile accordion ───────────────────────────────────────────────

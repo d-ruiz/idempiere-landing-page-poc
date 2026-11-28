@@ -1,9 +1,17 @@
 import snapshot from '../data/contributors.json';
 
+const REPO = 'idempiere/idempiere';
+const API = `https://api.github.com/repos/${REPO}`;
+
+// Contributor and commit counts are for master. GitHub's /contributors endpoint
+// counts commits on the repository's default branch, so getRepoStats() checks
+// that the default branch is still master and warns if it ever changes.
+const EXPECTED_DEFAULT_BRANCH = 'master';
+
 export interface RepoStats {
+  /** Latest stable version, e.g. "v13", from the highest release-N branch. */
   latestRelease: string;
-  stars: number;
-  forks: number;
+  /** Total contributors to master, anonymous included. */
   contributors: number;
 }
 
@@ -14,44 +22,102 @@ export interface Contributor {
   contributions: number;
 }
 
+// Used per field when its request fails (rate limit, network, API change).
+// Checked 2026-11-28:
+// - release-13 is the newest release branch.
+// - 79 named contributors on master, per github.com/.../graphs/contributors-data.
+//   That excludes commits with no GitHub account, so it is a lower bound of
+//   the live anon=true count and "79+" stays true either way.
 const FALLBACK: RepoStats = {
-  latestRelease: 'v13.0',
-  stars: 186,
-  forks: 168,
-  contributors: 100,
+  latestRelease: 'v13',
+  contributors: 79,
 };
 
-export async function getRepoStats(): Promise<RepoStats> {
-  try {
-    const headers = { Accept: 'application/vnd.github.v3+json' };
-    const base = 'https://api.github.com/repos/idempiere/idempiere';
+/**
+ * Builds are unauthenticated by default: 60 requests per hour per IP, which
+ * the dev server exhausts quickly. Set GITHUB_TOKEN (any token, no scopes
+ * needed for a public repo) in .env or the environment to raise that to 5000.
+ */
+function headers(): Record<string, string> {
+  const h: Record<string, string> = { Accept: 'application/vnd.github.v3+json' };
+  // import.meta.env covers a .env file (Vite does not copy it into
+  // process.env); process.env covers an exported variable or a CI secret.
+  const token = import.meta.env.GITHUB_TOKEN ?? process.env.GITHUB_TOKEN;
+  if (token) h.Authorization = `Bearer ${token}`;
+  return h;
+}
 
-    const [repoRes, releaseRes, contribRes] = await Promise.all([
-      fetch(base, { headers }),
-      fetch(`${base}/releases/latest`, { headers }),
-      // Last-page link trick: per_page=1, then parse Link header for total
-      fetch(`${base}/contributors?per_page=1&anon=true`, { headers }),
-    ]);
+async function getJson<T>(url: string): Promise<{ data: T; res: Response }> {
+  const res = await fetch(url, { headers: headers() });
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
+  return { data: (await res.json()) as T, res };
+}
 
-    if (!repoRes.ok || !releaseRes.ok) return FALLBACK;
+/**
+ * iDempiere publishes no GitHub Releases: each version lives on a release-N
+ * branch (release-8.2 ... release-13), while master is the next version in
+ * development. The newest release branch is therefore the latest stable.
+ */
+export function latestReleaseFromBranches(names: string[]): string | null {
+  const versions = names
+    .map((n) => n.match(/^release-(\d+(?:\.\d+)*)$/)?.[1])
+    .filter((v): v is string => Boolean(v))
+    .map((v) => v.split('.').map(Number));
 
-    const [repo, release] = await Promise.all([repoRes.json(), releaseRes.json()]);
+  if (versions.length === 0) return null;
 
-    // Parse total contributor count from Link header
-    let contributors = FALLBACK.contributors;
-    const link = contribRes.headers.get('Link') ?? '';
-    const match = link.match(/[&?]page=(\d+)>;\s*rel="last"/);
-    if (match) contributors = parseInt(match[1], 10);
+  versions.sort((a, b) => {
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const d = (a[i] ?? 0) - (b[i] ?? 0);
+      if (d !== 0) return d;
+    }
+    return 0;
+  });
 
-    return {
-      latestRelease: release.tag_name ?? FALLBACK.latestRelease,
-      stars: repo.stargazers_count ?? FALLBACK.stars,
-      forks: repo.forks_count ?? FALLBACK.forks,
-      contributors,
-    };
-  } catch {
-    return FALLBACK;
+  return `v${versions.at(-1)!.join('.')}`;
+}
+
+async function fetchLatestRelease(): Promise<string> {
+  const { data } = await getJson<Array<{ ref: string }>>(
+    `${API}/git/matching-refs/heads/release-`
+  );
+  const latest = latestReleaseFromBranches(
+    data.map((r) => r.ref.replace('refs/heads/', ''))
+  );
+  if (!latest) throw new Error('no release-N branches found');
+  return latest;
+}
+
+async function fetchContributorCount(): Promise<number> {
+  // per_page=1, so the rel="last" page number in the Link header is the total.
+  const { res } = await getJson<unknown>(`${API}/contributors?per_page=1&anon=true`);
+  const match = (res.headers.get('Link') ?? '').match(/[&?]page=(\d+)>;\s*rel="last"/);
+  if (!match) throw new Error('no rel="last" in Link header');
+  return parseInt(match[1], 10);
+}
+
+async function checkDefaultBranch(): Promise<void> {
+  const { data } = await getJson<{ default_branch?: string }>(API);
+  if (data.default_branch && data.default_branch !== EXPECTED_DEFAULT_BRANCH) {
+    console.warn(
+      `[github] default branch is "${data.default_branch}", not "${EXPECTED_DEFAULT_BRANCH}". ` +
+        'Contributor and commit counts now reflect that branch.'
+    );
   }
+}
+
+export async function getRepoStats(): Promise<RepoStats> {
+  const [release, contributors] = await Promise.allSettled([
+    fetchLatestRelease(),
+    fetchContributorCount(),
+    // Advisory only; its result never affects the returned stats.
+    checkDefaultBranch().catch(() => {}),
+  ]);
+
+  return {
+    latestRelease: release.status === 'fulfilled' ? release.value : FALLBACK.latestRelease,
+    contributors: contributors.status === 'fulfilled' ? contributors.value : FALLBACK.contributors,
+  };
 }
 
 // The API hands back full-size avatars (~460px) for a 40px slot. Ask the CDN
@@ -69,26 +135,15 @@ function sizedAvatar(url: string): string {
 }
 
 /**
- * Live contributors, falling back to the committed snapshot in
- * src/data/contributors.json when the API is unavailable or rate limited
- * (unauthenticated builds get 60 requests per hour, per IP).
+ * Top contributors to master, falling back to the committed snapshot in
+ * src/data/contributors.json when the API is unavailable or rate limited.
  * Refresh the snapshot with: npm run refresh:contributors
  */
 export async function getTopContributors(count = 8): Promise<Contributor[]> {
   try {
-    const headers = { Accept: 'application/vnd.github.v3+json' };
-    const res = await fetch(
-      `https://api.github.com/repos/idempiere/idempiere/contributors?per_page=${count}`,
-      { headers }
-    );
-    if (!res.ok) return snapshot.contributors.slice(0, count);
-
-    const data = (await res.json()) as Array<{
-      login: string;
-      avatar_url: string;
-      html_url: string;
-      contributions: number;
-    }>;
+    const { data } = await getJson<
+      Array<{ login: string; avatar_url: string; html_url: string; contributions: number }>
+    >(`${API}/contributors?per_page=${count}`);
 
     if (!Array.isArray(data) || data.length === 0) {
       return snapshot.contributors.slice(0, count);

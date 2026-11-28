@@ -6,15 +6,19 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  /** Absolute URL or site-relative path to a social preview image. */
+  image?: string;
 }
 
 const {
-  title = 'iDempiere — Enterprise Software Built on Freedom',
+  title = 'iDempiere | Enterprise Software Built on Freedom',
   description =
     'iDempiere is a 100% open source enterprise application platform. Use it as a full ERP, CRM, and SCM system out of the box, or as the OSGi platform for building your own enterprise applications.',
+  image,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const imageURL = image ? new URL(image, Astro.site).toString() : undefined;
 ---
 
 <!DOCTYPE html>
@@ -34,6 +38,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="iDempiere" />
+    {imageURL && <meta property="og:image" content={imageURL} />}
+
+    <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {imageURL && <meta name="twitter:image" content={imageURL} />}
   </head>
   <body>
     <Nav />

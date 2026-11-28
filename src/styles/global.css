@@ -77,26 +77,6 @@
   --color-error:    #b02a2a;
 }
 
-/* ─── Dark Mode ──────────────────────────────────────────────────────────────── */
-[data-theme="dark"] {
-  --color-bg:             #0d1520;
-  --color-surface:        #131e2d;
-  --color-surface-2:      #192637;
-  --color-surface-offset: #1e2f42;
-  --color-divider:        #243648;
-  --color-border:         #2d4259;
-  --color-text:           #c8d8e8;
-  /* Both lifted: #6b8aaa/#3d5a77 fell to 3.8:1 and 1.9:1 on the lighter dark
-     surfaces. These clear 4.5:1 on bg, surface, and surface-2 alike. */
-  --color-text-muted:     #93b0c9;
-  --color-text-faint:     #7ba0be;
-  --color-text-inverse:   #0d1520;
-  --color-primary:        #4da3e0;
-  --color-primary-hover:  #2b8fd4;
-  --color-primary-active: #1074b4;
-  --color-primary-highlight: #1a3a55;
-}
-
 /* ─── Base Reset ─────────────────────────────────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -246,10 +226,6 @@ a:hover {
   background-color: #e3f2e8;
   color: var(--color-success);
 }
-[data-theme="dark"] .badge-success {
-  background-color: #1a3325;
-  color: #5cba7f;
-}
 .badge-neutral {
   background-color: var(--color-surface-offset);
   color: var(--color-text-muted);
@@ -275,32 +251,6 @@ a:hover {
 .input:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-primary) 18%, transparent);
-}
-
-/* ─── Theme Toggle ───────────────────────────────────────────────────────────── */
-.theme-toggle {
-  position: fixed;
-  top: var(--space-4);
-  right: var(--space-4);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 8px 14px;
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  background-color: var(--color-surface);
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border);
-  border-radius: 99px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  box-shadow: 0 1px 4px color-mix(in oklch, var(--color-text) 8%, transparent);
-}
-.theme-toggle:hover {
-  background-color: var(--color-surface-2);
-  color: var(--color-text);
 }
 
 /* ─── Contrast Check Helper ──────────────────────────────────────────────────── */

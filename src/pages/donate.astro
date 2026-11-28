@@ -1,0 +1,256 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  FUNDS,
+  DONATION_OPTIONS,
+  ONE_TIME_DONATION,
+  FINANCIAL_REPORTS_URL,
+  SPONSORS_URL,
+} from '../data/donate';
+---
+
+<Base
+  title="Donate to iDempiere"
+  description="iDempiere is free because people choose to keep it that way. Donations fund development, infrastructure, and the events that grow the community."
+>
+  <section class="dn" aria-labelledby="dn-heading">
+    <div class="dn-inner">
+
+      <h1 id="dn-heading" class="dn-h1">Keep iDempiere free</h1>
+
+      <p class="dn-lede">
+        No company underwrites this project. It runs on volunteer time and on
+        the donations of people and organizations who get value from it. If
+        iDempiere saves you license fees, a small part of that saving keeps it
+        going for everyone.
+      </p>
+
+      <div class="dn-grid">
+
+        <div class="dn-give card" aria-labelledby="dn-give-heading">
+          <h2 id="dn-give-heading" class="dn-h2">Give monthly</h2>
+          <p class="dn-desc">
+            Recurring donations let the project plan ahead. Cancel any time
+            from your PayPal account.
+          </p>
+
+          <ul class="dn-tiers" role="list">
+            {DONATION_OPTIONS.map((o) => (
+              <li>
+                <a
+                  href={o.href}
+                  class:list={['btn', 'dn-tier', o.recommended ? 'btn-primary dn-tier-recommended' : 'btn-ghost']}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {o.label}
+                  {o.recommended && <span class="dn-tier-tag">Recommended</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div class="dn-once">
+            <p class="dn-desc">Prefer a single donation of your own choosing?</p>
+            <a href={ONE_TIME_DONATION.href} class="btn btn-ghost dn-once-btn" target="_blank" rel="noopener noreferrer">
+              {ONE_TIME_DONATION.label} &rarr;
+            </a>
+          </div>
+
+          <p class="dn-note">Donations are processed by PayPal.</p>
+        </div>
+
+        <div class="dn-funds" aria-labelledby="dn-funds-heading">
+          <h2 id="dn-funds-heading" class="dn-h2">Where the money goes</h2>
+          <ul class="dn-funds-list" role="list">
+            {FUNDS.map((f) => (
+              <li>
+                <h3 class="dn-fund-label">{f.label}</h3>
+                <p class="dn-desc">{f.desc}</p>
+              </li>
+            ))}
+          </ul>
+
+          <p class="dn-desc">
+            The project publishes its financial reports and a list of its sponsors.
+          </p>
+          <p class="dn-links">
+            <a href={FINANCIAL_REPORTS_URL} target="_blank" rel="noopener noreferrer">Read the financial reports &rarr;</a>
+            <a href={SPONSORS_URL} target="_blank" rel="noopener noreferrer">See our sponsors &rarr;</a>
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dn {
+    background: var(--color-bg);
+    padding: clamp(var(--space-12), 7vw, var(--space-24)) var(--space-6);
+  }
+
+  .dn-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .dn-h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    letter-spacing: var(--tracking-heading);
+    line-height: 1;
+    color: var(--color-text);
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .dn-lede {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    max-width: 58ch;
+    margin: 0 0 var(--space-12) 0;
+  }
+
+  .dn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(var(--space-10), 5vw, var(--space-16));
+    align-items: start;
+  }
+
+  .dn-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .dn-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 54ch;
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  /* ─── Give column ─────────────────────────────────────────────────── */
+  /* Same warm tint as the homepage donate panel, so the two read as one ask. */
+  .dn-give {
+    background: var(--color-primary-highlight);
+    padding: var(--space-8);
+  }
+
+  .dn-tiers {
+    list-style: none;
+    margin: 0 0 var(--space-8) 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Taller row gap leaves room for the Recommended tag on the top edge. */
+    gap: var(--space-5) var(--space-3);
+  }
+
+  .dn-tier {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dn-tier.btn-ghost,
+  .dn-once-btn {
+    background: var(--color-surface);
+  }
+
+  /* The tier the project suggests. Solid primary is enough to lead the eye;
+     the tag says why, and sits on the button's top edge so the 2x2 grid of
+     tiers keeps equal row heights. */
+  .dn-tiers {
+    padding-top: var(--space-2);
+  }
+
+  .dn-tier-recommended {
+    position: relative;
+  }
+
+  .dn-tier-tag {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2px var(--space-2);
+    border-radius: 999px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .dn-once {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .dn-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: var(--space-6) 0 0 0;
+  }
+
+  /* ─── Funds column ────────────────────────────────────────────────── */
+  .dn-funds-list {
+    list-style: none;
+    margin: 0 0 var(--space-6) 0;
+    padding: 0;
+  }
+
+  .dn-funds-list li {
+    padding: var(--space-5) 0 0 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .dn-fund-label {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 800;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .dn-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin: 0;
+  }
+
+  .dn-links a {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  /* ─── Responsive ──────────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .dn-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .dn-once .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+</style>

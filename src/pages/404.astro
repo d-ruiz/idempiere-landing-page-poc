@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Page not found | iDempiere"
+  description="The page you were looking for does not exist on idempiere.org."
+>
+  <section class="nf" aria-labelledby="nf-heading">
+    <div class="nf-inner">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 id="nf-heading" class="nf-h1">This page does not exist.</h1>
+      <p class="nf-lede">
+        It may have moved while we rebuild the site, or the link may be out of
+        date.
+      </p>
+
+      <div class="nf-actions">
+        <a href="/download" class="btn btn-primary">Get iDempiere &rarr;</a>
+        <a href="/" class="btn btn-ghost">Back to the homepage</a>
+      </div>
+
+      <p class="nf-more">Looking for something specific?</p>
+      <ul class="nf-links" role="list">
+        <li><a href="https://docs.idempiere.org" target="_blank" rel="noopener noreferrer">Documentation &rarr;</a></li>
+        <li><a href="https://wiki.idempiere.org" target="_blank" rel="noopener noreferrer">Wiki &rarr;</a></li>
+        <li><a href="https://groups.google.com/g/idempiere" target="_blank" rel="noopener noreferrer">Ask the forum &rarr;</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    background: var(--color-bg);
+    padding: clamp(var(--space-16), 10vw, var(--space-32)) var(--space-6);
+  }
+
+  .nf-inner {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .nf-code {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: var(--tracking-label);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .nf-h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    letter-spacing: var(--tracking-heading);
+    line-height: 1;
+    color: var(--color-text);
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .nf-lede {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    max-width: 52ch;
+    margin: 0 0 var(--space-10) 0;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-10) 0;
+  }
+
+  .nf-more {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .nf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nf-links a {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 480px) {
+    .nf-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

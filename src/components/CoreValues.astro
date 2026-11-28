@@ -6,6 +6,10 @@ interface Value {
   linkLabel?: string;
 }
 
+// Each value owns its claim. The page used to restate these in a "short
+// version" aside and a "what this means for you" strip; both repeated the cards
+// (and HowPeopleUse), so they were removed. Add new claims to the card that
+// owns them rather than a new block.
 const VALUES: Value[] = [
   {
     title: 'Freedom',
@@ -21,32 +25,11 @@ const VALUES: Value[] = [
   },
   {
     title: 'High quality',
-    desc: 'More than a decade in production. The codebase has passed compliance audits in multiple countries.',
+    desc: 'Proven in regulated industries. The codebase has passed compliance audits in multiple countries, and it runs on a single small server or scales to hundreds of users without a rewrite.',
   },
   {
     title: 'Flexibility',
-    desc: 'Built on a modular OSGi architecture, so you can extend or customize iDempiere without touching the core.',
-  },
-];
-
-const PROOF_ITEMS = [
-  'Installs on a single small server and scales to hundreds of users without a rewrite.',
-  'One login manages multiple entities, each with its own set of books.',
-  'Enterprise-grade accounting, workflow, and BI come standard, at a fraction of proprietary ERP cost.',
-];
-
-const AUDIENCE_ROWS = [
-  {
-    audience: 'For organizations',
-    desc: 'Own your ERP outright. No license fees, no vendor lock-in, and a system proven in regulated industries.',
-  },
-  {
-    audience: 'For implementors',
-    desc: 'Deploy on dominant, well-documented technology, backed by a community that answers questions.',
-  },
-  {
-    audience: 'For developers',
-    desc: 'Build on OSGi. Add plugins and modules without forking or patching the core.',
+    desc: 'iDempiere adapts to your processes, not the other way around. It is built on a modular OSGi architecture, so nothing is hardcoded and you can extend it without touching the core.',
   },
 ];
 ---
@@ -56,60 +39,24 @@ const AUDIENCE_ROWS = [
 
     <h2 id="values-heading" class="values-h2">Why iDempiere matters</h2>
 
-    <div class="values-columns">
-
-      <div class="values-left">
-        <ul class="values-list" role="list">
-          {VALUES.map((v) => (
-            <li class="value-item">
-              <h3 class="value-title">{v.title}</h3>
-              <p class="value-desc">{v.desc}</p>
-              {v.href && (
-                <a
-                  href={v.href}
-                  class="value-link"
-                  target={v.href.startsWith('http') ? '_blank' : undefined}
-                  rel={v.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                >
-                  {v.linkLabel} &rarr;
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="values-right">
-        <div class="values-proof card">
-          <p class="values-proof-label">The short version</p>
-          <ul class="proof-list" role="list">
-            {PROOF_ITEMS.map((item) => (
-              <li class="proof-item">
-                <span class="proof-dot" aria-hidden="true"></span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="values-audience" aria-labelledby="audience-heading">
-      <h3 id="audience-heading" class="audience-h3">What this means for you</h3>
-      <ul class="audience-list" role="list">
-        {AUDIENCE_ROWS.map((row) => (
-          <li class="audience-row">
-            <span class="audience-label">{row.audience}</span>
-            <p class="audience-desc">{row.desc}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <div class="values-cta">
-      <a href="/download" class="btn btn-primary">Get iDempiere &rarr;</a>
-    </div>
+    <ul class="values-list" role="list">
+      {VALUES.map((v) => (
+        <li class="value-item">
+          <h3 class="value-title">{v.title}</h3>
+          <p class="value-desc">{v.desc}</p>
+          {v.href && (
+            <a
+              href={v.href}
+              class="value-link"
+              target={v.href.startsWith('http') ? '_blank' : undefined}
+              rel={v.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              {v.linkLabel} &rarr;
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
 
   </div>
 </section>
@@ -133,37 +80,25 @@ const AUDIENCE_ROWS = [
     letter-spacing: var(--tracking-heading);
     line-height: 1.05;
     color: var(--color-text);
-    margin: 0 0 var(--space-12) 0;
+    margin: 0 0 var(--space-10) 0;
   }
 
-  /* ─── Two-column layout ───────────────────────────────────────────── */
-  /* --space-14 is not in the scale (it jumps 12 to 16), so this margin used to
-     be invalid and collapse to 0, leaving the audience strip crowded against
-     the last value. */
-  .values-columns {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: var(--space-16);
-    margin: 0 0 var(--space-16) 0;
-  }
-
-  /* ─── Value list (left) ───────────────────────────────────────────── */
+  /* ─── Value list ──────────────────────────────────────────────────── */
+  /* Two columns of typography-led entries separated by rules, not boxed cards.
+     The column gap is wide so the four read as a list set in two columns
+     rather than a 2x2 feature-card grid. */
   .values-list {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(var(--space-10), 6vw, var(--space-20));
   }
 
-  /* Typography-led: the blue bar that used to run down the left of every item
-     was a colored side border, and it was doing the separating that the rule
-     and the title weight should be doing. */
   .value-item {
     padding: var(--space-8) 0;
     border-top: 1px solid var(--color-divider);
-  }
-
-  .value-item:last-child {
-    padding-bottom: 0;
   }
 
   .value-title {
@@ -192,115 +127,14 @@ const AUDIENCE_ROWS = [
     margin-top: var(--space-3);
   }
 
-  /* ─── Proof block (right) ─────────────────────────────────────────── */
-  /* White on a near-white section background left this floating with only a
-     hairline to hold it. The tinted surface is what separates it, so the border
-     can go and it reads as an aside rather than a card that lost its shadow. */
-  .values-proof {
-    background-color: var(--color-surface-2);
-    border: none;
-    padding: var(--space-10);
-  }
-
-  .values-proof-label {
-    font-size: var(--text-xs);
-    font-weight: 700;
-    color: var(--color-text-faint);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 0 0 var(--space-6) 0;
-  }
-
-  .proof-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-  }
-
-  /* Was --text-sm, which set the summary smaller than the copy it summarises.
-     This is the scannable version, so it reads at body size. */
-  .proof-item {
-    display: flex;
-    gap: var(--space-4);
-    font-size: var(--text-base);
-    color: var(--color-text);
-    line-height: 1.55;
-  }
-
-  .proof-dot {
-    flex-shrink: 0;
-    width: 6px;
-    height: 6px;
-    margin-top: 0.55em;
-    border-radius: 50%;
-    background: var(--color-primary);
-  }
-
-  /* ─── Audience strip ──────────────────────────────────────────────── */
-  .values-audience {
-    margin: 0 0 var(--space-12) 0;
-    padding: var(--space-8) 0;
-    border-top: 1px solid var(--color-divider);
-    border-bottom: 1px solid var(--color-divider);
-  }
-
-  .audience-h3 {
-    font-family: var(--font-display);
-    font-size: var(--text-base);
-    font-weight: 700;
-    color: var(--color-text);
-    margin: 0 0 var(--space-5) 0;
-  }
-
-  .audience-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .audience-row {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: var(--space-6);
-    padding: var(--space-4) 0;
-  }
-
-  .audience-row:not(:last-child) {
-    border-bottom: 1px solid var(--color-divider);
-  }
-
-  .audience-label {
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--color-primary);
-  }
-
-  .audience-desc {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    line-height: 1.6;
-    max-width: 60ch;
-    margin: 0;
-  }
-
-  /* ─── CTA ─────────────────────────────────────────────────────────── */
-  .values-cta {
-    display: flex;
-  }
-
   /* ─── Responsive ──────────────────────────────────────────────────── */
   @media (max-width: 900px) {
-    .values-columns {
+    .values-list {
       grid-template-columns: 1fr;
-      gap: var(--space-10);
     }
 
-    .audience-row {
-      grid-template-columns: 1fr;
-      gap: var(--space-2);
+    .value-item:last-child {
+      padding-bottom: 0;
     }
   }
 </style>

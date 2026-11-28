@@ -48,7 +48,7 @@ iDempiere is used both as a **full ERP/CRM/SCM system out of the box** and as a 
 - **Framework:** Astro 7 (`^7.1.0`)
 - **Styling:** Tailwind CSS v4, wired through the `@tailwindcss/vite` plugin in `astro.config.mjs` (not the `@astrojs/tailwind` integration)
 - **Language:** TypeScript
-- **Icons:** inline SVG, hand-written in each component. `@lucide/astro` is in `dependencies` but **nothing imports it** — either use it or drop it, do not assume it is in play.
+- **Icons:** inline SVG, hand-written in each component. No icon library is installed.
 - **Fonts:**
   - Display: `Cabinet Grotesk` (Fontshare) — bold, confident, not corporate
   - Body: `Satoshi` (Fontshare) — clean, readable, modern
@@ -60,7 +60,7 @@ iDempiere is used both as a **full ERP/CRM/SCM system out of the box** and as a 
 Do not assume these exist just because they are described further down:
 
 - **Content Collections** — there is no `src/content/` and no `src/content/config.ts`. `Showcase.astro` is a hardcoded `STORIES` const. Blog does not exist.
-- **Routes** — only `src/pages/index.astro` and `src/pages/design-test.astro` exist. Every `navLinks` destination (`/download`, `/about/*`, `/community/*`, `/develop/*`, `/support/*`) is currently a dead link.
+- **Routes** — only `index.astro`, `download.astro`, `donate.astro` and `design-test.astro` exist. Every other `navLinks` destination (`/about/*`, `/community/*`, `/develop/*`, `/support/*`, `/blog`) is currently a dead link.
 
 ---
 
@@ -98,23 +98,9 @@ Build from `#1074b4` as the primary anchor and white as the surface anchor.
   --color-error:          #b02a2a;
 }
 
-[data-theme="dark"] {
-  --color-bg:             #0d1520;
-  --color-surface:        #131e2d;
-  --color-surface-2:      #192637;
-  --color-surface-offset: #1e2f42;
-  --color-divider:        #243648;
-  --color-border:         #2d4259;
-  --color-text:           #c8d8e8;
-  --color-text-muted:     #6b8aaa;
-  --color-text-faint:     #3d5a77;
-  --color-text-inverse:   #0d1520;
-  --color-primary:        #4da3e0;
-  --color-primary-hover:  #2b8fd4;
-  --color-primary-active: #1074b4;
-  --color-primary-highlight: #1a3a55;
-}
 ```
+
+The site is **light-only, on purpose**. Dark mode was built and then removed (2026-11). Do not add `[data-theme]` rules or a theme toggle back.
 
 ### Typography Tokens
 
@@ -151,7 +137,7 @@ Logo | About ▾ | Community ▾ | Develop ▾ | Support ▾ | Blog | [Get iDemp
 - Right column "Explore": Solutions, Showcase
 - Panel footer tagline: "Used as a full ERP out of the box — or as a foundation to build your own enterprise apps."
 
-**Community** submenu — current 7 community pages
+**Community** submenu — current 8 community pages
 
 **Develop** submenu — current Build pages. Label is "Develop" to signal this is for builders and contributors, not just end-users.
 
@@ -215,13 +201,13 @@ Merged from the old Get Involved + Support the Project. One heading frames both:
 
 - Two paths side by side: **Contribute** (5 routes in: code, docs, testing, community support, translation/design/events) and **Donate**
 - Framing: "iDempiere is free because people choose to keep it that way"
-- Donate column explains what donations fund: infrastructure, community events, documentation, development bounties. Warm visual treatment — grateful, not a fundraising campaign.
+- Donate column explains what donations fund, from `FUNDS` in `src/data/donate.ts` (development incl. a share to the core team, infrastructure, promotion and events). These mirror the real idempiere.org donate page. Never add a use of funds it does not state. Warm visual treatment — grateful, not a fundraising campaign.
 - **Exactly one CTA per column**: "Join the Community" and "Donate to iDempiere". Donations stay here, never in the nav.
 
 #### Footer — `Footer.astro` (via `Base.astro`)
 - Full nav tree in columns (where the subpages live without crowding the header)
 - Logo + one-line mission statement (uses `YEARS_ACTIVE`)
-- License info (GPL v2) + GitHub link + social links (Mattermost, Google Groups)
+- License info (GPL v2) + an icon row (44px tiles in the brand column, under the CTA) of official channels from `socialLinks` in `navLinks.ts`: GitHub, YouTube, LinkedIn, Facebook, Mattermost, Google Groups. Single-color inline SVG, each with an `aria-label` and `title`. X/Twitter is deliberately not listed.
 - "Get iDempiere" repeated once as a footer CTA
 - Copyright
 
@@ -249,16 +235,20 @@ These exist but the homepage wireframe is the priority. Build these after the ho
 - **`src/data/project.ts`** — `FOUNDING_YEAR` (2011) and `YEARS_ACTIVE`, computed at build time. **Never hardcode a year count in copy.** Import `YEARS_ACTIVE`. Consumers: `Hero.astro` (badge text + aria-label), `Footer.astro` (mission line), `trustProof.ts` (the years-active stat). Because this is a static build, the value freezes at build time — the site must be rebuilt at least once a year to stay accurate.
 - **`src/data/trustProof.ts`** — `TRUST_STATS` and `TRUST_ORGANIZATIONS` (14 orgs). Stats come from the 2025 community survey (88 respondents) and are the single source of truth. Do not duplicate a stat's value elsewhere in a derived field.
 - **`src/data/contributors.json`** — committed snapshot of the top 20 contributors. Keys: `capturedAt`, `source`, `contributors`.
-- **`src/data/navLinks.ts`** — nav trees shared by `Nav.astro` and `Footer.astro`.
+- **`src/data/navLinks.ts`** — nav trees shared by `Nav.astro` and `Footer.astro`, plus `socialLinks` for the footer icon row.
+- **`src/data/donate.ts`** — `FUNDS`, PayPal donation links, financial report and sponsor URLs. Shared by `ContributeDonate.astro` and `/donate`. Sourced from idempiere.org/donate.
 
 ### Build-Time GitHub Data
 
 `src/lib/github.ts` exports two functions, both awaited in component frontmatter:
 
-- **`getRepoStats()`** — repo, latest release, and total contributor count (parsed from the `Link` header's `rel="last"` page). On failure returns a hardcoded `FALLBACK` const. Does **not** use the snapshot.
-- **`getTopContributors(count)`** — top contributors. On any failure (non-ok, empty, throw) returns `snapshot.contributors.slice(0, count)` from `contributors.json`. Avatars are normalized to `?s=120` for a 40px slot.
+- **`getRepoStats()`** — `{ latestRelease, contributors }`.
+  - `latestRelease` is the latest **stable** version, e.g. `v13`. iDempiere publishes no GitHub Releases. Each version is a `release-N` branch, so it reads `git/matching-refs/heads/release-` and takes the highest. Master is the next version in development and is deliberately not shown.
+  - `contributors` is the total on **master**, from the `Link` header's `rel="last"` page. The `/contributors` endpoint counts the default branch, so it warns at build time if that stops being `master`.
+  - Each field falls back to the `FALLBACK` const **on its own** (`Promise.allSettled`), so one failed request does not discard the other. The fallback contributor count is a verified lower bound (named accounts only), so "N+" stays true. It does **not** use the snapshot.
+- **`getTopContributors(count)`** — top contributors to master. On any failure (non-ok, empty, throw) returns `snapshot.contributors.slice(0, count)` from `contributors.json`. Avatars are normalized to `?s=120` for a 40px slot.
 
-**Rate limiting — read this before touching the fetch layer.** `github.ts` sends no `Authorization` header, so builds are **always unauthenticated**: 60 requests/hour per IP. Hitting that limit is routine during local dev, because the dev server re-renders on every save. The committed snapshot is what keeps a rate-limited build correct — it is not decoration. `GITHUB_TOKEN` is honored **only** by the refresh script, not by builds; wiring it into `github.ts` would be a real improvement.
+**Rate limiting — read this before touching the fetch layer.** Both functions send `Authorization: Bearer $GITHUB_TOKEN` when it is set (any token, no scopes needed). Put it in `.env` (gitignored; read via `import.meta.env`, and by the refresh script via `node --env-file-if-exists`) or export it in the environment. That raises the limit from 60 to 5000 requests/hour. Without it, builds are unauthenticated, and hitting the 60/hour limit is routine during local dev because the dev server re-renders on every save. The committed snapshot is what keeps a rate-limited build correct — it is not decoration. Set `GITHUB_TOKEN` in CI.
 
 Refresh the snapshot with:
 
@@ -278,14 +268,15 @@ There is no `src/content/`. When adding it, define in `src/content/config.ts`:
 
 ### Routing
 
-**What exists today:** only `src/pages/index.astro` and `src/pages/design-test.astro` (a standalone design-system reference page that does not use `Base.astro`). Every nav and footer link to the routes below is currently dead — the nav trees in `navLinks.ts` are built out ahead of the pages.
+**What exists today:** `src/pages/index.astro`, `download.astro`, `donate.astro`, and `design-test.astro` (a standalone design-system reference page that does not use `Base.astro`). Every other nav and footer link to the routes below is currently dead — the nav trees in `navLinks.ts` are built out ahead of the pages.
 
 Planned tree:
 
 ```
 src/pages/
   index.astro          ← Homepage (built)
-  donate.astro         ← Dedicated donation page
+  download.astro       ← Get iDempiere (built)
+  donate.astro         ← Dedicated donation page (built)
   blog/
     index.astro
     [slug].astro
@@ -309,7 +300,7 @@ src/pages/
 - `@astrojs/sitemap` is configured in `astro.config.mjs`; `site` is set to `https://idempiere.org`
 - Preserve URL slugs from the current WordPress site where possible to avoid losing search equity
 - Every page: `<title>`, `<meta name="description">`, Open Graph tags
-- SEO lives in `src/layouts/Base.astro` — it takes `title`/`description` props and derives the canonical URL from `Astro.site`. There is no `SEO.astro` component; pass props to `Base` instead of building one.
+- SEO lives in `src/layouts/Base.astro` — it takes `title`/`description`/optional `image` props (Open Graph + Twitter card) and derives the canonical URL from `Astro.site`. There is no `SEO.astro` component; pass props to `Base` instead of building one.
 
 ---
 
@@ -343,7 +334,7 @@ src/pages/
 - [ ] Showcase includes at least one non-ERP use case
 - [ ] No placeholder content shipped, and **no invented people or fabricated data** — contributor names, avatars and counts must be real (live API or the committed snapshot), never mock
 - [ ] No claim is restated across sections
-- [x] GitHub data degrades gracefully when the API is rate limited — `getTopContributors` falls back to `contributors.json`, `getRepoStats` to its `FALLBACK` const
+- [x] GitHub data degrades gracefully when the API is rate limited — `getTopContributors` falls back to `contributors.json`, `getRepoStats` to its `FALLBACK` const per field
 - [ ] `prefers-reduced-motion` respected in all animations. JS-driven motion (the count-up) needs a `matchMedia` guard — a CSS `@media` block cannot stop it
 - [ ] JS-driven enhancements degrade: the real value is server-rendered and correct with no JS
 - [ ] All images have `alt`, `width`, `height`, `loading="lazy"`

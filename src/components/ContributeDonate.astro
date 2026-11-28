@@ -1,4 +1,6 @@
 ---
+import { FUNDS } from '../data/donate';
+
 interface ContributionPath {
   title: string;
   desc: string;
@@ -39,12 +41,6 @@ const PATHS: ContributionPath[] = [
   },
 ];
 
-const FUNDS = [
-  { label: 'Infrastructure', desc: 'Servers for the demo instance, build pipelines, and package hosting.' },
-  { label: 'Community events', desc: 'Meetups, conference presence, and the annual community survey.' },
-  { label: 'Documentation', desc: 'Keeping the wiki and developer docs current with each release.' },
-  { label: 'Development bounties', desc: 'Paying contributors for specific fixes and features the community prioritizes.' },
-];
 ---
 
 <section class="cd" aria-labelledby="cd-heading">
@@ -273,8 +269,4 @@ const FUNDS = [
     }
   }
 
-  /* ─── Dark mode ───────────────────────────────────────────────────── */
-  [data-theme='dark'] .cd-donate {
-    background: var(--color-surface-2);
-  }
 </style>

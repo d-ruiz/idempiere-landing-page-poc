@@ -1,43 +1,43 @@
-# Astro Starter Kit: Minimal
+# idempiere.org
+
+Source for the iDempiere community website, built with Astro 7 and Tailwind CSS v4.
+
+iDempiere is a 100% free and open source (GPL v2) enterprise application platform:
+a full ERP/CRM/SCM out of the box, and an OSGi framework for building your own
+enterprise applications. Main repository: https://github.com/idempiere/idempiere
+
+## Getting started
+
+Requires Node.js 22.12 or newer.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev       # dev server at http://localhost:4321
+npm run build     # static build into ./dist
+npm run preview   # serve the build locally
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## GitHub data
 
-## 🚀 Project Structure
+Release, contributor count and top contributors are fetched from the GitHub API
+at build time (`src/lib/github.ts`). Builds are unauthenticated and limited to
+60 requests per hour, so a rate-limited build falls back to the committed
+snapshot in `src/data/contributors.json`. Refresh it with:
 
-Inside of your Astro project, you'll see the following folders and files:
+```sh
+GITHUB_TOKEN=... npm run refresh:contributors   # token optional
+```
+
+## Layout
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+  components/   homepage sections, Nav, Footer
+  data/         project facts, survey stats, nav trees, donation info
+  layouts/      Base.astro (SEO, Nav, Footer)
+  lib/          build-time GitHub fetchers
+  pages/        routes (index, download, donate, design-test)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`CLAUDE.md` holds the design system, copy rules and site architecture. Read it
+before changing copy or adding sections.

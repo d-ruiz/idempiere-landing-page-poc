@@ -62,3 +62,22 @@ export const supportLinks: NavLink[] = [
   { label: 'Bug Tracker', href: '/support/bugs' },
   { label: 'Professional Support', href: '/support/professional' },
 ];
+
+export type SocialIcon = 'github' | 'youtube' | 'linkedin' | 'facebook' | 'mattermost' | 'forum';
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  icon: SocialIcon;
+}
+
+// Official channels, as linked from the current idempiere.org footer (checked
+// 2026-11-28; all confirmed active). Rendered as an icon row in Footer.astro.
+export const socialLinks: SocialLink[] = [
+  { label: 'GitHub', href: 'https://github.com/idempiere/idempiere', icon: 'github' },
+  { label: 'YouTube', href: 'https://www.youtube.com/channel/UCRdFTCB3yc_ni8EBXyhVqfQ', icon: 'youtube' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/groups/5146317/', icon: 'linkedin' },
+  { label: 'Facebook', href: 'https://www.facebook.com/groups/idempiere/', icon: 'facebook' },
+  { label: 'Mattermost', href: 'https://mattermost.idempiere.org', icon: 'mattermost' },
+  { label: 'Google Groups', href: 'https://groups.google.com/g/idempiere', icon: 'forum' },
+];

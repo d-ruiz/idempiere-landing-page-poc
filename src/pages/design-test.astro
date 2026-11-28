@@ -185,7 +185,7 @@ import '../styles/global.css';
       color: var(--color-text-muted);
     }
 
-    /* Dark band */
+    /* Primary-background band */
     .dark-band {
       background-color: var(--color-primary);
       color: var(--color-text-inverse);
@@ -286,11 +286,6 @@ import '../styles/global.css';
   </style>
 </head>
 <body>
-  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-    <span id="theme-icon">☀</span>
-    <span id="theme-label">Light</span>
-  </button>
-
   <div class="ds-page">
 
     <div class="ds-nav">
@@ -664,44 +659,9 @@ import '../styles/global.css';
       </div>
     </section>
 
-    <!-- ── 8. Dark Mode Preview ───────────────────────────────────────────── -->
-    <section class="ds-section">
-      <p class="ds-section-title">8. Dark Mode Preview</p>
-      <div style="background: #0d1520; border-radius: 12px; padding: var(--space-8); border: 1px solid #243648;">
-        <p style="color: #c8d8e8; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 var(--space-4) 0;">
-          Dark surfaces render cleanly.
-        </p>
-        <p style="color: #6b8aaa; font-size: var(--text-sm); margin: 0 0 var(--space-6) 0; line-height: 1.6;">
-          Muted text on dark background. The iDempiere blue shifts to #4da3e0 for sufficient contrast on dark backgrounds.
-        </p>
-        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-6);">
-          <a href="#" class="btn btn-primary" style="background: #4da3e0; border-color: #4da3e0; color: #0d1520;">Get iDempiere</a>
-          <a href="#" class="btn btn-ghost" style="color: #4da3e0; border-color: #4da3e0;">Explore</a>
-        </div>
-        <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
-          <span class="badge badge-primary" style="background: #1a3a55; color: #4da3e0;">v12.0</span>
-          <span class="badge badge-neutral" style="background: #1e2f42; color: #6b8aaa;">Apache 2.0</span>
-          <span class="badge badge-success">Active</span>
-        </div>
-      </div>
-    </section>
-
   </div>
 
   <script>
-    const toggle = document.getElementById('theme-toggle');
-    const icon = document.getElementById('theme-icon');
-    const label = document.getElementById('theme-label');
-
-    let dark = false;
-
-    toggle?.addEventListener('click', () => {
-      dark = !dark;
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
-      if (icon) icon.textContent = dark ? '☽' : '☀';
-      if (label) label.textContent = dark ? 'Dark' : 'Light';
-    });
-
     // Respect prefers-reduced-motion
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {

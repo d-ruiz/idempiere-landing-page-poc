@@ -1,0 +1,244 @@
+---
+import Base from '../layouts/Base.astro';
+import { getRepoStats } from '../lib/github';
+
+const { latestRelease } = await getRepoStats();
+
+// Sources checked against https://idempiere.org/download/ on 2026-11-28. The
+// project recommends the Docker image for simplicity, so it is the one primary
+// action; the rest are for people who want full control.
+const DOCKER_URL = 'https://hub.docker.com/r/idempiereofficial/idempiere';
+const INSTALL_GUIDE_URL = 'https://docs.idempiere.org/docs/category/basic-installation';
+
+interface Option {
+  title: string;
+  desc: string;
+  href: string;
+  linkLabel: string;
+}
+
+const OPTIONS: Option[] = [
+  {
+    title: 'Installers',
+    desc: 'Daily build installers for when you want full control of your installation, from the server layout to the database setup.',
+    href: 'https://sourceforge.net/projects/idempiere/files/',
+    linkLabel: 'Browse installers on SourceForge',
+  },
+  {
+    title: 'Development environment',
+    desc: 'A script that sets up a complete iDempiere development environment, ready for building plugins or contributing to the core. Linux only.',
+    href: 'https://github.com/hengsin/idempiere-dev-setup',
+    linkLabel: 'Get the setup script',
+  },
+  {
+    title: 'Source code',
+    desc: 'The full source, every release tag, and the release notes that go with them.',
+    href: 'https://github.com/idempiere/idempiere/releases',
+    linkLabel: 'See all releases on GitHub',
+  },
+];
+---
+
+<Base
+  title="Get iDempiere | Download and install"
+  description="Download iDempiere. Run the official Docker image, use the daily build installers, or set up a development environment. Free and open source under GPL v2."
+>
+  <section class="dl" aria-labelledby="dl-heading">
+    <div class="dl-inner">
+
+      <span class="badge badge-primary dl-version">Latest release {latestRelease}</span>
+
+      <h1 id="dl-heading" class="dl-h1">Get iDempiere</h1>
+
+      <p class="dl-lede">
+        Free to download, free to run, free to change. No registration, no
+        license key, no trial period.
+      </p>
+
+      <div class="dl-primary card">
+        <div class="dl-primary-copy">
+          <h2 class="dl-primary-h2">Run the Docker image</h2>
+          <p class="dl-primary-desc">
+            The quickest way to a working system. The official image is the
+            route the project recommends for most people.
+          </p>
+        </div>
+        <a href={DOCKER_URL} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          Get the Docker image &rarr;
+        </a>
+      </div>
+
+      <h2 class="dl-h2">Other ways to install</h2>
+
+      <ul class="dl-options" role="list">
+        {OPTIONS.map((o) => (
+          <li class="dl-option">
+            <h3 class="dl-option-title">{o.title}</h3>
+            <p class="dl-option-desc">{o.desc}</p>
+            <a href={o.href} class="dl-link" target="_blank" rel="noopener noreferrer">
+              {o.linkLabel} &rarr;
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <aside class="dl-guide" aria-labelledby="dl-guide-heading">
+        <h2 id="dl-guide-heading" class="dl-guide-h2">Installing for the first time?</h2>
+        <p class="dl-guide-desc">
+          The installation guide walks through a full setup on Ubuntu with
+          PostgreSQL. If you get stuck, the community forum and chat are the
+          places to ask.
+        </p>
+        <a href={INSTALL_GUIDE_URL} class="dl-link" target="_blank" rel="noopener noreferrer">
+          Read the installation guide &rarr;
+        </a>
+      </aside>
+
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dl {
+    background: var(--color-bg);
+    padding: clamp(var(--space-12), 7vw, var(--space-24)) var(--space-6);
+  }
+
+  .dl-inner {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .dl-version {
+    margin-bottom: var(--space-5);
+  }
+
+  .dl-h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    letter-spacing: var(--tracking-heading);
+    line-height: 1;
+    color: var(--color-text);
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .dl-lede {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    max-width: 52ch;
+    margin: 0 0 var(--space-12) 0;
+  }
+
+  /* ─── Primary route ───────────────────────────────────────────────── */
+  .dl-primary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding: var(--space-8);
+    margin: 0 0 var(--space-16) 0;
+  }
+
+  .dl-primary-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .dl-primary-desc {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  .dl-primary .btn {
+    flex-shrink: 0;
+  }
+
+  /* ─── Other options ───────────────────────────────────────────────── */
+  .dl-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .dl-options {
+    list-style: none;
+    margin: 0 0 var(--space-16) 0;
+    padding: 0;
+  }
+
+  .dl-option {
+    padding: var(--space-6) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .dl-option-title {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 800;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .dl-option-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 60ch;
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .dl-link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  /* ─── Guide pointer ───────────────────────────────────────────────── */
+  .dl-guide {
+    background: var(--color-surface-2);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+  }
+
+  .dl-guide-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .dl-guide-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 60ch;
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  /* ─── Responsive ──────────────────────────────────────────────────── */
+  @media (max-width: 700px) {
+    .dl-primary {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .dl-primary .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
