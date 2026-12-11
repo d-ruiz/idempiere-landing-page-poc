@@ -1,8 +1,32 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Page from '../../layouts/Page.astro';
-import { AREAS, FORUM, MM_SUPPORT } from '../../data/contribute';
+import { AREAS, AREA_GROUPS, FORUM, HEROES, MM_SUPPORT } from '../../data/contribute';
+import { getRepoStats, getTopContributors } from '../../lib/github';
+import { postHref } from '../../lib/blog';
 
 const isExternal = (href: string) => href.startsWith('http');
+
+const [{ contributors: total }, avatars] = await Promise.all([getRepoStats(), getTopContributors(12)]);
+
+const groups = AREA_GROUPS.map((g) => ({ ...g, areas: AREAS.filter((a) => a.group === g.id) }));
+
+// Resolve each hero against the blog, so a renamed or removed post fails the build.
+const posts = await getCollection('blog');
+const heroes = HEROES.map((h) => {
+  const post = posts.find((p) => p.id.endsWith(`/${h.slug}`));
+  if (!post) throw new Error(`get-involved: no blog post with slug "${h.slug}"`);
+  const area = AREAS.find((a) => a.id === h.area);
+  if (!area) throw new Error(`get-involved: hero ${h.name} has unknown area "${h.area}"`);
+  return {
+    ...h,
+    areaTitle: area.title,
+    href: postHref(post),
+    cover: post.data.cover,
+    month: post.data.title.replace(/^.*Hero of the Month\s*[–-]\s*/i, ''),
+  };
+});
 ---
 
 <Page
@@ -12,50 +36,128 @@ const isExternal = (href: string) => href.startsWith('http');
   heading="Get involved"
   lede="iDempiere is built by the people who use it. Code is only one way in. Pick the area that fits your skills and your time, and start small."
 >
-  <section class="pg-section gi-start" aria-labelledby="gi-start-heading">
-    <h2 id="gi-start-heading" class="pg-h2">Start by saying hello</h2>
-    <p class="pg-intro">
-      Whatever you want to work on, the fastest way in is to introduce
-      yourself. Tell people what you are interested in, and someone will point
-      you to a good first task.
-    </p>
-    <ul class="pg-links" role="list">
-      <li><a class="pg-link" href={MM_SUPPORT} target="_blank" rel="noopener noreferrer">Chat on Mattermost &rarr;</a></li>
-      <li><a class="pg-link" href={FORUM} target="_blank" rel="noopener noreferrer">Post in the forum &rarr;</a></li>
-    </ul>
+  {avatars.length > 0 && (
+    <a slot="header" class="gi-crowd" href="/community/contributors">
+      <span class="gi-faces" aria-hidden="true">
+        {avatars.map((c) => (
+          <img src={c.avatarUrl} alt="" width="40" height="40" loading="lazy" decoding="async" />
+        ))}
+      </span>
+      <span class="gi-crowd-text">
+        <strong>{total}+ people</strong> have committed code to iDempiere, and many more
+        answer questions, test, translate and organize. Meet them &rarr;
+      </span>
+    </a>
+  )}
+
+  <section class="pg-section" aria-labelledby="gi-steps-heading">
+    <h2 id="gi-steps-heading" class="pg-h2">How it <em>usually</em> goes</h2>
+    <ol class="gi-steps" role="list">
+      <li class="gi-step gi-step-first">
+        <h3 class="gi-step-title">Say hello</h3>
+        <p class="gi-step-desc">
+          Tell people what you are interested in. Someone will point you to a good
+          first task.
+        </p>
+        <div class="gi-step-actions">
+          <a class="btn btn-primary" href={MM_SUPPORT} target="_blank" rel="noopener noreferrer">Chat on Mattermost</a>
+          <a class="pg-link" href={FORUM} target="_blank" rel="noopener noreferrer">Or post in the forum &rarr;</a>
+        </div>
+      </li>
+      <li class="gi-step">
+        <h3 class="gi-step-title">Pick an area</h3>
+        <p class="gi-step-desc">
+          Choose one that fits your skills and the time you have. <a href="#gi-areas-heading">See them below.</a>
+        </p>
+      </li>
+      <li class="gi-step">
+        <h3 class="gi-step-title">Make a first contribution</h3>
+        <p class="gi-step-desc">
+          Small is fine: one answer in the forum, one confirmed bug, one translated
+          screen, one fixed ticket.
+        </p>
+      </li>
+      <li class="gi-step">
+        <h3 class="gi-step-title">Get noticed</h3>
+        <p class="gi-step-desc">
+          The project thanks its contributors in public, on the <a href="/community/contributors">contributors page</a> and
+          as Hero of the Month.
+        </p>
+      </li>
+    </ol>
   </section>
 
   <section class="pg-section" aria-labelledby="gi-areas-heading">
-    <h2 id="gi-areas-heading" class="pg-h2">Ways to contribute</h2>
+    <h2 id="gi-areas-heading" class="pg-h2">Find <em>your</em> way in</h2>
 
-    <nav class="gi-jump" aria-label="Contribution areas">
-      {AREAS.map((a) => <a href={`#${a.id}`}>{a.title}</a>)}
+    <nav class="gi-chooser" aria-label="Contribution areas">
+      {groups.map((g) => (
+        <a class="gi-choice" href={`#group-${g.id}`}>
+          <span class="gi-choice-title">{g.title}</span>
+          <span class="gi-choice-areas">{g.areas.map((a) => a.title).join(' · ')}</span>
+        </a>
+      ))}
     </nav>
 
-    <ul class="pg-list" role="list">
-      {AREAS.map((a) => (
-        <li class="pg-item gi-area" id={a.id}>
-          <div class="gi-area-head">
-            <h3 class="pg-item-title">{a.title}</h3>
-            <p class="gi-who">{a.who}</p>
-          </div>
-          <div>
-            <p class="pg-item-desc">{a.desc}</p>
-            <ul class="pg-links" role="list">
-              {a.links.map((l) => (
-                <li>
-                  <a
-                    class="pg-link"
-                    href={l.href}
-                    target={isExternal(l.href) ? '_blank' : undefined}
-                    rel={isExternal(l.href) ? 'noopener noreferrer' : undefined}
-                  >
-                    {l.label} &rarr;
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+    {groups.map((g) => (
+      <div class="gi-group" id={`group-${g.id}`} aria-labelledby={`group-${g.id}-heading`} role="group">
+        <div class="gi-group-head">
+          <h3 id={`group-${g.id}-heading`} class="gi-group-title">{g.title}</h3>
+          <p class="gi-group-desc">{g.desc}</p>
+        </div>
+        <ul class="gi-cards" role="list">
+          {g.areas.map((a) => (
+            <li class="gi-card" id={a.id}>
+              <h4 class="gi-card-title">{a.title}</h4>
+              <p class="gi-who">{a.who}</p>
+              <p class="gi-card-desc">{a.desc}</p>
+              <ul class="pg-links gi-card-links" role="list">
+                {a.links.map((l) => (
+                  <li>
+                    <a
+                      class="pg-link"
+                      href={l.href}
+                      target={isExternal(l.href) ? '_blank' : undefined}
+                      rel={isExternal(l.href) ? 'noopener noreferrer' : undefined}
+                    >
+                      {l.label} &rarr;
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="pg-section" aria-labelledby="gi-heroes-heading">
+    <h2 id="gi-heroes-heading" class="pg-h2">People who <em>started</em> here</h2>
+    <p class="pg-intro">
+      Every month the project recognizes someone for their work. Not all of it is
+      code.
+    </p>
+    <ul class="gi-heroes" role="list">
+      {heroes.map((h) => (
+        <li>
+          <a class="gi-hero" href={h.href}>
+            {h.cover && (
+              <Image
+                class="gi-hero-photo"
+                src={h.cover}
+                alt={`Portrait of ${h.name}`}
+                width={320}
+                height={320}
+                loading="lazy"
+              />
+            )}
+            <span class="gi-hero-body">
+              <span class="gi-hero-meta">{h.areaTitle} · Hero of the Month, {h.month}</span>
+              <span class="gi-hero-name">{h.name}</span>
+              <span class="gi-hero-did">{h.did}</span>
+            </span>
+          </a>
         </li>
       ))}
     </ul>
@@ -72,49 +174,305 @@ const isExternal = (href: string) => href.startsWith('http');
 </Page>
 
 <style>
-  .gi-start {
-    background: var(--color-surface-2);
-    border-radius: var(--radius-lg);
-    padding: var(--space-8);
-  }
-
-  /* Jump links: eight areas is a long page, so let people go straight to theirs. */
-  .gi-jump {
+  /* ─── Who is already here: real contributor avatars ─────────────────── */
+  .gi-crowd {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0 0 var(--space-8) 0;
-  }
-
-  .gi-jump a {
-    font-size: var(--text-sm);
-    font-weight: 600;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-8);
+    max-width: 72ch;
     color: var(--color-text-muted);
-    padding: var(--space-1) var(--space-3);
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    background: var(--color-surface);
+    text-decoration: none;
   }
 
-  .gi-jump a:hover,
-  .gi-jump a:focus-visible {
+  .gi-faces {
+    display: flex;
+    padding-left: 10px;
+  }
+
+  .gi-faces img {
+    width: 40px;
+    height: 40px;
+    margin-left: -10px;
+    border-radius: 50%;
+    border: 2px solid var(--color-bg);
+    background: var(--color-surface-offset);
+    object-fit: cover;
+  }
+
+  .gi-crowd-text {
+    flex: 1 1 32ch;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .gi-crowd-text strong {
+    color: var(--color-text);
+  }
+
+  .gi-crowd:hover .gi-crowd-text,
+  .gi-crowd:focus-visible .gi-crowd-text {
     color: var(--color-primary);
-    border-color: var(--color-primary);
   }
 
-  /* Title and audience on the left, what to do on the right. */
-  .gi-area {
+  /* ─── Steps ──────────────────────────────────────────────────────────── */
+  .gi-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: minmax(200px, 0.6fr) 1.4fr;
-    gap: var(--space-2) var(--space-10);
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: var(--space-4);
+    counter-reset: step;
+  }
+
+  .gi-step {
+    counter-increment: step;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+  }
+
+  .gi-step::before {
+    content: counter(step, decimal-leading-zero);
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  /* The first step is the one to take today: give it the weight. */
+  .gi-step-first {
+    background: var(--color-surface-2);
+    border-color: var(--color-surface-2);
+  }
+
+  .gi-step-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .gi-step-desc {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .gi-step-desc a {
+    color: var(--color-primary);
+  }
+
+  .gi-step-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-5);
+  }
+
+  /* ─── Area chooser ───────────────────────────────────────────────────── */
+  .gi-chooser {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-3);
+    margin: 0 0 var(--space-12) 0;
+  }
+
+  .gi-choice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .gi-choice:hover,
+  .gi-choice:focus-visible {
+    border-color: var(--color-primary);
+    background: var(--color-primary-highlight);
+  }
+
+  .gi-choice-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .gi-choice-title::after {
+    content: ' →';
+    color: var(--color-primary);
+  }
+
+  .gi-choice-areas {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* ─── Area groups and cards ──────────────────────────────────────────── */
+  .gi-group {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.5fr) 1.5fr;
+    gap: var(--space-4) var(--space-10);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-divider);
     scroll-margin-top: 96px;
   }
 
+  .gi-group + .gi-group {
+    margin-top: var(--space-12);
+  }
+
+  .gi-group-title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .gi-group-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .gi-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .gi-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    scroll-margin-top: 96px;
+  }
+
+  /* An odd last card spans both columns rather than leaving a hole. */
+  .gi-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .gi-card:target {
+    border-color: var(--color-primary);
+  }
+
+  .gi-card-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
   .gi-who {
+    align-self: flex-start;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-primary-active);
+    background: var(--color-primary-highlight);
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .gi-card-desc {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .gi-card-links {
+    margin-top: auto;
+  }
+
+  /* ─── Heroes ─────────────────────────────────────────────────────────── */
+  .gi-heroes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .gi-hero {
+    display: flex;
+    gap: var(--space-5);
+    height: 100%;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .gi-hero:hover,
+  .gi-hero:focus-visible {
+    border-color: var(--color-primary);
+  }
+
+  .gi-hero-photo {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  .gi-hero-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .gi-hero-meta {
     font-size: var(--text-xs);
     font-weight: 600;
     color: var(--color-text-muted);
-    margin: 0;
+  }
+
+  .gi-hero-name {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .gi-hero:hover .gi-hero-name {
+    color: var(--color-primary);
+  }
+
+  .gi-hero-did {
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--color-text-muted);
   }
 
   .gi-money {
@@ -122,13 +480,31 @@ const isExternal = (href: string) => href.startsWith('http');
     border-top: 1px solid var(--color-divider);
   }
 
-  @media (max-width: 760px) {
-    .gi-area {
+  @media (max-width: 1000px) {
+    .gi-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gi-group {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .gi-steps,
+    .gi-cards,
+    .gi-heroes {
       grid-template-columns: 1fr;
     }
 
-    .gi-start {
-      padding: var(--space-6);
+    .gi-hero-photo {
+      width: 72px;
+      height: 72px;
+    }
+
+    /* Twelve faces overflow a phone; nine still make the point. */
+    .gi-faces img:nth-child(n + 10) {
+      display: none;
     }
   }
 </style>
