@@ -8,6 +8,8 @@ import {
   SPONSORS_URL,
 } from '../data/donate';
 import { MM_MARKETING } from '../data/contribute';
+import { ACTIVE_DONORS, ACTIVE_DONOR_COUNT, ACTIVE_DONOR_COUNTRIES } from '../data/sponsors';
+import DonorList from '../components/DonorList.astro';
 ---
 
 <Page
@@ -80,6 +82,17 @@ import { MM_MARKETING } from '../data/contribute';
     </div>
 
   </div>
+
+  <section class="pg-section dn-donors" aria-labelledby="dn-donors-heading">
+    <h2 id="dn-donors-heading" class="dn-h2">Who keeps it going</h2>
+    <p class="dn-desc">
+      {ACTIVE_DONOR_COUNT} people and companies from {ACTIVE_DONOR_COUNTRIES} countries
+      donated in the last three months. To be listed here, add a note to your
+      payment with the name and country to show. Without a note, your
+      donation stays anonymous.
+    </p>
+    <DonorList donors={ACTIVE_DONORS} />
+  </section>
 </Page>
 
 <style>
@@ -209,6 +222,11 @@ import { MM_MARKETING } from '../data/contribute';
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-primary);
+  }
+
+  /* ─── Recent donors ───────────────────────────────────────────────── */
+  .dn-donors {
+    margin-top: clamp(var(--space-12), 6vw, var(--space-20));
   }
 
   /* ─── Responsive ──────────────────────────────────────────────────── */

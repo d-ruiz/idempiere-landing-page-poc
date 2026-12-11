@@ -127,8 +127,8 @@ Use standard 4px spacing tokens: `--space-1` (4px) through `--space-32` (128px).
 
 ### Navigation (6 top-level items)
 
-Logo | About ▾ | Community ▾ | Develop ▾ | Support ▾ | Blog | [Get iDempiere →]
-**"Get iDempiere →"** is the only CTA button in the nav. No donation button — donations live exclusively in the homepage section where context justifies the ask.
+Logo | About ▾ | Community ▾ | Develop ▾ | Support ▾ | Blog | ♥ Donate | [Get iDempiere →]
+**"Get iDempiere →"** is the only CTA button in the nav. "♥ Donate" is a plain text link styled like the other nav links (only the heart is blue), never a button. Every comparable project (Godot, Django, KDE, Krita, LibreOffice) keeps one quiet Donate link in its header; it was added on 2026-12-11 because donations were too hard to find.
 
 **About** — click-triggered panel with two columns:
 - Left column "Why iDempiere": Community Governed, No Vendor Lock-in, OSGi Platform, Proven & Audited
@@ -143,7 +143,7 @@ Logo | About ▾ | Community ▾ | Develop ▾ | Support ▾ | Blog | [Get iDemp
 
 **Blog** — standalone link, no submenu
 
-On mobile: hamburger icon. Full-screen or bottom-sheet drawer with accordion sections for each submenu. "Get iDempiere →" pinned at the bottom of the drawer.
+On mobile: hamburger icon. Full-screen or bottom-sheet drawer with accordion sections for each submenu. A "♥ Donate" drawer link after Blog. "Get iDempiere →" pinned at the bottom of the drawer.
 
 Dropdown behavior: click-triggered only, never hover. Panels close on outside click or Escape key. Keyboard navigable (arrow keys between items, Tab to move between top-level items).
 
@@ -203,13 +203,25 @@ Merged from the old Get Involved + Support the Project. One heading frames both:
 - Two paths side by side: **Contribute** (5 routes in: code, docs, testing, community support, translation/design/events) and **Donate**
 - Framing: "iDempiere is free because people choose to keep it that way"
 - Donate column explains what donations fund, from `FUNDS` in `src/data/donate.ts` (development incl. a share to the core team, infrastructure, promotion and events). These mirror the real idempiere.org donate page. Never add a use of funds it does not state. Warm visual treatment — grateful, not a fundraising campaign.
-- **Exactly one CTA per column**: "Join the Community" and "Donate to iDempiere". Donations stay here, never in the nav.
+- The donate column is headed "Support the project" and ends with a line of real counts from `ACTIVE_DONOR_COUNT` / `ACTIVE_DONOR_COUNTRIES` (`src/data/sponsors.ts`), linking the sponsors page and the financial reports.
+- **Exactly one CTA per column**: "Join the Community" and "Donate to iDempiere". Other links in the column are text links.
+
+#### Where the site asks for donations
+
+Wording: short links say **"Donate"** (people who want to give look for that word, and "Support" already names the help menu). Headings and sentences use the "support the project" framing. The ask appears only where it is calm and earned:
+
+- Nav and footer text links (see above), the homepage donate column, and `/donate`.
+- `DonateNote.astro`, a tinted aside with one text link, at the end of `/download` and `/download/releases`: the moment someone has just been given something.
+- One muted line after every blog post (`blog/[...slug].astro`, outside the Markdown body), and a "Build a business on iDempiere?" section on `/support/professional`.
+- `/donate` credits recent donors by name (`DonorList` with `ACTIVE_DONORS`).
+
+Never: pop-ups, banners (sticky or dismissible), countdowns, fake urgency, a donate button styled like the primary CTA, or a funding goal or progress bar the project has not supplied.
 
 #### Footer — `Footer.astro` (via `Base.astro`)
 - Full nav tree in columns (where the subpages live without crowding the header)
 - Logo + one-line mission statement (uses `YEARS_ACTIVE`)
 - License info (GPL v2) + an icon row (44px tiles in the brand column, under the CTA) of official channels from `socialLinks` in `navLinks.ts`: GitHub, YouTube, LinkedIn, Facebook, Mattermost, Google Groups. Single-color inline SVG, each with an `aria-label` and `title`. X/Twitter is deliberately not listed.
-- "Get iDempiere" repeated once as a footer CTA
+- "Get iDempiere" repeated once as a footer CTA, with a "♥ Donate to keep it free" text link under it (Donate is not in the Support column: there "Support" means getting help)
 - Copyright
 
 ---

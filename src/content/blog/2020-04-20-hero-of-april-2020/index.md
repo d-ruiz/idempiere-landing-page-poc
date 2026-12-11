@@ -18,7 +18,7 @@ iDempiere enthusiasts share many examples of how iDempiere changed people’s li
 
 ## Evgeny Barg
 
-Chief Financial Officer, TM <U Palicha>Moscow, Russia
+Chief Financial Officer, TM <U Palicha>
 
 Eugene got a diploma with honors in economics in the past, love IT and economics now.
 
@@ -30,7 +30,7 @@ I was born in northern Kazakhstan, in a region within the USSR where in some pla
 
 ### How long have you been part of iDempiere?
 
-First, I came across iDempiere in 2013 when I was responsible for choosing a modern ERP platform for a rapidly growing manufacturing business in Food&Beverage industry, in Moscow.
+First, I came across iDempiere in 2013 when I was responsible for choosing a modern ERP platform for a rapidly growing manufacturing business in Food&Beverage industry.
 
 ### How and why did you get involved with iDempiere?
 

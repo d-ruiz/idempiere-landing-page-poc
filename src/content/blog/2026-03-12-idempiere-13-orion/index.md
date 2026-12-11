@@ -135,7 +135,7 @@ We’d like to highlight the individuals who contributed to this release:
 
 **Release Testers**: **TenthPlanet** and **AndesTI**
 
-**Development Sponsorship & Donors:** Thomas Bayen, Michael Powacht, Norbert Bede, Leszek Bober, Chuck Boecking, Murilo Torquato, Evgeny Barg – Palich LLC – Moscow, Hideaki Hagiwara – OSS ERP Solutions – Japan, Chuck Boecking – USA, Murilo H. Torquato – devCoffee – Brasil, Fernando Saavedra – Comus – Ecuador, Cap Barthodia team – France, Bret Stern – Machine Management – USA, Gaurav Sontakke – S-Pieretech – Bahrain, Marco Longo – iDempiere consulting srl – Italy, T.G.I. – Techniques Gestion Informatique – France, Adam Sawtell – Flamingo logic – Australia, Carlo Morizio – ERP Open Source Italia – Italy, Henry Manas – rampiere.com – Filipinas, Zuhri Utama – PT. Reka Estu Digital – Indonesia.
+**Development Sponsorship & Donors:** Thomas Bayen, Michael Powacht, Norbert Bede, Leszek Bober, Chuck Boecking, Murilo Torquato, Evgeny Barg – Palich LLC, Hideaki Hagiwara – OSS ERP Solutions – Japan, Chuck Boecking – USA, Murilo H. Torquato – devCoffee – Brasil, Fernando Saavedra – Comus – Ecuador, Cap Barthodia team – France, Bret Stern – Machine Management – USA, Gaurav Sontakke – S-Pieretech – Bahrain, Marco Longo – iDempiere consulting srl – Italy, T.G.I. – Techniques Gestion Informatique – France, Adam Sawtell – Flamingo logic – Australia, Carlo Morizio – ERP Open Source Italia – Italy, Henry Manas – rampiere.com – Filipinas, Zuhri Utama – PT. Reka Estu Digital – Indonesia.
 
 **And many others** who contributed in many different ways, and innovated throughout 2025-2026.
 

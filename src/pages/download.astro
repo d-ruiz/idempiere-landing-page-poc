@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import { getRepoStats } from '../lib/github';
+import DonateNote from '../components/DonateNote.astro';
 
 const { latestRelease } = await getRepoStats();
 
@@ -95,6 +96,12 @@ const OPTIONS: Option[] = [
         Read the installation guide &rarr;
       </a>
     </aside>
+
+    <DonateNote>
+      iDempiere costs nothing to download, and it never will. No company
+      underwrites it. If it saves your organization license fees, consider
+      giving a small part of that back.
+    </DonateNote>
 
   </div>
 </Page>

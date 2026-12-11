@@ -1,5 +1,6 @@
 ---
-// Donor rows for /donate/sponsors: person (if named), linked organization, country.
+// Donor rows for /donate and /donate/sponsors: person (if named), linked
+// organization, country (if the donor agreed to show it).
 import type { Donor } from '../data/sponsors';
 
 interface Props {
@@ -16,7 +17,7 @@ const { donors } = Astro.props;
         {d.person && <span class="donor-person">{d.person}</span>}
         <a href={d.url} target="_blank" rel="noopener noreferrer">{d.org}</a>
       </span>
-      <span class="donor-country">{d.country}</span>
+      {d.country && <span class="donor-country">{d.country}</span>}
     </li>
   ))}
 </ul>

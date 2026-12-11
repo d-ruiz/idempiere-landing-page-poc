@@ -1,5 +1,6 @@
 ---
-import { FUNDS } from '../data/donate';
+import { FUNDS, FINANCIAL_REPORTS_URL, SPONSORS_URL } from '../data/donate';
+import { ACTIVE_DONOR_COUNT, ACTIVE_DONOR_COUNTRIES } from '../data/sponsors';
 import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
 ---
 
@@ -47,7 +48,7 @@ import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
       </div>
 
       <div class="cd-path cd-donate" aria-labelledby="cd-donate-heading">
-        <h3 id="cd-donate-heading" class="cd-path-h3">Donate</h3>
+        <h3 id="cd-donate-heading" class="cd-path-h3">Support the project</h3>
         <p class="cd-path-lede">
           No company underwrites this project. It runs on volunteer time and the
           donations of people and organizations who get value from it and want it
@@ -63,6 +64,13 @@ import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
             </li>
           ))}
         </ul>
+
+        <p class="cd-donors">
+          {ACTIVE_DONOR_COUNT} people and companies from {ACTIVE_DONOR_COUNTRIES} countries
+          donated in the last three months.{" "}
+          <a href={SPONSORS_URL}>See who they are</a>, or read the{" "}
+          <a href={FINANCIAL_REPORTS_URL}>financial reports</a>.
+        </p>
 
         <a href="/donate" class="btn btn-primary">Donate to iDempiere</a>
       </div>
@@ -204,6 +212,21 @@ import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     line-height: 1.5;
+  }
+
+  /* Real, derived counts: proof that a small group carries the project, and
+     where to check it. Text links only, so the column keeps one CTA. */
+  .cd-donors {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 48ch;
+    margin: 0 0 var(--space-6) 0;
+  }
+
+  .cd-donors a {
+    font-weight: 600;
+    color: var(--color-primary);
   }
 
   /* ─── Responsive ──────────────────────────────────────────────────── */

@@ -60,6 +60,11 @@ const showCover = data.cover && !post.body?.trimStart().startsWith('![');
     <p class="bp-tags"><span>Tags:</span> {data.tags.join(', ')}</p>
   )}
 
+  <p class="bp-donate">
+    iDempiere is free and community funded.{" "}
+    <a href="/donate">Donate to keep it that way &rarr;</a>
+  </p>
+
   <nav class="bp-pager" aria-label="More posts">
     {older ? <a href={postHref(older)}><span>Older</span>{older.data.title}</a> : <span />}
     {newer && <a class="bp-newer" href={postHref(newer)}><span>Newer</span>{newer.data.title}</a>}
@@ -94,6 +99,19 @@ const showCover = data.cover && !post.body?.trimStart().startsWith('![');
   .bp-tags span {
     font-weight: 700;
     color: var(--color-text);
+  }
+
+  /* Outside the post body, so imported Markdown stays untouched. */
+  .bp-donate {
+    max-width: 72ch;
+    margin: var(--space-8) 0 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .bp-donate a {
+    font-weight: 600;
+    color: var(--color-primary);
   }
 
   .bp-pager {

@@ -1,0 +1,50 @@
+---
+// A calm donation pointer for the moments people have just been given
+// something (the download pages). A tinted aside with one text link, never a
+// button: the page's own primary action stays the only CTA.
+interface Props {
+  heading?: string;
+}
+
+const { heading = 'Support the project that keeps it free' } = Astro.props;
+// Used at most once per page, so a fixed id is safe.
+const id = 'dn-note-heading';
+---
+
+<aside class="dn-note" aria-labelledby={id}>
+  <h2 id={id} class="dn-note-h2">{heading}</h2>
+  <p class="dn-note-desc"><slot /></p>
+  <a href="/donate" class="dn-note-link">Donate to iDempiere &rarr;</a>
+</aside>
+
+<style>
+  /* Same tint as the homepage donate card, so every ask reads as one family. */
+  .dn-note {
+    background: var(--color-primary-highlight);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    margin-top: var(--space-8);
+  }
+
+  .dn-note-h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .dn-note-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 60ch;
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .dn-note-link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+</style>

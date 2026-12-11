@@ -26,6 +26,7 @@ const year = new Date().getFullYear();
           governed, for {YEARS_ACTIVE}+ years.
         </p>
         <a href="/download" class="btn btn-primary footer-cta">Get iDempiere &rarr;</a>
+        <a href="/donate" class="footer-donate"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3.1 1.5-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg>Donate to keep it free</a>
 
         <ul class="footer-social" role="list" aria-label="iDempiere elsewhere">
           {socialLinks.map((l) => (
@@ -82,7 +83,6 @@ const year = new Date().getFullYear();
               <li><a href={item.href}>{item.label}</a></li>
             ))}
             <li><a href="/blog">Blog</a></li>
-            <li><a href="/donate">Donate</a></li>
           </ul>
         </div>
       </nav>
@@ -140,6 +140,25 @@ const year = new Date().getFullYear();
     line-height: 1.6;
     max-width: 32ch;
     margin: 0 0 var(--space-6) 0;
+  }
+
+  /* A text link, not a second button: the CTA above stays the one action. */
+  .footer-donate {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .footer-donate svg {
+    color: var(--color-primary);
+  }
+
+  .footer-donate:hover {
+    color: var(--color-text);
   }
 
   /* ─── Nav columns ─────────────────────────────────────────────────── */

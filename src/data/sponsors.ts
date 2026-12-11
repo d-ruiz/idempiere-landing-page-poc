@@ -19,12 +19,14 @@ export interface Donor {
   person?: string;
   org: string;
   url: string;
-  country: string;
+  /** Left out when the donor asked not to show it. */
+  country?: string;
 }
 
 /** PayPal donors who gave within the last three months. */
 export const ACTIVE_DONORS: Donor[] = [
-  { person: 'Evgeny Barg', org: 'Palich LLC', url: 'https://palich.ru/', country: 'Russia' },
+  // No country: he asked for it not to be public (2026-12-11).
+  { person: 'Evgeny Barg', org: 'Palich LLC', url: 'https://palich.ru/' },
   { person: 'Hideaki Hagiwara', org: 'OSS ERP Solutions', url: 'https://www.oss-erp.co.jp/', country: 'Japan' },
   { org: 'Chuck Boecking', url: 'https://www.chuckboecking.com/', country: 'USA' },
   { org: 'Cap Barthodia team', url: 'https://www.capbarthodia.com', country: 'France' },
@@ -68,3 +70,14 @@ export const INFRA_SPONSORS: InfraSponsor[] = [
 /** DigitalOcean open source credits come through the project's referral link. */
 export const DIGITALOCEAN_REFERRAL =
   'https://www.digitalocean.com/?refcode=316115387226&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge';
+
+/**
+ * Counts for the "people who keep this going" lines on the homepage and /donate.
+ * Derived from ACTIVE_DONORS, so they can never disagree with /donate/sponsors.
+ * A donor listed in two countries ("Algeria / Canada") counts in both; one
+ * without a country counts as a donor but adds no country.
+ */
+export const ACTIVE_DONOR_COUNT = ACTIVE_DONORS.length;
+export const ACTIVE_DONOR_COUNTRIES = new Set(
+  ACTIVE_DONORS.flatMap((d) => d.country?.split('/').map((c) => c.trim()) ?? []),
+).size;
