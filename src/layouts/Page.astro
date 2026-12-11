@@ -3,7 +3,10 @@
 // header and a single content column. Use it for every page below the
 // homepage. The optional "header" slot renders under the lede, for a line
 // that belongs to the page intro rather than the body (e.g. /download).
+import type { ComponentProps } from 'astro/types';
 import Base from './Base.astro';
+
+type BaseProps = ComponentProps<typeof Base>;
 
 interface Props {
   title: string;
@@ -11,14 +14,17 @@ interface Props {
   heading: string;
   eyebrow?: string;
   lede?: string;
-  /** Social preview image, passed through to Base. */
-  image?: string;
+  /** Social metadata, passed through to Base. */
+  image?: BaseProps['image'];
+  imageAlt?: string;
+  article?: BaseProps['article'];
+  noindex?: boolean;
 }
 
-const { title, description, heading, eyebrow, lede, image } = Astro.props;
+const { title, description, heading, eyebrow, lede, image, imageAlt, article, noindex } = Astro.props;
 ---
 
-<Base title={title} description={description} image={image}>
+<Base {title} {description} {image} {imageAlt} {article} {noindex}>
   <article class="pg">
     <header class="pg-header">
       {eyebrow && <p class="pg-eyebrow">{eyebrow}</p>}

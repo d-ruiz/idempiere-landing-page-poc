@@ -34,7 +34,15 @@ const showCover = data.cover && !post.body?.trimStart().startsWith('![');
   description={data.excerpt}
   eyebrow={data.categories[0] ?? 'Blog'}
   heading={data.title}
-  image={data.cover?.src}
+  image={data.cover}
+  imageAlt={data.coverAlt || undefined}
+  article={{
+    published: data.date,
+    modified: data.updated,
+    author: data.author,
+    section: data.categories[0],
+    tags: data.tags,
+  }}
 >
   <p class="bp-byline">
     By {data.author} · <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
