@@ -38,6 +38,11 @@ export const aboutExplore: NavLink[] = [
     href: '/about/showcase',
     desc: 'ERP deployments and custom enterprise apps built on the platform.',
   },
+  {
+    label: 'FAQ',
+    href: '/about/faq',
+    desc: 'Plain answers: what iDempiere is, its license, history and technology.',
+  },
 ];
 
 export const communityLinks: NavLink[] = [

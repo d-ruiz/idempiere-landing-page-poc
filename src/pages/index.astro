@@ -6,9 +6,10 @@ import HowPeopleUse from '../components/HowPeopleUse.astro';
 import CoreValues from '../components/CoreValues.astro';
 import Showcase from '../components/Showcase.astro';
 import ContributeDonate from '../components/ContributeDonate.astro';
+import { softwareGraph } from '../lib/schema';
 ---
 
-<Base>
+<Base jsonLd={softwareGraph()}>
   <Hero />
   <TrustCommunity />
   <HowPeopleUse />

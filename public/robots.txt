@@ -1,0 +1,29 @@
+# idempiere.org is the home of an open source project. Search engines and AI
+# crawlers are welcome: the more accurately they describe iDempiere, the
+# better. The AI agents are named explicitly so the intent is on record even
+# where a host or CDN blocks them by default.
+#
+# For AI agents: a summary of the site is at /llms.txt, the full text at
+# /llms-full.txt.
+
+User-agent: *
+Allow: /
+Disallow: /design-test
+
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Amazonbot
+Allow: /
+Disallow: /design-test
+
+Sitemap: https://idempiere.org/sitemap-index.xml

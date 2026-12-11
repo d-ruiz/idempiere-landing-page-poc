@@ -132,7 +132,7 @@ Logo | About ▾ | Community ▾ | Develop ▾ | Support ▾ | Blog | ♥ Donate
 
 **About** — click-triggered panel with two columns:
 - Left column "Why iDempiere": Community Governed, No Vendor Lock-in, OSGi Platform, Proven & Audited
-- Right column "Explore": Solutions, Showcase
+- Right column "Explore": Solutions, Showcase, FAQ
 - Panel footer tagline: "Used as a full ERP out of the box — or as a foundation to build your own enterprise apps."
 
 **Community** submenu: Get Involved, Chat and Forums, Contributors, Organizations, Sponsors, Events, Code of Conduct, Governance (8 items; Sponsors lives at `/donate/sponsors`. The `/community` index is not in the menu)
@@ -254,6 +254,8 @@ All built. Rules that still apply when changing them:
 - **`src/data/events.ts`** — data for `/community/events`. `CONFERENCES`: one entry per world conference edition, newest first, with its blog posts, YouTube talks playlist and photos (files in `src/assets/events/<edition id>/`, resolved by `src/lib/events.ts`; the build throws on a missing file). The first photo is the large mosaic tile, the next four the small ones, the rest are lightbox-only. Editions with one photo render in the "Earlier conferences" row. `CONFERENCE_VIDEOS`: the Watch strip (posters self-hosted in `src/assets/events/posters/`, a 9:16 `aspect` for Shorts). `EVENT_GROUPS`: Hacktoberfest and community days, blog post ids plus optional photos. New event photos must be real, resized to ≤2400px and **stripped of metadata (EXIF/GPS)** before committing. Alt text describes the scene and never names someone a blog post does not. The mosaic and lightbox are `EventGallery.astro` (native `<dialog>`, scroll-snap, works as plain image links without JS). No carousel.
 - **`src/data/releases.ts`** — `STABLE`, `DEVELOPMENT` and `ARCHIVE` installer links (SourceForge). `/download/releases` warns at build time when `STABLE.version` falls behind GitHub's latest `release-N` branch: update it then.
 - **`src/data/sponsors.ts`** — developer sponsors, PayPal donors and infrastructure sponsors, from idempiere.org/sponsors.
+- **`src/data/faq.ts`** — `FAQS` for `/about/faq`, its `FAQPage` structured data and `/llms-full.txt`. Every answer links its source (a page on this site, the docs or the repo). Never add a claim that is not published on one of them. Versions and years come from `releases.ts` / `project.ts`. Anchor ids are linked from outside: keep them stable.
+- **`src/data/project.ts`** also holds `SITE_DESCRIPTION`, the one-sentence definition of iDempiere (default meta description, structured data, `/llms.txt`), plus `REPO_URL` and `LICENSE_URL`.
 
 ### Build-Time GitHub Data
 
@@ -287,7 +289,8 @@ Defined in `src/content.config.ts`:
 ```
 src/pages/
   index.astro  download.astro  donate.astro  404.astro  design-test.astro
-  about/      why-idempiere  solutions  showcase
+  rss.xml.ts  llms.txt.ts  llms-full.txt.ts
+  about/      why-idempiere  solutions  showcase  faq
   community/  index  get-involved  channels  contributors  organizations
               events  code-of-conduct  governance
   develop/    guide  plugins  contributing
@@ -319,6 +322,10 @@ The old site was migrated through its public REST API. Scripts, in the order the
 - Preserve URL slugs from the current WordPress site where possible to avoid losing search equity
 - Every page: `<title>`, `<meta name="description">`, Open Graph tags
 - SEO lives in `src/layouts/Base.astro` — it takes `title`/`description`/optional `image` props (Open Graph + Twitter card) and derives the canonical URL from `Astro.site`. There is no `SEO.astro` component; pass props to `Base` instead of building one.
+- **Structured data (JSON-LD):** builders in `src/lib/schema.ts`. `Base` always emits `Organization` + `WebSite` and merges a page's `jsonLd` prop into one `@graph`. `Page.astro` adds a `BreadcrumbList` (Home > section, when the section has its own page > page heading). The homepage adds `SoftwareApplication` + `SoftwareSourceCode`, blog posts `BlogPosting`, `/about/faq` `FAQPage`. Build nodes from the data the page renders, never hand-written JSON.
+- **For AI crawlers (GEO):** `public/robots.txt` allows all crawlers, AI training and search bots included (user decision, 2026-12-11), and names the AI agents explicitly. `/llms.txt` and `/llms-full.txt` (llmstxt.org) are generated from `src/lib/llms.ts`, `SITE_DESCRIPTION`, `STABLE` and `FAQS`. When adding a top-level page, add it to `SECTIONS` in `src/lib/llms.ts`.
+- **RSS:** `/rss.xml` (`@astrojs/rss`), linked from `Base`. The old WordPress `/feed` redirects to it.
+- **Sitemap `lastmod`:** blog posts only, from frontmatter `updated ?? date` (in `astro.config.mjs`). Other pages deliberately have none: a build date would be inaccurate.
 
 ---
 

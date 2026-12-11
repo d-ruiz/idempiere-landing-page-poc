@@ -1,7 +1,7 @@
 {
   "name": "iDempiere",
   "short_name": "iDempiere",
-  "description": "Open source ERP and enterprise application platform.",
+  "description": "Free, open source ERP, CRM and SCM system, and a platform for building enterprise applications.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#ffffff",

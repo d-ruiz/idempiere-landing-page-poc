@@ -11,8 +11,13 @@ const solutionsAnchor = (name) =>
 
 /** @type {Record<string, string>} */
 export const WP_PAGE_MAP = {
+  // The WordPress feed, so existing subscriptions and aggregators keep working.
+  '/feed': '/rss.xml',
+  '/comments/feed': '/rss.xml',
+
   // About
   '/about': '/about/why-idempiere',
+  '/faq': '/about/faq',
   '/for-companies': '/about/why-idempiere',
   '/for-implementers': '/about/why-idempiere',
   '/features': '/about/solutions', // scope, platforms, requirements live there

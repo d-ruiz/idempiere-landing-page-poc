@@ -6,7 +6,7 @@ updated: 2023-01-06
 author: "idempiere"
 categories: ["Community events"]
 tags: ["community-driven open source","communitypoweredenterprise","free open source erp","idempiere","open source community"]
-excerpt: ""
+excerpt: "Announcing the 4th iDempiere World Conference, in Bahrain."
 cover: "./cover.jpg"
 coverAlt: ""
 wpId: 2603

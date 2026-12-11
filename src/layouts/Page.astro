@@ -5,6 +5,7 @@
 // that belongs to the page intro rather than the body (e.g. /download).
 import type { ComponentProps } from 'astro/types';
 import Base from './Base.astro';
+import { breadcrumbs, pageCrumbs, type JsonLd } from '../lib/schema';
 
 type BaseProps = ComponentProps<typeof Base>;
 
@@ -19,12 +20,18 @@ interface Props {
   imageAlt?: string;
   article?: BaseProps['article'];
   noindex?: boolean;
+  /** Page-specific structured data; a BreadcrumbList is added automatically. */
+  jsonLd?: JsonLd | JsonLd[];
 }
 
-const { title, description, heading, eyebrow, lede, image, imageAlt, article, noindex } = Astro.props;
+const { title, description, heading, eyebrow, lede, image, imageAlt, article, noindex, jsonLd = [] } = Astro.props;
+const graph = [
+  ...(noindex ? [] : [breadcrumbs(pageCrumbs(Astro.url.pathname, heading))]),
+  ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]),
+];
 ---
 
-<Base {title} {description} {image} {imageAlt} {article} {noindex}>
+<Base {title} {description} {image} {imageAlt} {article} {noindex} jsonLd={graph}>
   <article class="pg">
     <header class="pg-header">
       {eyebrow && <p class="pg-eyebrow">{eyebrow}</p>}

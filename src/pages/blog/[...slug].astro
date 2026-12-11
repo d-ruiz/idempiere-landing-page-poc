@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
 import Prose from '../../components/Prose.astro';
 import { formatDate, getPosts, isoDate, postHref, type Post } from '../../lib/blog';
+import { blogPosting } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -43,6 +44,17 @@ const showCover = data.cover && !post.body?.trimStart().startsWith('![');
     section: data.categories[0],
     tags: data.tags,
   }}
+  jsonLd={blogPosting({
+    headline: data.title,
+    description: data.excerpt,
+    path: postHref(post),
+    published: data.date,
+    modified: data.updated,
+    author: data.author,
+    image: data.cover?.src,
+    section: data.categories[0],
+    tags: data.tags,
+  })}
 >
   <p class="bp-byline">
     By {data.author} · <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>

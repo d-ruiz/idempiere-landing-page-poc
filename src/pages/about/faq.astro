@@ -1,0 +1,107 @@
+---
+import Page from '../../layouts/Page.astro';
+import { FAQS } from '../../data/faq';
+import { faqPage } from '../../lib/schema';
+
+// Plain answers to the questions people (and AI models) ask about iDempiere.
+// Content and sources live in src/data/faq.ts; the FAQPage structured data is
+// built from the same entries, so it always matches what is on the page.
+
+const isExternal = (href: string) => href.startsWith('http');
+---
+
+<Page
+  title="FAQ: What is iDempiere? | iDempiere"
+  description="Answers to common questions about iDempiere: what it is, its license, how it relates to Compiere and ADempiere, its technology, databases, current version, and who maintains it."
+  eyebrow="About"
+  heading="Frequently asked questions"
+  lede="Short, direct answers about what iDempiere is, where it comes from and how it works. Each one links to the page it comes from."
+  jsonLd={faqPage(FAQS.map((f) => ({ question: f.question, answer: f.answer.join(' ') })))}
+>
+  <nav class="faq-toc" aria-label="Questions on this page">
+    <ol role="list">
+      {FAQS.map((f) => (
+        <li><a href={`#${f.id}`}>{f.question}</a></li>
+      ))}
+    </ol>
+  </nav>
+
+  <div class="faq-list">
+    {FAQS.map((f) => (
+      <section class="faq-item" id={f.id} aria-labelledby={`${f.id}-q`}>
+        <h2 id={`${f.id}-q`} class="faq-q">{f.question}</h2>
+        {f.answer.map((p) => <p class="faq-a">{p}</p>)}
+        <p class="faq-source">
+          Source:{' '}
+          {isExternal(f.source.href) ? (
+            <a href={f.source.href} target="_blank" rel="noopener noreferrer">{f.source.label}</a>
+          ) : (
+            <a href={f.source.href}>{f.source.label}</a>
+          )}
+        </p>
+      </section>
+    ))}
+  </div>
+</Page>
+
+<style>
+  .faq-toc {
+    margin: 0 0 var(--space-12) 0;
+  }
+
+  .faq-toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 20rem;
+    column-gap: var(--space-10);
+  }
+
+  .faq-toc li {
+    break-inside: avoid;
+    padding: var(--space-1) 0;
+    font-size: var(--text-sm);
+  }
+
+  .faq-toc a {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .faq-toc a:hover {
+    text-decoration: underline;
+  }
+
+  .faq-item {
+    padding: var(--space-8) 0;
+    border-top: 1px solid var(--color-divider);
+    scroll-margin-top: var(--space-24);
+  }
+
+  .faq-q {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .faq-a {
+    font-size: var(--text-base);
+    color: var(--color-text);
+    line-height: 1.65;
+    max-width: 68ch;
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .faq-source {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: var(--space-4) 0 0 0;
+  }
+
+  .faq-source a {
+    color: var(--color-primary);
+  }
+</style>
