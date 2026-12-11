@@ -1,0 +1,416 @@
+---
+// A photo mosaic with a lightbox: one large tile and up to four small ones.
+// Any further photos are reached from the last tile ("+N photos").
+//
+// Server-rendered as plain links to a large rendition of each photo, so the
+// tiles work with no JS. With JS, a click opens a native <dialog> with every
+// photo in a scroll-snap track: swipe, Prev/Next, arrow keys, Escape. The
+// dialog's images are lazy and the closed dialog is display:none, so none of
+// them load until it opens.
+import { Image, getImage } from 'astro:assets';
+import type { ResolvedPhoto } from '../lib/events';
+
+interface Props {
+  photos: ResolvedPhoto[];
+  /** Names the dialog, e.g. "Venice 2026". */
+  label: string;
+  /** Put the large tile on the right. */
+  flip?: boolean;
+}
+
+const { photos, label, flip = false } = Astro.props;
+const MOSAIC = 5;
+const mosaic = photos.slice(0, MOSAIC);
+const more = photos.length - mosaic.length;
+
+// Two lightbox renditions per photo, never wider than the source.
+const large = await Promise.all(
+  photos.map(async (p) => {
+    const fullW = Math.min(1600, p.src.width);
+    const midW = Math.min(800, p.src.width);
+    const [full, mid] = await Promise.all([
+      getImage({ src: p.src, width: fullW, format: 'webp' }),
+      getImage({ src: p.src, width: midW, format: 'webp' }),
+    ]);
+    return { src: full.src, srcset: `${mid.src} ${midW}w, ${full.src} ${fullW}w` };
+  }),
+);
+---
+
+<div class:list={['eg', { 'eg-flip': flip }]}>
+  <ul class="eg-grid" role="list">
+    {mosaic.map((p, i) => (
+      <li class:list={['eg-tile', { 'eg-lead': i === 0 }]}>
+        <a class="eg-open" href={large[i].src} data-index={i}>
+          <Image
+            src={p.src}
+            alt={p.alt}
+            widths={i === 0 ? [480, 800, 1200] : [320, 480, 640]}
+            sizes={i === 0 ? '(max-width: 720px) 100vw, 600px' : '(max-width: 720px) 50vw, 300px'}
+            loading="lazy"
+            class="eg-img"
+          />
+          {i === mosaic.length - 1 && more > 0 && (
+            <span class="eg-more">+{more} photos</span>
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <dialog class="eg-dialog" aria-label={`${label} photos`}>
+    <div class="eg-bar">
+      <span class="eg-count" aria-live="polite">1 / {photos.length}</span>
+      <button type="button" class="eg-btn eg-close" aria-label="Close photos">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+        </svg>
+      </button>
+    </div>
+    <ul class="eg-track" role="list">
+      {photos.map((p, i) => (
+        <li class="eg-slide">
+          <figure class="eg-figure">
+            <img
+              src={large[i].src}
+              srcset={large[i].srcset}
+              sizes="100vw"
+              alt={p.alt}
+              width={p.src.width}
+              height={p.src.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption aria-hidden="true">{p.alt}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="eg-btn eg-nav eg-prev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </svg>
+    </button>
+    <button type="button" class="eg-btn eg-nav eg-next" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </svg>
+    </button>
+  </dialog>
+</div>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const gallery of document.querySelectorAll<HTMLElement>('.eg')) {
+    const dialog = gallery.querySelector<HTMLDialogElement>('.eg-dialog')!;
+    const track = dialog.querySelector<HTMLElement>('.eg-track')!;
+    const count = dialog.querySelector<HTMLElement>('.eg-count')!;
+    const prev = dialog.querySelector<HTMLButtonElement>('.eg-prev')!;
+    const next = dialog.querySelector<HTMLButtonElement>('.eg-next')!;
+    const total = track.children.length;
+    let opener: HTMLElement | null = null;
+
+    // Where a smooth scroll is heading, so quick repeated presses add up
+    // instead of reading a position halfway through the animation.
+    let target: number | null = null;
+    const current = () => target ?? Math.round(track.scrollLeft / track.clientWidth);
+
+    const update = () => {
+      const i = current();
+      count.textContent = `${i + 1} / ${total}`;
+      prev.disabled = i === 0;
+      next.disabled = i === total - 1;
+    };
+
+    const go = (i: number, smooth = true) => {
+      const index = Math.max(0, Math.min(total - 1, i));
+      const animate = smooth && !reduced.matches;
+      target = animate ? index : null;
+      track.scrollTo({ left: index * track.clientWidth, behavior: animate ? 'smooth' : 'auto' });
+      update();
+    };
+
+    for (const link of gallery.querySelectorAll<HTMLAnchorElement>('.eg-open')) {
+      link.addEventListener('click', (event) => {
+        // Let modified clicks open the image in a new tab as usual.
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        opener = link;
+        dialog.showModal();
+        go(Number(link.dataset.index), false);
+      });
+    }
+
+    let ticking = false;
+    track.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        if (target !== null && Math.abs(track.scrollLeft - target * track.clientWidth) < 2) target = null;
+        update();
+        ticking = false;
+      });
+    });
+
+    prev.addEventListener('click', () => go(current() - 1));
+    next.addEventListener('click', () => go(current() + 1));
+    dialog.querySelector('.eg-close')!.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        go(current() - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        go(current() + 1);
+      }
+    });
+
+    // A click on the dark area around a photo closes, as on a backdrop.
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target === dialog || target.classList.contains('eg-slide') || target.classList.contains('eg-figure')) {
+        dialog.close();
+      }
+    });
+
+    // A swipe interrupts a smooth scroll; trust the position once it settles.
+    track.addEventListener('scrollend', () => {
+      target = null;
+      update();
+    });
+
+    dialog.addEventListener('close', () => {
+      target = null;
+      opener?.focus();
+    });
+  }
+</script>
+
+<style>
+  .eg-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, clamp(140px, 15vw, 190px));
+    gap: var(--space-2);
+  }
+
+  .eg-lead {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+  }
+
+  .eg-flip .eg-lead {
+    grid-column: 3 / span 2;
+  }
+
+  .eg-tile {
+    position: relative;
+    min-width: 0;
+  }
+
+  .eg-open {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-surface-offset);
+  }
+
+  .eg-open:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  .eg-open :global(.eg-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Portraits lose their heads to a centered crop. */
+    object-position: 50% 30%;
+    transition: transform 0.4s ease;
+  }
+
+  .eg-open:hover :global(.eg-img) {
+    transform: scale(1.03);
+  }
+
+  .eg-more {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(20 32 46 / 0.55);
+    color: var(--color-text-inverse);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+  }
+
+  @media (max-width: 720px) {
+    .eg-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: clamp(180px, 52vw, 280px) repeat(2, clamp(110px, 30vw, 170px));
+    }
+
+    .eg-lead,
+    .eg-flip .eg-lead {
+      grid-column: 1 / span 2;
+      grid-row: 1;
+    }
+  }
+
+  /* Lightbox */
+  .eg-dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(12 20 30);
+    color: var(--color-text-inverse);
+    overflow: hidden;
+  }
+
+  .eg-dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .eg-dialog::backdrop {
+    background: rgb(12 20 30 / 0.6);
+  }
+
+  :global(html:has(.eg-dialog[open])) {
+    overflow: hidden;
+  }
+
+  .eg-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .eg-count {
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+
+  .eg-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+
+  .eg-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .eg-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    display: grid;
+    place-items: center;
+    padding: 0 clamp(var(--space-2), 6vw, var(--space-20)) var(--space-6);
+  }
+
+  .eg-figure {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    max-height: 100%;
+  }
+
+  .eg-figure img {
+    max-width: 100%;
+    max-height: calc(100dvh - 9rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+
+  .eg-figure figcaption {
+    font-size: var(--text-sm);
+    opacity: 0.8;
+    max-width: 60ch;
+    text-align: center;
+  }
+
+  .eg-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.12);
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .eg-btn:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+
+  .eg-btn:focus-visible {
+    outline: 3px solid var(--color-primary-highlight);
+    outline-offset: 2px;
+  }
+
+  .eg-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .eg-nav {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .eg-prev {
+    left: var(--space-4);
+  }
+
+  .eg-next {
+    right: var(--space-4);
+  }
+
+  /* On touch screens, swipe instead; the buttons would cover the photo. */
+  @media (pointer: coarse) and (max-width: 720px) {
+    .eg-nav {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eg-open :global(.eg-img) {
+      transition: none;
+    }
+
+    .eg-open:hover :global(.eg-img) {
+      transform: none;
+    }
+
+    .eg-track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

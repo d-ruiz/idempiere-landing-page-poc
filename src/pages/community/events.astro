@@ -1,31 +1,141 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Page from '../../layouts/Page.astro';
-import { EVENT_GROUPS } from '../../data/events';
+import EventGallery from '../../components/EventGallery.astro';
+import VideoFacade from '../../components/VideoFacade.astro';
+import { CONFERENCES, CONFERENCE_VIDEOS, EVENT_GROUPS, playlistUrl } from '../../data/events';
+import { eventImage, resolvePhotos } from '../../lib/events';
 import { formatDate, isoDate, postHref } from '../../lib/blog';
 
 const posts = new Map((await getCollection('blog')).map((p) => [p.id, p]));
+const getPost = (id: string) => {
+  const post = posts.get(id);
+  if (!post) throw new Error(`events.ts: no blog post with id "${id}"`);
+  return post;
+};
+
+const editions = CONFERENCES.map((c) => ({
+  ...c,
+  name: c.place ? `${c.place} ${c.year}` : `${c.year} conference`,
+  posts: c.posts.map(getPost),
+  photos: resolvePhotos(c.id, c.photos),
+}));
+// Editions with a full set get a mosaic; the early ones, a single group photo.
+const featured = editions.filter((e) => e.photos.length > 1);
+const earlier = editions.filter((e) => e.photos.length === 1);
+
+const videos = CONFERENCE_VIDEOS.map((v) => ({ ...v, posterImage: eventImage('posters', v.poster) }));
+
 const groups = EVENT_GROUPS.map((g) => ({
   ...g,
-  posts: g.posts.map((id) => {
-    const post = posts.get(id);
-    if (!post) throw new Error(`events.ts: no blog post with id "${id}"`);
-    return post;
-  }),
+  posts: g.posts.map(getPost),
+  photos: g.photoDir && g.photos ? resolvePhotos(g.photoDir, g.photos) : [],
 }));
 ---
 
 <Page
   title="Events | iDempiere"
-  description="iDempiere community events: conferences, Hacktoberfest, community testing days and documentation month, with write-ups from each."
+  description="iDempiere community events: world conferences, Hacktoberfest, community testing days and documentation month, with photos, recorded talks and write-ups."
   eyebrow="Community"
   heading="Events"
-  lede="Conferences, Hacktoberfest, testing days and documentation sprints. Here is what the community has organized, with a write-up from each."
+  lede="World conferences, Hacktoberfest, testing days and documentation sprints. Photos, recorded talks and write-ups from what the community has organized."
 >
+  <section class="pg-section" id="conferences" aria-labelledby="conferences-heading">
+    <h2 id="conferences-heading" class="pg-h2">Conferences</h2>
+    <p class="pg-intro">Community members meeting in person to present their work and collaborate.</p>
+
+    {featured.map((e, i) => (
+      <>
+        <article class="ev-ed" id={e.id} aria-labelledby={`${e.id}-heading`}>
+          <header class="ev-ed-head">
+            <h3 id={`${e.id}-heading`} class="ev-ed-title">{e.name}</h3>
+            {e.dates && <p class="ev-ed-dates">{e.dates}</p>}
+          </header>
+
+          <EventGallery photos={e.photos} label={e.name} flip={i % 2 === 1} />
+
+          {(e.posts.length > 0 || e.playlist) && (
+            <ul class="ev-ed-links" role="list">
+              {e.posts.map((p) => (
+                <li>
+                  <time class="ev-date" datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time>
+                  <a href={postHref(p)}>{p.data.title}</a>
+                </li>
+              ))}
+              {e.playlist && (
+                <li>
+                  <a class="pg-link" href={playlistUrl(e.playlist)}>Recorded talks on YouTube &rarr;</a>
+                </li>
+              )}
+            </ul>
+          )}
+        </article>
+
+        {i === 0 && videos.length > 0 && (
+          <section class="ev-watch" aria-labelledby="ev-watch-heading">
+            <h3 id="ev-watch-heading" class="ev-ed-title">Watch</h3>
+            <div class="ev-watch-grid">
+              {videos.map((v) => (
+                <div class:list={['ev-watch-item', { 'ev-watch-tall': v.aspect === '9/16' }]}>
+                  <VideoFacade
+                    youtubeId={v.youtubeId}
+                    title={v.title}
+                    poster={v.posterImage}
+                    label={v.label}
+                    aspect={v.aspect}
+                    sizes={v.aspect === '9/16' ? '(max-width: 720px) 60vw, 260px' : '(max-width: 720px) 100vw, 820px'}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </>
+    ))}
+
+    {earlier.length > 0 && (
+      <div class="ev-earlier">
+        <h3 class="ev-ed-title">Earlier conferences</h3>
+        <ul class="ev-earlier-grid" role="list">
+          {earlier.map((e) => (
+            <li id={e.id}>
+              <figure class="ev-figure">
+                <Image
+                  src={e.photos[0].src}
+                  alt={e.photos[0].alt}
+                  widths={[400, e.photos[0].src.width]}
+                  sizes="(max-width: 720px) 100vw, 560px"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <span class="ev-figure-name">{e.name}</span>
+                  {e.playlist && <a class="pg-link" href={playlistUrl(e.playlist)}>Recorded talks &rarr;</a>}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+
   {groups.map((g) => (
     <section class="pg-section" id={g.id} aria-labelledby={`${g.id}-heading`}>
       <h2 id={`${g.id}-heading`} class="pg-h2">{g.title}</h2>
       <p class="pg-intro">{g.intro}</p>
+
+      {g.photos.length > 0 && (
+        <figure class="ev-pair">
+          <div class="ev-pair-grid">
+            {g.photos.map((ph) => (
+              <Image src={ph.src} alt={ph.alt} widths={[320, 640]} sizes="(max-width: 720px) 50vw, 320px" loading="lazy" />
+            ))}
+          </div>
+          {g.photoCaption && <figcaption>{g.photoCaption}</figcaption>}
+        </figure>
+      )}
+
       <ul class="pg-list" role="list">
         {g.posts.map((p) => (
           <li class="pg-item ev-item">
@@ -51,6 +161,148 @@ const groups = EVENT_GROUPS.map((g) => ({
 </Page>
 
 <style>
+  /* Conference editions */
+  .ev-ed + .ev-ed,
+  .ev-watch + .ev-ed,
+  .ev-ed + .ev-watch,
+  .ev-earlier {
+    margin-top: clamp(var(--space-12), 6vw, var(--space-16));
+  }
+
+  .ev-ed-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .ev-ed-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .ev-watch .ev-ed-title,
+  .ev-earlier .ev-ed-title {
+    margin-bottom: var(--space-4);
+  }
+
+  .ev-ed-dates {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .ev-ed-links {
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .ev-ed-links li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    align-items: baseline;
+  }
+
+  .ev-ed-links a:not(.pg-link) {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .ev-ed-links a:not(.pg-link):hover {
+    color: var(--color-primary);
+  }
+
+  /* Watch: a 9:16 Short beside a 16:9 video, the same height. The column
+     ratio 81:256 is (9/16):(16/9). */
+  .ev-watch-grid {
+    display: grid;
+    grid-template-columns: 81fr 256fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  @media (max-width: 720px) {
+    .ev-watch-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ev-watch-tall {
+      width: min(60%, 280px);
+    }
+  }
+
+  /* Earlier conferences */
+  .ev-earlier-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 560px));
+    gap: var(--space-6);
+  }
+
+  .ev-figure {
+    margin: 0;
+  }
+
+  .ev-figure :global(img),
+  .ev-pair :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+
+  .ev-figure figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .ev-figure-name {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  /* Testing-day photo pair */
+  .ev-pair {
+    margin: 0 0 var(--space-8);
+    max-width: 660px;
+  }
+
+  .ev-pair-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+
+  /* Same frame for photos of different shapes. */
+  .ev-figure :global(img),
+  .ev-pair :global(img) {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .ev-pair figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* Post rows */
   .ev-item {
     display: grid;
     grid-template-columns: 10rem minmax(0, 1fr);
