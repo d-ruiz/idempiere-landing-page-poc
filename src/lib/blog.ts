@@ -29,3 +29,37 @@ export async function postHrefBySlug(slug: string): Promise<string> {
   if (!post) throw new Error(`No blog post with slug "${slug}"`);
   return postHref(post);
 }
+
+// ─── Covers worth showing on the index ───────────────────────────────────────
+// Many posts reuse one generic banner as their cover (25 share the "iDempiere
+// Bloggers" image). A cover file used by GENERIC_THRESHOLD or more posts says
+// nothing about the post, so the index treats it as no cover. Detected by
+// content hash at build time, so a newly reused banner is caught too.
+const GENERIC_THRESHOLD = 3;
+let coverHashes: Promise<Map<string, string>> | undefined;
+
+async function hashCovers(): Promise<Map<string, string>> {
+  const { createHash } = await import('node:crypto');
+  const { readdir, readFile } = await import('node:fs/promises');
+  const { dirname, join } = await import('node:path');
+  const byPost = new Map<string, string>();
+  for (const post of await getCollection('blog')) {
+    if (!post.data.cover || !post.filePath) continue;
+    const dir = dirname(post.filePath);
+    const file = (await readdir(dir)).find((f) => f.startsWith('cover.'));
+    if (!file) continue;
+    byPost.set(post.id, createHash('md5').update(await readFile(join(dir, file))).digest('hex'));
+  }
+  return byPost;
+}
+
+/** True when the post has a cover that is its own, not a banner shared by many posts. */
+export async function hasUsefulCover(post: Post): Promise<boolean> {
+  coverHashes ??= hashCovers();
+  const hashes = await coverHashes;
+  const hash = hashes.get(post.id);
+  if (!hash) return false;
+  let uses = 0;
+  for (const h of hashes.values()) if (h === hash) uses++;
+  return uses < GENERIC_THRESHOLD;
+}
