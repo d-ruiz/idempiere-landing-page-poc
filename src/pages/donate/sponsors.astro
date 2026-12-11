@@ -10,7 +10,6 @@ import {
   DIGITALOCEAN_REFERRAL,
   INACTIVE_DONORS,
   INFRA_SPONSORS,
-  SPONSORSHIP_WIKI,
 } from '../../data/sponsors';
 
 const devSponsors = DEVELOPER_SPONSORS.map((name) => {
@@ -43,7 +42,11 @@ const devSponsors = DEVELOPER_SPONSORS.map((name) => {
 
   <section class="pg-section" aria-labelledby="sp-donors-heading">
     <h2 id="sp-donors-heading" class="pg-h2">Donors</h2>
-    <p class="pg-intro">People and companies who donated through PayPal in the last three months.</p>
+    <p class="pg-intro">
+      People and companies who donated through PayPal in the last three months.
+      To be listed, add a note to your payment with the name and country to
+      show. Without a note, your donation stays anonymous.
+    </p>
     <DonorList donors={ACTIVE_DONORS} />
 
     <h3 class="sp-h3">In the last year</h3>
@@ -77,11 +80,11 @@ const devSponsors = DEVELOPER_SPONSORS.map((name) => {
   <section class="pg-section sp-next" aria-labelledby="sp-next-heading">
     <h2 id="sp-next-heading" class="pg-h2">You are next</h2>
     <p class="pg-intro">
-      Donate any amount, or read how sponsorship works on the wiki.
+      Donate any amount, or read how donations are managed.
     </p>
     <div class="sp-actions">
       <a class="btn btn-primary" href="/donate">Donate to iDempiere &rarr;</a>
-      <a class="pg-link" href={SPONSORSHIP_WIKI} target="_blank" rel="noopener noreferrer">Sponsorship on the wiki &rarr;</a>
+      <a class="pg-link" href="/community/governance#finances">How donations are managed &rarr;</a>
     </div>
   </section>
 </Page>

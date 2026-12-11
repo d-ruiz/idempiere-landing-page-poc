@@ -3,6 +3,11 @@
 // Source: https://idempiere.org/donate/ (checked 2026-11-28). Every item here
 // must match what that page states. Do not add uses of funds it does not list:
 // donors are told where their money goes, so this is not a place for copy.
+//
+// /donate also states two facts from wiki.idempiere.org/en/Sponsorship,
+// confirmed by the project on 2026-12-11: donations by bank transfer, SEPA or
+// Western Union are arranged in the Mattermost marketing channel, and sponsors
+// can suggest what work their donation supports.
 
 export interface FundUse {
   label: string;

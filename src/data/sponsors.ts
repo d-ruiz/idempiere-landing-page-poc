@@ -68,5 +68,3 @@ export const INFRA_SPONSORS: InfraSponsor[] = [
 /** DigitalOcean open source credits come through the project's referral link. */
 export const DIGITALOCEAN_REFERRAL =
   'https://www.digitalocean.com/?refcode=316115387226&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge';
-
-export const SPONSORSHIP_WIKI = 'https://wiki.idempiere.org/en/Sponsorship';

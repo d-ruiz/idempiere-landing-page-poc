@@ -7,6 +7,7 @@ import {
   FINANCIAL_REPORTS_URL,
   SPONSORS_URL,
 } from '../data/donate';
+import { MM_MARKETING } from '../data/contribute';
 ---
 
 <Page
@@ -47,7 +48,10 @@ import {
         </a>
       </div>
 
-      <p class="dn-note">Donations are processed by PayPal.</p>
+      <p class="dn-note">
+        Donations are processed by PayPal. To give by international bank
+        transfer, SEPA or Western Union, ask in the <a href={MM_MARKETING} target="_blank" rel="noopener noreferrer">marketing channel on Mattermost</a>.
+      </p>
     </div>
 
     <div class="dn-funds" aria-labelledby="dn-funds-heading">
@@ -60,6 +64,11 @@ import {
           </li>
         ))}
       </ul>
+
+      <p class="dn-desc">
+        Sponsors can suggest the work they would like their donation to
+        support. Tell us in the <a href={MM_MARKETING} target="_blank" rel="noopener noreferrer">marketing channel</a>.
+      </p>
 
       <p class="dn-desc">
         The project publishes its financial reports and a list of its sponsors.
@@ -181,6 +190,12 @@ import {
     font-weight: 800;
     color: var(--color-text);
     margin: 0 0 var(--space-2) 0;
+  }
+
+  .dn-note a,
+  .dn-desc a {
+    font-weight: 600;
+    color: var(--color-primary);
   }
 
   .dn-links {
