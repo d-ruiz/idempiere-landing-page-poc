@@ -14,7 +14,7 @@ wpId: 3259
 
 In today’s fast-paced world of business applications, flexibility is key.
 
-[JSON](https://en.wikipedia.org/wiki/JSON) is a commonly used data format with diverse applications in data interchange, especially for web applications communicating with servers. With the development of the [REST API](https://wiki.idempiere.org/en/REST_Web_Services) in iDempiere, the system has become highly flexible. Additionally, with the new support for native JSON fields, this flexibility is extended even further.
+[JSON](https://en.wikipedia.org/wiki/JSON) is a commonly used data format with diverse applications in data interchange, especially for web applications communicating with servers. With the development of the [REST API](https://bxservice.github.io/idempiere-rest-docs/) in iDempiere, the system has become highly flexible. Additionally, with the new support for native JSON fields, this flexibility is extended even further.
 
 ---
 
@@ -30,7 +30,7 @@ Table of contents
 
 ## What Are JSON Fields?
 
-A **JSON (JavaScript Object Notation) field** allows you to store data in a structured format that doesn’t follow the traditional row-column pattern. Unlike regular fields, JSON fields can contain nested arrays, objects, and key-value pairs. This is particularly useful for handling data that doesn’t fit into predefined structures, needs to be extended dynamically, or returned to external applications via [REST](https://wiki.idempiere.org/en/REST_Web_Services).
+A **JSON (JavaScript Object Notation) field** allows you to store data in a structured format that doesn’t follow the traditional row-column pattern. Unlike regular fields, JSON fields can contain nested arrays, objects, and key-value pairs. This is particularly useful for handling data that doesn’t fit into predefined structures, needs to be extended dynamically, or returned to external applications via [REST](https://bxservice.github.io/idempiere-rest-docs/).
 
 ## Use Cases for JSON Fields in iDempiere
 
@@ -58,7 +58,7 @@ Once you open the window, the JSON field is displayed as a standard text field. 
 
 ![](./validjson.png)
 
-_If you’re interested in implementing JSON fields in your iDempiere system or want to learn more, check out the documentation on the [iDempiere Wiki](https://wiki.idempiere.org/en/NF11_JSON_Field_Type)._
+_If you’re interested in implementing JSON fields in your iDempiere system or want to learn more, check out the documentation on the [iDempiere Wiki](https://docs.idempiere.org/docs/new-features/v11/json-field-type)._
 
 ## Conclusion
 

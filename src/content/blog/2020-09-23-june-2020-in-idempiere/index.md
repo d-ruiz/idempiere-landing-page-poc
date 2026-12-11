@@ -35,7 +35,7 @@ For a complete list and suggest contributions you can refer to this [spreadshee
 -   **Diego Ruiz**
     -   Flexibility to set the language on Jasper reports.
     -   Fixed UI bugs on the master branch.
-    -   New feature to automatically create the [Window, Tab & field from table](https://wiki.idempiere.org/en/NF8.1_Create_Window_From_Table).
+    -   New feature to automatically create the [Window, Tab & field from table](https://docs.idempiere.org/docs/new-features/v8.2/create-window-tab-field-from-table).
 -   **Hiep LeQuy**
     -   Fixed project warnings.
     -   Fixed 2Pack behaviour.

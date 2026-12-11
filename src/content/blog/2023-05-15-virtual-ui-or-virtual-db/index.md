@@ -33,4 +33,4 @@ Virtual DB performance is slower because all records are read at once.  
 Which one should be used? Ideally, we would want to use the faster Virtual UI. However, if virtual columns need to be exported, then you would go with Virtual DB. In the end, the developer will need to provide the advantages and disadvantages of both in order for their clients to make the right decision.  Let me know if there is a better way of writing virtual columns.
 
 For more information:  
-[https://wiki.idempiere.org/en/NF6.2\_Virtual\_UI\_Column](https://wiki.idempiere.org/en/NF6.2_Virtual_UI_Column)
+[https://docs.idempiere.org/docs/new-features/v6.2/virtual-ui-column](https://docs.idempiere.org/docs/new-features/v6.2/virtual-ui-column)

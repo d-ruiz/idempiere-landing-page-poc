@@ -51,7 +51,7 @@ Said another way, if your database is not performing fast enough, or if you cann
 
 ## How can I implement DB replicas in iDempiere?
 
-iDempiere (up to iDempiere 11) can use the DB Replication for two purposes: **reporting and alert processors.** To configure your environment for reading from a replica, [follow the instructions here](https://wiki.idempiere.org/en/NF6.2_Reporting_from_Read-Only_Replica).
+iDempiere (up to iDempiere 11) can use the DB Replication for two purposes: **reporting and alert processors.** To configure your environment for reading from a replica, [follow the instructions here](https://docs.idempiere.org/docs/new-features/v6.2/reporting-from-read-only-replica).
 
 _Up to now, iDempiere does not support connection pooling for reading the replica. It opens a direct connection to the replica database, executes the report and closes the connection._
 

@@ -27,11 +27,11 @@ For a complete list and suggest contributions you can refer to this [spreadshee
 ## What’s new in the software?
 
 -   UX Improvements
-    -   [Favorite Dashboard](https://wiki.idempiere.org/en/NF9.1_Favourite_Dashboard)
+    -   [Favorite Dashboard](https://docs.idempiere.org/docs/new-features/v9/favorite-dashboard)
     -   Messagebox enhancement: Esc key closes Dialog with cancel
-    -   [Add grid toggle button to Detail Pane](https://wiki.idempiere.org/en/NF8.2_Add_Grid_Form_Toggle_Button_To_Detail_Pane)
+    -   [Add grid toggle button to Detail Pane](https://docs.idempiere.org/docs/new-features/v8.2/add-gridform-toggle-button-to-detail-pane)
 -   Functional Improvements
-    -   [Adding Customs Tariff Number to products](https://wiki.idempiere.org/en/NF9.1_CustomsTariffNumber_in_Products_and_enhanced_import)
+    -   [Adding Customs Tariff Number to products](https://docs.idempiere.org/docs/new-features/v9/customstariffnumber-in-products-and-enhanced-import)
     -   Added 4 countries, 1 currency and update names/descriptions for countries
 -   Technical Improvements
     -   Add model factory, process factory, callout factory, document factory base class backed by Map and Lambda functional Object

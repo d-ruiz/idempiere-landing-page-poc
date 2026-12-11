@@ -96,6 +96,8 @@ export interface Channel {
   name: string;
   href: string;
   desc: string;
+  /** Language name, in that language, for the non-English forums. */
+  lang?: string;
 }
 
 export const SUPPORT_CHANNELS: Channel[] = [
@@ -112,11 +114,13 @@ export const SUPPORT_CHANNELS: Channel[] = [
   {
     name: 'Spanish support forum',
     href: 'https://groups.google.com/g/idempiere-es',
+    lang: 'Español',
     desc: 'Foro de soporte en español.',
   },
   {
     name: 'German support forum',
     href: 'https://groups.google.com/g/idempiere-de',
+    lang: 'Deutsch',
     desc: 'Deutschsprachiges Support-Forum.',
   },
 ];

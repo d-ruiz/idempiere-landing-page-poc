@@ -24,7 +24,7 @@ For a complete list and suggest contributions you can refer to this [spreadsheet
 ## Core contributions:
 
 -   Diego Ruiz
-    -   [Search filter in the toolbar](https://wiki.idempiere.org/en/NF7.1_Toolbar_Improvements).
+    -   [Search filter in the toolbar](https://docs.idempiere.org/docs/new-features/v7.1/improve-toolbar-make-it-more-configurable-and-extend-it).
     -   [Mandatory fields with red border](https://idempiere.atlassian.net/browse/IDEMPIERE-4192).
 -   Elaine Tan
     -   [GL Inventory Clearing – Minor rounding variances](https://idempiere.atlassian.net/browse/IDEMPIERE-4127).

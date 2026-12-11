@@ -21,7 +21,7 @@ export const MARKETING_FORUM = 'https://groups.google.com/g/idempiere-marketing'
 export const JIRA = 'https://idempiere.atlassian.net/secure/Dashboard.jspa?selectPageId=10000';
 export const BUG_GUIDE = 'https://docs.idempiere.org/docs/basic-development/contributing-to-core/bug-reporting-guidelines';
 export const PLUGIN_GUIDELINES = 'https://docs.idempiere.org/docs/basic-development/contributing-to-core/plugin-guidelines';
-export const TRANSLATIONS = 'https://wiki.idempiere.org/w-en/index.php?title=Translations';
+export const TRANSLATIONS = 'https://docs.idempiere.org/docs/translation-localization';
 export const CONTRIBUTING_MD = 'https://github.com/idempiere/idempiere/blob/master/CONTRIBUTING.md';
 export const DOCS_CONTRIBUTING_CORE = 'https://docs.idempiere.org/docs/basic-development/contributing-to-core';
 export const DOCS_PLUGIN_DEV = 'https://docs.idempiere.org/docs/basic-development/plugin-development';
@@ -158,7 +158,7 @@ export const AREAS: Area[] = [
     title: 'Translation',
     who: 'Anyone who speaks another language',
     desc: 'iDempiere is used in dozens of countries. Translate it into your language so the next company there can use it in theirs.',
-    links: [{ label: 'Translations on the wiki', href: TRANSLATIONS }],
+    links: [{ label: 'Translation guide', href: TRANSLATIONS }],
   },
   {
     id: 'design',

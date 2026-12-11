@@ -28,7 +28,7 @@ Implementors and companies using iDempiere should upgrade as soon as possible to
 
 ### Dashboard Improvements
 
-The dashboard has been improved in many ways in this release. Now you can arrange the [dashboard gadgets into rows](https://wiki.idempiere.org/en/NF10_Dashboard_Row_Orientation) (not only columns) with drag-and-drop using the mouse. This gives a lot of flexibility on how to organize the home dashboard. Additionally, you can now add dashboard [content as a goal indicator](https://wiki.idempiere.org/en/NF10_Dashboard_Content_Goal_Indicator) and even [show status line messages as a dashboard widget](https://wiki.idempiere.org/en/NF10_Status_Line_As_Dashboard_Widget) to display important KPIs without writing a single line of code.
+The dashboard has been improved in many ways in this release. Now you can arrange the [dashboard gadgets into rows](https://docs.idempiere.org/docs/new-features/v10/dashboard-row-orientation) (not only columns) with drag-and-drop using the mouse. This gives a lot of flexibility on how to organize the home dashboard. Additionally, you can now add dashboard [content as a goal indicator](https://docs.idempiere.org/docs/new-features/v10/dashboard-content-goal-indicator) and even [show status line messages as a dashboard widget](https://docs.idempiere.org/docs/new-features/v10/status-line-as-dashboard-widget) to display important KPIs without writing a single line of code.
 
 ![](./1000px-row-orientation_example.png)
 
@@ -40,7 +40,7 @@ Now you can attach files on any record with drag and drop.
 
 ### Label Feature
 
-This feature allows users to [assign metadata (labels)](https://wiki.idempiere.org/en/NF10_Label_Feature) to any iDempiere record. These labels can help users manage, identify, organize, search for, and filter entities. They can be used to add more context to records or to categorize them by purpose, department, team, owner, environment, or any other criteria. Users should be able to add, change, or remove labels. Records may have none, one or more labels:
+This feature allows users to [assign metadata (labels)](https://docs.idempiere.org/docs/new-features/v10/label-feature) to any iDempiere record. These labels can help users manage, identify, organize, search for, and filter entities. They can be used to add more context to records or to categorize them by purpose, department, team, owner, environment, or any other criteria. Users should be able to add, change, or remove labels. Records may have none, one or more labels:
 
 ![](./toolbaricon.png)
 
@@ -52,43 +52,43 @@ This feature introduces a new UI component that allows the user to select date r
 
 ### Ask For Secret Input Within Process
 
-In iDempiere 2.1, the functionality to [ask the user for input within a process](https://wiki.idempiere.org/en/NF2.1_Ask_Input_Within_Process) was added. This development extends that feature and allows the system to [ask for a secret input](https://wiki.idempiere.org/en/NF10_Ask_For_Secret_Input_Within_Process) (f.i. A password or a TAN), obfuscating the characters that the user types in.
+In iDempiere 2.1, the functionality to [ask the user for input within a process](https://docs.idempiere.org/docs/new-features/v2.1/ask-input-within-process) was added. This development extends that feature and allows the system to [ask for a secret input](https://docs.idempiere.org/docs/new-features/v10/ask-for-secret-input-within-process) (f.i. A password or a TAN), obfuscating the characters that the user types in.
 
 ![](./secretinputgif.gif)
 
 ### Delete Record with Confirmation Logic
 
-This feature creates an extra step when deleting important records. To avoid deleting something important by mistake, you can now configure a parameterizable [delete confirmation logic](https://wiki.idempiere.org/en/NF10_Delete_Record_with_Confirmation_Logic).
+This feature creates an extra step when deleting important records. To avoid deleting something important by mistake, you can now configure a parameterizable [delete confirmation logic](https://docs.idempiere.org/docs/new-features/v10/delete-record-with-confirmation-logic).
 
 ![](./1000px-deleteconfirm-logic-value-invalidanswer.png)
 
 ### More about the new iDempiere 10 improvements
 
-These are just some of the [many improvements](https://wiki.idempiere.org/en/Category:New_Features_w10) included in the new version:
+These are just some of the [many improvements](https://docs.idempiere.org/docs/new-features/v10) included in the new version:
 
 #### Copy print format with a new dialogue
 
-Avoid creating random print formats. Instead [copy it directly from the report viewer](https://wiki.idempiere.org/en/NF10_Copy_Print_format_With_Dialog). The new dialogue asks for a new print format name (validate new name existence, adding timestamp if necessary).
+Avoid creating random print formats. Instead [copy it directly from the report viewer](https://docs.idempiere.org/docs/new-features/v10/copy-print-format-with-dialog). The new dialogue asks for a new print format name (validate new name existence, adding timestamp if necessary).
 
 #### Report Drill Assistant
 
-Now you can define [drill rules for reports](https://wiki.idempiere.org/en/NF10_DrillAssistant). So the users are allowed to run new reports with predefined parameters by the drill assistant. For instance, a user can open the Storage Per Report Report, he identifies a specific product which has Idle storage qty and wants to analyse sales history. All he needs to do is click on the product column and start Drill Assistant.
+Now you can define [drill rules for reports](https://docs.idempiere.org/docs/new-features/v10/drill-assistant-enhancements). So the users are allowed to run new reports with predefined parameters by the drill assistant. For instance, a user can open the Storage Per Report Report, he identifies a specific product which has Idle storage qty and wants to analyse sales history. All he needs to do is click on the product column and start Drill Assistant.
 
 #### Configurable print filename
 
-Now you can [configure a human-readable print file name](https://wiki.idempiere.org/en/NF10_Make_print_filename_configurable). No more meaningless names for your reports.
+Now you can [configure a human-readable print file name](https://docs.idempiere.org/docs/new-features/v10/make-print-filename-configurable). No more meaningless names for your reports.
 
 #### Styles on HTML report columns
 
-This feature allows you to add [CSS styles to single HTML report cells](https://wiki.idempiere.org/en/NF10_Styles_On_HTML_Report_columns) to make your reports highlight what you find important.
+This feature allows you to add [CSS styles to single HTML report cells](https://docs.idempiere.org/docs/new-features/v10/styles-on-html-report-columns) to make your reports highlight what you find important.
 
 #### Tabular Report Re-Run
 
-Until now, tabular reports are always opened in a new tab – this may lead to having many tabs open at any given point. [This enhancement](https://wiki.idempiere.org/en/NF10_Tabular_Report_Re_Run) allows you to display the reports in the current tab.
+Until now, tabular reports are always opened in a new tab – this may lead to having many tabs open at any given point. [This enhancement](https://docs.idempiere.org/docs/new-features/v10/tabular-report-re-run-enhancements) allows you to display the reports in the current tab.
 
 #### Auto-save changes
 
-Implements [auto-save options](https://wiki.idempiere.org/en/NF10_Auto_Save_Changes). When modifying a record you can choose if the changes should be saved automatically for every field or tab.
+Implements [auto-save options](https://docs.idempiere.org/docs/new-features/v10/auto-save-current-tab-changes). When modifying a record you can choose if the changes should be saved automatically for every field or tab.
 
 #### New Multiple Selection List Editor
 
@@ -96,32 +96,32 @@ Selecting items from a multiple-selection list field can be time-consuming, espe
 
 #### Negate parameters on processes and reports
 
-When running processes, you always had the option to select which parameters to filter. Now, you can also select those parameters that [do not want to be included in that filter](https://wiki.idempiere.org/en/NF10_Negate_Option_for_Chosen_Multiple_Component_parameter). For instance, all document types except for AP Payments.
+When running processes, you always had the option to select which parameters to filter. Now, you can also select those parameters that [do not want to be included in that filter](https://docs.idempiere.org/docs/new-features/v10/negate-option-for-chosen-multiple-component-parameter). For instance, all document types except for AP Payments.
 
 #### Deductible And Non-Deductible Input Tax
 
-This enhancement supports for [https://techconcepthub.com/deductible-tax-and-non-deductible-tax/](https://techconcepthub.com/deductible-tax-and-non-deductible-tax/) to be able to set [taxes that are non-deductible](https://wiki.idempiere.org/en/NF10_Deductible_And_Non_Deductible_Input_Tax).
+This enhancement supports for [https://techconcepthub.com/deductible-tax-and-non-deductible-tax/](https://techconcepthub.com/deductible-tax-and-non-deductible-tax/) to be able to set [taxes that are non-deductible](https://docs.idempiere.org/docs/new-features/v10/deductible-and-non-deductible-input-tax).
 
 #### New Bank/Cash Transfer Document
 
-This creates the from and to payments automatically when [transferring from one bank to another](https://wiki.idempiere.org/en/NF10_BankCash_Transfer_Document).
+This creates the from and to payments automatically when [transferring from one bank to another](https://docs.idempiere.org/docs/new-features/v10/bankcash-transfer-document).
 
 #### Fixed Price Discount
 
-Enhance discount schema to support the [setting of fixed unit price for each discount break point](https://wiki.idempiere.org/en/NF10_Fixed_Price_Discount).
+Enhance discount schema to support the [setting of fixed unit price for each discount break point](https://docs.idempiere.org/docs/new-features/v10/add-fixed-price-discount-support-to-discount-schema).
 
 #### Others
 
--   Implement a new [tax lookup interface](https://wiki.idempiere.org/en/NF10_Tax_Lookup_Interface) to allow plugins to override the relation between bp/location/product and tax code without changing the core.
--   [Flat View Menu Tree Enhancement](https://wiki.idempiere.org/en/NF10_Flat_View_Menu_Tree_Enhancement)
--   [Tenant Time Zone For Cron Scheduler](https://wiki.idempiere.org/en/NF10_Tenant_Time_Zone_For_Cron_Scheduler): Add an option to support the scheduling of a cron pattern scheduler with tenant time zone instead of server time zone.
--   [Workflow EMail Notification Enhancements](https://wiki.idempiere.org/en/NF10_Workflow_EMail_Enhancement): Make attachment of PDF document to Workflow EMail Notification optional.
--   [Consider prepared shipments as no longer available](https://wiki.idempiere.org/en/NF10_Consider_prepared_shipments_as_no_longer_available)
+-   Implement a new [tax lookup interface](https://docs.idempiere.org/docs/new-features/v10/order-and-invoice-tax-lookup-interface) to allow plugins to override the relation between bp/location/product and tax code without changing the core.
+-   [Flat View Menu Tree Enhancement](https://docs.idempiere.org/docs/new-features/v10/flat-view-menu-tree-enhancements)
+-   [Tenant Time Zone For Cron Scheduler](https://docs.idempiere.org/docs/new-features/v10/tenant-time-zone-for-cron-scheduler): Add an option to support the scheduling of a cron pattern scheduler with tenant time zone instead of server time zone.
+-   [Workflow EMail Notification Enhancements](https://docs.idempiere.org/docs/new-features/v10/workflow-email-notification-enhancements): Make attachment of PDF document to Workflow EMail Notification optional.
+-   [Consider prepared shipments as no longer available](https://docs.idempiere.org/docs/new-features/v10/consider-prepared-shipments-as-no-longer-available)
 -   Generate Invoice (manual) and Generate Shipment (manual) moved to Info Windows
--   [Configurable Cache Size Per Table](https://wiki.idempiere.org/en/NF10_Configurable_Cache_Size_Per_Table)
--   [Define DB views with DISTINCT](https://wiki.idempiere.org/en/NF10_Define_DB_views_with_DISTINCT)
--   Connection pool library replaced with [HikariCP](https://wiki.idempiere.org/en/NF10_HikariCP)
--   [Sync Print Format Items](https://wiki.idempiere.org/en/NF10_Sync_Print_Format_Items)
+-   [Configurable Cache Size Per Table](https://docs.idempiere.org/docs/new-features/v10/configurable-cache-size-per-table)
+-   [Define DB views with DISTINCT](https://docs.idempiere.org/docs/new-features/v10/define-db-views-with-distinct)
+-   Connection pool library replaced with [HikariCP](https://docs.idempiere.org/docs/new-features/v10/hikaricp-connection-pool)
+-   [Sync Print Format Items](https://docs.idempiere.org/docs/new-features/v10/synchronize-print-format-items)
 
 ## Play with iDempiere 10
 

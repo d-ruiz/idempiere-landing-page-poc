@@ -38,7 +38,7 @@ For a complete list and suggest contributions you can refer to this [spreadshee
     -   Fixing an issue that date-time editor not showing time part.
 -   **Diego Ruiz**
     -   Add New to the toolbar search query Combobox
-    -   [Set default Contact/User in SO, Invoice, M\_InOut](https://wiki.idempiere.org/en/NF8.1_Set_default_Contact/User_in_Documents)
+    -   [Set default Contact/User in SO, Invoice, M\_InOut](https://docs.idempiere.org/docs/new-features/v8.2/set-default-contactuser-in-documents)
 -   **Elaine Tan**
     -   Matched invoice posting with wrong precision based on transaction currency instead of schema currency
 -   **Hiep LeQuy**

@@ -29,7 +29,7 @@ This year we will start with the existing test scenarios as a base. So the commu
 1.  Test one of the existing [51 test scenarios](https://docs.google.com/document/d/1ZFgVuLSdILVi-TxX3aIZKINbRVN6UgYt-YiSAuKEvi8/edit?usp=sharing) from last year to check that no existing functionality is broken with the new release.
 2.  Add new test scenarios to try further futures of the system.
 
-_\* It is important that we test the [new features added to version 9](https://wiki.idempiere.org/en/Category:New_Features_v9.1)._
+_\* It is important that we test the [new features added to version 9](https://docs.idempiere.org/docs/new-features/v9)._
 
 If you want to know more about how to add tests and how to communicate with the community during the day, please [read this wiki](https://wiki.idempiere.org/en/Test_Day#What_is_the_iDempiere_Test_Day.3F) explaining all the process.
 

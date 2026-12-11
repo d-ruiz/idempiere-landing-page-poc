@@ -28,4 +28,4 @@ It was first introduced in iDempiere 2.1 and has evolved since then into one of 
 
 _Do you use the quick info in a way we haven’t shown? Let us know in the comments. Your idea could be the perfect match for many people._
 
-You can learn more about how to configure Quick Info widgets [here](https://wiki.idempiere.org/en/NF2.1_Quick_Info_Widget).
+You can learn more about how to configure Quick Info widgets [here](https://docs.idempiere.org/docs/new-features/v2.1/quick-info-widget).

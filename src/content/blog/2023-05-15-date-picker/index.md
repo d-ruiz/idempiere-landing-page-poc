@@ -56,4 +56,4 @@ __The Text and Range Picker used in Order Detail’s Date Ordered parameter in G
 
 At first glance, the amount of date picking options and various logics can be quite overwhelming, but if you explore all the possibilities, with a little practice it can save you time and also energy. One thing the date picker still can’t do, is to think for you. So especially when working with reports showing a lot of data, always keep in mind: pick your dates carefully!
 
-For more detailed info, read the documentation: [https://wiki.idempiere.org/en/NF10\_Date\_Range\_Component](https://wiki.idempiere.org/en/NF10_Date_Range_Component)
+For more detailed info, read the documentation: [https://docs.idempiere.org/docs/new-features/v10/date-range-component](https://docs.idempiere.org/docs/new-features/v10/date-range-component)

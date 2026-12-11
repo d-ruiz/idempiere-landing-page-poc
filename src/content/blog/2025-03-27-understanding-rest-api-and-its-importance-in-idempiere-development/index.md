@@ -18,7 +18,7 @@ wpId: 3359
 
 We want to communicate two important points:
 
--   [iDempiere’s REST API](https://github.com/bxservice/idempiere-rest) has become quite powerful and [well documented](https://wiki.idempiere.org/en/REST_Web_Services) over the last 2 years.
+-   [iDempiere’s REST API](https://github.com/bxservice/idempiere-rest) has become quite powerful and [well documented](https://bxservice.github.io/idempiere-rest-docs/) over the last 2 years.
 -   It now includes a Swagger (OpenAPI) interface to help new developers get started.
 
 ---

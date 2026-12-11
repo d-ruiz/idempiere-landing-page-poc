@@ -68,7 +68,7 @@ MProcessPara.validateUnknownParameter(getProcessInfo().getAD_Process_ID(), para[
 
 **How many records can I process at the same time?**
 
-On Standard Windows, you cannot select “all” records, only the records present in the grid. By default, you can run processes in batches of 25 records (master) or 10 records (detail). If you want to increase that limit, you can adjust the [SysConfig variables](https://wiki.idempiere.org/en/System_Configurator_\(Window_ID-50006\)) `ZK_PAGING_SIZE` and `ZK_PAGING_DETAIL_SIZE` to expand those limits.
+On Standard Windows, you cannot select “all” records, only the records present in the grid. By default, you can run processes in batches of 25 records (master) or 10 records (detail). If you want to increase that limit, you can adjust the [SysConfig variables](https://docs.idempiere.org/docs/basic-development/system-configurator) `ZK_PAGING_SIZE` and `ZK_PAGING_DETAIL_SIZE` to expand those limits.
 
 ## Conclusion
 

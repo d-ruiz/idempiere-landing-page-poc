@@ -67,7 +67,7 @@ To implement RegEx validations in iDempiere, navigate to the column (Table & Col
 
 ![](./01_vformat-1024x530.png)
 
-You can create specific error messages in case the value format is invalid. To learn more about how to configure it, check the [iDempiere wiki](https://wiki.idempiere.org/en/NF11_VFormat_RegEx).
+You can create specific error messages in case the value format is invalid. To learn more about how to configure it, check the [iDempiere docs](https://docs.idempiere.org/docs/new-features/v11/vformat-regex).
 
 ![](./04_error.png)
 

@@ -30,24 +30,24 @@ Discover the powerful new capabilities in iDempiere 13 LTS, with standout featur
 
 #### ★ New Accounting Dimensions
 
-Unlock advanced financial reporting with flexible new accounting dimensions, enabling deeper insights and customizable analysis across your operations. [Learn more](https://wiki.idempiere.org/en/NF13_New_Accounting_Dimensions)
+Unlock advanced financial reporting with flexible new accounting dimensions, enabling deeper insights and customizable analysis across your operations. [Learn more](https://docs.idempiere.org/docs/new-features/v13/new-accounting-dimensions)
 
 ##### ★ Override Workflow Responsible
 
-Dynamically reassign workflow responsibilities based on rules or conditions, giving you unprecedented control over approval processes. [Learn more](https://wiki.idempiere.org/en/NF13_Override_Workflow_Responsible)
+Dynamically reassign workflow responsibilities based on rules or conditions, giving you unprecedented control over approval processes. [Learn more](https://docs.idempiere.org/docs/new-features/v13/override-workflow-responsible)
 
 ---
 
 #### More Key Features
 
--   **Accounting Schema Valid Range**: Maintain data integrity with configurable validation ranges. [Details](https://wiki.idempiere.org/en/NF13_Accounting_Schema_Valid_Range)
--   **Attachment List**: Enhanced document attachment management and visibility. [Details](https://wiki.idempiere.org/en/NF13_Attachment_List)
--   **Custom Key of Document Sequence**: Personalized document numbering for better tracking. [Details](https://wiki.idempiere.org/en/NF13_Custom_key_of_document_sequence)
--   **DisplaySQL and Display Identifier in Table Validation**: Advanced validation with SQL display capabilities. [Details](https://wiki.idempiere.org/en/NF13_DisplaySQL_and_Display_Identifier_in_Table_Validation)
--   **Read Access To Tables Not In Role Table Access List**: Flexible security for extended table access. [Details](https://wiki.idempiere.org/en/NF13_Read_Access_To_Tables_Not_In_Role_Table_Access_List)
--   **Account Info Customization**: Tailor account information displays to your needs. [Details](https://wiki.idempiere.org/en/NF13_Account_Info_Customization)
--   **Copy BOM to Copy Product Process**: Enhance BOM handling in product duplication. [Details](https://wiki.idempiere.org/en/NF13_Adding_ability_to_Copy_BOM_to_Copy_Product_process)
--   **Advanced Options For Saved Queries**: Powerful query customization and management. [Details](https://wiki.idempiere.org/en/NF13_Advanced_Options_For_Saved_Queries)
+-   **Accounting Schema Valid Range**: Maintain data integrity with configurable validation ranges. [Details](https://docs.idempiere.org/docs/new-features/v13/accounting-schema-valid-range)
+-   **Attachment List**: Enhanced document attachment management and visibility. [Details](https://docs.idempiere.org/docs/new-features/v13/attachment-list)
+-   **Custom Key of Document Sequence**: Personalized document numbering for better tracking. [Details](https://docs.idempiere.org/docs/new-features/v13/custom-key-of-document-sequence)
+-   **DisplaySQL and Display Identifier in Table Validation**: Advanced validation with SQL display capabilities. [Details](https://docs.idempiere.org/docs/new-features/v13/displaysql-and-display-identifier-in-table-validation)
+-   **Read Access To Tables Not In Role Table Access List**: Flexible security for extended table access. [Details](https://docs.idempiere.org/docs/new-features/v13/read-access-to-tables-not-in-role-table-access-list)
+-   **Account Info Customization**: Tailor account information displays to your needs. [Details](https://docs.idempiere.org/docs/new-features/v13/account-info-customization)
+-   **Copy BOM to Copy Product Process**: Enhance BOM handling in product duplication. [Details](https://docs.idempiere.org/docs/new-features/v13/adding-ability-to-copy-bom-to-copy-product-process)
+-   **Advanced Options For Saved Queries**: Powerful query customization and management. [Details](https://docs.idempiere.org/docs/new-features/v13/advanced-options-for-saved-queries)
 
 Like every LTS release, iDempiere 13 includes critical security fixes, deprecation cleanups, and library updates for Jetty, ZK, and more.
 
@@ -61,26 +61,26 @@ Effortlessly handle payments from alternate business partners, improving complex
 
 ##### ★ Reactivation of Invoices
 
-Reactivate processed invoices with ease for corrections or reversals, saving time on accounting adjustments. [Learn more](https://wiki.idempiere.org/en/NF12_Reactivation_of_Invoices)
+Reactivate processed invoices with ease for corrections or reversals, saving time on accounting adjustments. [Learn more](https://docs.idempiere.org/docs/new-features/v12/reactivation-of-invoices)
 
 ##### ★ Support UOM On Inventory Move
 
-Select units of measure dynamically during inventory movements, perfect for multi-UOM warehouses. [Learn more](https://wiki.idempiere.org/en/NF12_Support_UOM_On_Inventory_Move)
+Select units of measure dynamically during inventory movements, perfect for multi-UOM warehouses. [Learn more](https://docs.idempiere.org/docs/new-features/v12/support-uom-on-inventory-move)
 
 ---
 
 #### Additional Highlights
 
--   **Unallocated Cash Configurable BP**: Flexible BP selection for cash and payments. [Details](https://wiki.idempiere.org/en/NF12_Unallocated_Cash_and_Payment_Selection_Configurable_Business_Partner)
--   **All Quantities In Storage Per Product**: Comprehensive storage quantity views. [Details](https://wiki.idempiere.org/en/NF12_All_Quantities_In_Storage_Per_Product)
+-   **Unallocated Cash Configurable BP**: Flexible BP selection for cash and payments. [Details](https://docs.idempiere.org/docs/new-features/v12/unallocated-cash-and-payment-selection-configurable-business-partner)
+-   **All Quantities In Storage Per Product**: Comprehensive storage quantity views. [Details](https://docs.idempiere.org/docs/new-features/v12/all-quantities-in-storage-per-product)
 -   **BOM Price Override**: Direct price adjustments on Bills of Materials. [Details](https://wiki.idempiere.org/en/NF12_BOM_Price_Override_Feature)
 -   **Session Fingerprinting**: Enhanced login security with browser fingerprinting. [Details](https://wiki.idempiere.org/en/NF12_Session_Fingerprinting)
--   **Multiple SSO Providers**: Support for various single sign-on integrations. [Details](https://wiki.idempiere.org/en/NF12_Multiple_SSO_Provider_Support)
--   **Virtual Column as Report Parameter**: Use virtual columns dynamically in reports. [Details](https://wiki.idempiere.org/en/NF12_Virtual_Column_as_Report_Parameter)
+-   **Multiple SSO Providers**: Support for various single sign-on integrations. [Details](https://docs.idempiere.org/docs/new-features/v12/multiple-sso-provider-support)
+-   **Virtual Column as Report Parameter**: Use virtual columns dynamically in reports. [Details](https://docs.idempiere.org/docs/new-features/v12/virtual-column-as-report-parameter)
 
-_Explore the full list on the [NF12 wiki](https://wiki.idempiere.org/en/Category:New_Features_w12) – over 25 hidden treasures await!_
+_Explore the full list on the [NF12 docs](https://docs.idempiere.org/docs/new-features/v12) – over 25 hidden treasures await!_
 
-These improvements make iDempiere more robust, secure, and adaptable. Dive deeper in the [New Features wiki](https://wiki.idempiere.org/en/Category:New_Features).
+These improvements make iDempiere more robust, secure, and adaptable. Dive deeper in the [New Features docs](https://docs.idempiere.org/docs/new-features).
 
 ### Why Upgrade?
 
@@ -96,7 +96,7 @@ iDempiere 13 delivers **unprecedented security** with 4 dedicated security ticke
 
 #### Key Security Enhancements
 
--   **Improve Password Hashing**: State-of-the-art password protection with modern cryptographic standards. [Details](https://wiki.idempiere.org/en/NF12_Improve_Password_Hashing)
+-   **Improve Password Hashing**: State-of-the-art password protection with modern cryptographic standards. [Details](https://docs.idempiere.org/docs/new-features/v12/improve-password-hashing)
 -   **Protection for CSV Exports**: Prevents sensitive data leaks during spreadsheet exports. [Details](https://wiki.idempiere.org/en/NF12_Protection_for_CSV_exports)
 -   **Security Dashboard**: Real-time security monitoring tool for proactive threat detection. [Details](https://wiki.idempiere.org/en/NF12_Security_Dashboard)
 -   **Session Fingerprinting**: Advanced session security verification prevents unauthorized access. [Details](https://wiki.idempiere.org/en/NF12_Session_Fingerprinting)

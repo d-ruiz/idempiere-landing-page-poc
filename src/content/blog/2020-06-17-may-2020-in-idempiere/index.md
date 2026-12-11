@@ -41,7 +41,7 @@ For a complete list and suggest contributions you can refer to this [spreadshee
     -   Error message not translated in Validate Business Partner.
     -   QuickInfo showing the wrong orders by default on Generate PO from Sales Order.
     -   Added the missing buttons start/end page on detail tab.
-    -   Improvements on [saved queries.](https://wiki.idempiere.org/en/NF7.1_Share_Saved_Queries)
+    -   Improvements on [saved queries.](https://docs.idempiere.org/docs/new-features/v7.1/share-saved-queries-with-other-users)
 -   **Hideaki Hagiwara**
     -   Excel that download from Info Window is displayed ID Number
     -   Improve CSV Import file Loader validaFile mthod to specify be charset

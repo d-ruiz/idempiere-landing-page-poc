@@ -26,9 +26,9 @@ February 2020 was an active month in the iDempiere project! There were many cont
 ## Core contributions:
 
 -   Diego Ruiz
-    -   [Improve toolbar customization](https://wiki.idempiere.org/en/NF7.1_Show_More_Button_In_Toolbar).
+    -   [Improve toolbar customization](https://docs.idempiere.org/docs/new-features/v7.1/improve-toolbar-make-it-more-configurable).
 -   Deepak Pansheriya
-    -   [Quick Entry Form.](https://wiki.idempiere.org/w-en/index.php?title=NF8.1_Quick_Form)
+    -   [Quick Entry Form.](https://docs.idempiere.org/docs/new-features/v8.2/quick-form-fast-data-entry-form-configurable-on-any-window-tab)
 
 Plugins
 

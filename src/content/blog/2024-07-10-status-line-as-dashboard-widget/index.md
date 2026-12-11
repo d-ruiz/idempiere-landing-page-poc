@@ -35,7 +35,7 @@ This feature allows users to define and display dashboard content using status l
 
 ## Step-by-step guide on how to configure
 
-1.  **Configure a [status line record](https://wiki.idempiere.org/en/NF2.1_Configurable_Status_Line):**
+1.  **Configure a [status line record](https://docs.idempiere.org/docs/new-features/v2.1/configurable-status-line):**
     -   Log in as a System administrator.
     -   Open the _Status Line_ window.
     -   Create a new Message. It can contain HTML for a nicer formatting.
@@ -70,6 +70,6 @@ These are just some examples of metrics that can be measured using status lines 
 
 Incorporating the _Status Line as a Dashboard Widget_ feature in your iDempiere offers significant benefits for businesses by providing a powerful tool for real-time monitoring and visualization of key metrics. This feature allows users to create dynamic dashboards without coding, **ensuring that the most valuable and actionable information is easily accessible**. By transforming raw data into insightful visual representations, this feature enhances decision-making, productivity, and efficiency. Leverage this hidden gem in iDempiere to stay ahead in your operations and make informed business decisions.
 
-For more details, visit the technical documentation [here](https://wiki.idempiere.org/en/NF10_Status_Line_As_Dashboard_Widget).
+For more details, visit the technical documentation [here](https://docs.idempiere.org/docs/new-features/v10/status-line-as-dashboard-widget).
 
 Do you have further questions? Join our [community forums](https://groups.google.com/g/idempiere) to share your experiences and learn from other users.

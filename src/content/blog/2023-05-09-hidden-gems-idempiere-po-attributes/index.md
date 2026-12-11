@@ -14,7 +14,7 @@ wpId: 2815
 
 This happened to our team last week. If you’re an iDempiere developer, maybe it has happened to you as well.
 
-Firstly, we needed to develop a custom [_Event Handler_](https://wiki.idempiere.org/en/Developing_Plug-Ins_-_Model_Events) to manage a special case of deleting draft shipments when the originating sales order was reactivated. So far, so good, quite easy to do.
+Firstly, we needed to develop a custom [_Event Handler_](https://docs.idempiere.org/docs/basic-development/plugin-development/plugin-eventhandler) to manage a special case of deleting draft shipments when the originating sales order was reactivated. So far, so good, quite easy to do.
 
 Two weeks later, there was a business case where the price on completed sales orders needed to be updated to reflect the real amount invoiced in the associated invoice after completion. This was simply another after-complete _Event Handler_ on invoices, where we needed to programmatically reactivate the order, update the price in the corresponding order lines, and complete it again. Everything was working quite well.
 

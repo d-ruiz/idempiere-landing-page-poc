@@ -32,9 +32,9 @@ A “2Pack” is a powerful iDempiere feature that can make life easier to re-cr
 
 If you are interested in learning more about “2Packs”: see these links : 
 
-[https://wiki.idempiere.org/en/Developing\_Plug-Ins\_-\_2Pack\_-\_Pack\_In/Out.](https://wiki.idempiere.org/en/Developing_Plug-Ins_-_2Pack_-_Pack_In/Out.)
+[https://docs.idempiere.org/docs/basic-development/2pack/packin-packout-guide](https://docs.idempiere.org/docs/basic-development/2pack/packin-packout-guide)
 
-[https://wiki.idempiere.org/en/NF1.0\_2Pack\_Revamped](https://wiki.idempiere.org/en/NF1.0_2Pack_Revamped)
+[https://docs.idempiere.org/docs/new-features/v1.0/2pack-revamped](https://docs.idempiere.org/docs/new-features/v1.0/2pack-revamped)
 
 [https://groups.google.com/g/idempiere/c/MjEWI8MeESY/m/qEw24q6ZAAAJ](https://groups.google.com/g/idempiere/c/MjEWI8MeESY/m/qEw24q6ZAAAJ)
 

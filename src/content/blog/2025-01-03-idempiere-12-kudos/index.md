@@ -61,7 +61,7 @@ Define a richer card style for document search on Menu Lookups.
 
 Like every new version, this release also includes architecture upgrades, updating Jetty, ZK, and several other libraries to newer versions.
 
-These enhancements contribute to a more robust and user-friendly iDempiere experience, encouraging users to upgrade and take advantage of the new capabilities. To learn more, visit the [New Features wiki](https://wiki.idempiere.org/en/Category:New_Features_w12).
+These enhancements contribute to a more robust and user-friendly iDempiere experience, encouraging users to upgrade and take advantage of the new capabilities. To learn more, visit the [New Features docs](https://docs.idempiere.org/docs/new-features/v12).
 
 ### Why Upgrade?
 

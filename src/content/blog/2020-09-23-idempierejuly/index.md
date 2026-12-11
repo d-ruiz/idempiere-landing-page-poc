@@ -25,7 +25,7 @@ For a complete list and suggest contributions you can refer to this [spreadshee
 -   **Chuck Boecking**
 -   **Diego Ruiz**
     -   Website content creation.
-    -   [Pull request wiki page](https://wiki.idempiere.org/en/Pull_Request_Review)
+    -   [Pull request review guide](https://docs.idempiere.org/docs/basic-development/contributing-to-core/pull-request-review)
 -   **Eugene Barg**
     -   [Join Efforts wall page](https://wiki.idempiere.org/en/Lets_join_efforts)
 -   **Vanessa Castro**

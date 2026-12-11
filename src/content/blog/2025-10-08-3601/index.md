@@ -12,7 +12,7 @@ coverAlt: ""
 wpId: 3601
 ---
 
-A new feature has arrived in [iDempiere’s Find Window](https://wiki.idempiere.org/en/NF13_Advanced_Options_For_Saved_Queries), making it easier than ever to manage your saved queries. The new Advanced Options menu puts quick actions right at your fingertips so you can set your favorites, share with your team, or do a little cleanup, all with just a click.
+A new feature has arrived in [iDempiere’s Find Window](https://docs.idempiere.org/docs/new-features/v13/advanced-options-for-saved-queries), making it easier than ever to manage your saved queries. The new Advanced Options menu puts quick actions right at your fingertips so you can set your favorites, share with your team, or do a little cleanup, all with just a click.
 
 ---
 
@@ -29,7 +29,7 @@ Ever wished you could quickly set a saved query as your default, share it with o
 -   **Delete**  
     Out with the old! If a saved query is no longer useful, you can delete it easily. There’s even a confirmation dialog to be sure you really want to remove it.
 
-To see a more detailed and technical explanation of some of these use cases, [visit the wiki](https://wiki.idempiere.org/en/NF13_Advanced_Options_For_Saved_Queries).
+To see a more detailed and technical explanation of some of these use cases, [visit the docs](https://docs.idempiere.org/docs/new-features/v13/advanced-options-for-saved-queries).
 
 ## A Friendly Note
 

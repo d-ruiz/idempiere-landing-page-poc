@@ -30,7 +30,7 @@ For a complete list and suggest contributions you can refer to this [spreadshee
     -   Improve layout of Find Dialog
     -   Allow default value on InfoWindows
 -   Functional Improvements
-    -   [Vendor Lead](https://wiki.idempiere.org/en/NF9.1_Vendor_Lead)
+    -   [Vendor Lead](https://docs.idempiere.org/docs/new-features/v9/vendor-lead)
     -   Added 4 countries, 1 currency and update names/descriptions for countries
 -   Technical Improvements
     -   Improve the StatusBar Menupopup to render HTML text

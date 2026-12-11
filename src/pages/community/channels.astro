@@ -6,24 +6,37 @@ import {
   OTHER_CHANNELS,
   SUPPORT_CHANNELS,
   SUPPORT_GUIDE,
-  type Channel,
 } from '../../data/community';
-import { socialLinks } from '../../data/navLinks';
+import { FORUM, MM_MARKETING, MM_SUPPORT } from '../../data/contribute';
+import { SOCIAL_ICON_PATHS, socialLinks } from '../../data/navLinks';
 
 // Merges the old /social and /forums pages. Social networks reuse the footer's
 // socialLinks (GitHub, Mattermost and Google Groups are covered above, so only
 // the social networks proper are listed here).
 const SOCIAL = socialLinks.filter((l) => ['youtube', 'linkedin', 'facebook'].includes(l.icon));
 
-const groups: { id: string; title: string; intro?: string; items: Channel[] }[] = [
+const find = (href: string) => {
+  const c = SUPPORT_CHANNELS.find((ch) => ch.href === href);
+  if (!c) throw new Error(`channels: no support channel for ${href}`);
+  return c;
+};
+const chat = find(MM_SUPPORT);
+const forum = find(FORUM);
+const languages = SUPPORT_CHANNELS.filter((c) => c.lang);
+
+// Marketing channels share a card; everything else is development.
+const isMarketing = (href: string) => href === MM_MARKETING || href.includes('idempiere-marketing');
+const work = [
   {
-    id: 'support',
-    title: 'Ask for help',
-    intro: 'Pick chat for quick questions and the forum for anything that needs a considered answer.',
-    items: SUPPORT_CHANNELS,
+    title: 'Outreach and marketing',
+    items: OTHER_CHANNELS.filter((c) => isMarketing(c.href)),
+    join: { label: 'Help with events and outreach', href: '/community/get-involved#events' },
   },
-  { id: 'other', title: 'Other forums and channels', items: OTHER_CHANNELS },
-  { id: 'history', title: 'History', items: HISTORY_LINKS },
+  {
+    title: 'Development',
+    items: OTHER_CHANNELS.filter((c) => !isMarketing(c.href)),
+    join: { label: 'Start contributing code', href: '/community/get-involved#code' },
+  },
 ];
 ---
 
@@ -34,96 +47,366 @@ const groups: { id: string; title: string; intro?: string; items: Channel[] }[] 
   heading="Chat and forums"
   lede="Where the community talks, asks for help and helps others. Everyone is welcome, whether you are asking a question or answering one."
 >
-  <aside class="ch-first" aria-labelledby="ch-first-heading">
-    <h2 id="ch-first-heading" class="ch-first-title">Before you post</h2>
-    <p>
-      Read the guide to asking for support and the code of conduct. Both
-      apply whether you ask or answer, and they keep the channels friendly
-      for everyone.
-    </p>
-    <ul class="pg-links" role="list">
-      <li><a class="pg-link" href={SUPPORT_GUIDE} target="_blank" rel="noopener noreferrer">Asking for support &rarr;</a></li>
-      <li><a class="pg-link" href={CODE_OF_CONDUCT_MD} target="_blank" rel="noopener noreferrer">Code of conduct &rarr;</a></li>
-    </ul>
-  </aside>
+  <section class="pg-section" id="support" aria-labelledby="support-heading">
+    <h2 id="support-heading" class="pg-h2">Where to <em>ask</em></h2>
 
-  {groups.map((g) => (
-    <section class="pg-section" id={g.id} aria-labelledby={`${g.id}-heading`}>
-      <h2 id={`${g.id}-heading`} class="pg-h2">{g.title}</h2>
-      {g.intro && <p class="pg-intro">{g.intro}</p>}
-      <ul class="pg-list" role="list">
-        {g.items.map((c) => (
-          <li class="pg-item ch-item">
-            <h3 class="pg-item-title">
-              <a href={c.href} target="_blank" rel="noopener noreferrer">{c.name}&nbsp;&rarr;</a>
-            </h3>
-            <p class="pg-item-desc">{c.desc}</p>
-          </li>
-        ))}
+    <div class="ch-pair">
+      <article class="ch-main">
+        <p class="ch-kind">Chat</p>
+        <h3 class="ch-main-title">{chat.name}</h3>
+        <p class="ch-main-desc">{chat.desc}</p>
+        <p class="ch-best"><strong>Best for</strong> quick questions.</p>
+        <a class="btn btn-primary" href={chat.href} target="_blank" rel="noopener noreferrer">Open the support chat</a>
+      </article>
+
+      <article class="ch-main">
+        <p class="ch-kind">Forum</p>
+        <h3 class="ch-main-title">{forum.name}</h3>
+        <p class="ch-main-desc">{forum.desc}</p>
+        <p class="ch-best"><strong>Best for</strong> questions that need a considered answer.</p>
+        <a class="btn btn-ghost" href={forum.href} target="_blank" rel="noopener noreferrer">Post in the forum</a>
+      </article>
+    </div>
+
+    <aside class="ch-before" aria-labelledby="ch-before-heading">
+      <h3 id="ch-before-heading" class="ch-before-title">Before you post</h3>
+      <p>
+        Read the guide to asking for support and the code of conduct. Both apply
+        whether you ask or answer, and they keep the channels friendly for everyone.
+      </p>
+      <ul class="pg-links" role="list">
+        <li><a class="pg-link" href={SUPPORT_GUIDE} target="_blank" rel="noopener noreferrer">Asking for support &rarr;</a></li>
+        <li><a class="pg-link" href={CODE_OF_CONDUCT_MD} target="_blank" rel="noopener noreferrer">Code of conduct &rarr;</a></li>
       </ul>
-    </section>
-  ))}
+    </aside>
+  </section>
+
+  <section class="pg-section" id="languages" aria-labelledby="languages-heading">
+    <h2 id="languages-heading" class="pg-h2">In <em>your</em> language</h2>
+    <p class="pg-intro">Prefer to ask in Spanish or German? There is a community forum for each.</p>
+    <ul class="ch-langs" role="list">
+      {languages.map((c) => (
+        <li>
+          <a class="ch-lang" href={c.href} target="_blank" rel="noopener noreferrer">
+            <span class="ch-lang-name">{c.lang} <span class="ch-arrow">&rarr;</span></span>
+            <span class="ch-lang-desc">{c.desc}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pg-section" id="other" aria-labelledby="other-heading">
+    <h2 id="other-heading" class="pg-h2">Follow <em>the work</em></h2>
+    <p class="pg-intro">See what the project is working on, and join in when something catches your eye.</p>
+    <div class="ch-work">
+      {work.map((w) => (
+        <article class="ch-card">
+          <h3 class="ch-card-title">{w.title}</h3>
+          <ul class="ch-card-list" role="list">
+            {w.items.map((c) => (
+              <li>
+                <a href={c.href} target="_blank" rel="noopener noreferrer">{c.name} &rarr;</a>
+                <span>{c.desc}</span>
+              </li>
+            ))}
+          </ul>
+          <a class="pg-link ch-card-join" href={w.join.href}>{w.join.label} &rarr;</a>
+        </article>
+      ))}
+    </div>
+  </section>
 
   <section class="pg-section" aria-labelledby="ch-social-heading">
     <h2 id="ch-social-heading" class="pg-h2">Follow the project</h2>
-    <ul class="pg-links" role="list">
+    <ul class="ch-social" role="list">
       {SOCIAL.map((l) => (
-        <li><a class="pg-link" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} &rarr;</a></li>
+        <li>
+          <a class="ch-social-link" href={l.href} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d={SOCIAL_ICON_PATHS[l.icon]} />
+            </svg>
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pg-section ch-history" id="history" aria-labelledby="history-heading">
+    <h2 id="history-heading" class="ch-history-title">History</h2>
+    <ul class="ch-history-list" role="list">
+      {HISTORY_LINKS.map((c) => (
+        <li>
+          <a href={c.href} target="_blank" rel="noopener noreferrer">{c.name} &rarr;</a>
+          <span>{c.desc}</span>
+        </li>
       ))}
     </ul>
   </section>
 </Page>
 
 <style>
-  .ch-first {
-    max-width: 62ch;
-    padding: var(--space-6);
-    margin-bottom: clamp(var(--space-12), 6vw, var(--space-20));
-    background: var(--color-surface);
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-lg);
+  /* ─── Chat vs forum ──────────────────────────────────────────────────── */
+  .ch-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
   }
 
-  .ch-first-title {
+  .ch-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+  }
+
+  .ch-kind {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .ch-main-title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-text);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .ch-main-desc {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .ch-best {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-6) 0;
+  }
+
+  .ch-best strong {
+    color: var(--color-text);
+  }
+
+  .ch-main .btn {
+    margin-top: auto;
+  }
+
+  .ch-before {
+    margin-top: var(--space-4);
+    padding: var(--space-6) var(--space-8);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-2);
+  }
+
+  .ch-before-title {
     font-family: var(--font-display);
     font-size: var(--text-lg);
-    font-weight: 800;
+    font-weight: 700;
     color: var(--color-text);
     margin: 0 0 var(--space-2) 0;
   }
 
-  .ch-first p {
+  .ch-before p {
+    max-width: 70ch;
     font-size: var(--text-sm);
     line-height: 1.6;
     color: var(--color-text-muted);
     margin: 0 0 var(--space-4) 0;
   }
 
-  .ch-item {
-    display: grid;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-    gap: var(--space-6);
-    align-items: baseline;
-  }
-
-  .ch-item .pg-item-desc {
+  /* ─── Language forums ────────────────────────────────────────────────── */
+  .ch-langs {
+    list-style: none;
     margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-3);
   }
 
-  .ch-item a {
+  .ch-lang {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-5) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .ch-lang:hover,
+  .ch-lang:focus-visible {
+    border-color: var(--color-primary);
+    background: var(--color-primary-highlight);
+  }
+
+  .ch-lang-name {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .ch-arrow {
+    font-family: var(--font-body);
+    color: var(--color-primary);
+  }
+
+  .ch-lang-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* ─── Follow the work ────────────────────────────────────────────────── */
+  .ch-work {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .ch-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+  }
+
+  .ch-card-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .ch-card-list,
+  .ch-history-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .ch-card-list li,
+  .ch-history-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ch-card-list a,
+  .ch-history-list a {
+    font-weight: 600;
     color: var(--color-text);
     text-decoration: none;
   }
 
-  .ch-item a:hover {
+  .ch-card-list a:hover,
+  .ch-history-list a:hover {
     color: var(--color-primary);
     text-decoration: underline;
   }
 
-  @media (max-width: 640px) {
-    .ch-item {
+  .ch-card-list span,
+  .ch-history-list span {
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  .ch-card-join {
+    margin-top: auto;
+    padding-top: var(--space-6);
+  }
+
+  /* ─── Social ─────────────────────────────────────────────────────────── */
+  .ch-social {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .ch-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .ch-social-link svg {
+    color: var(--color-text-muted);
+  }
+
+  .ch-social-link:hover,
+  .ch-social-link:focus-visible {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background: var(--color-primary-highlight);
+  }
+
+  .ch-social-link:hover svg,
+  .ch-social-link:focus-visible svg {
+    color: var(--color-primary);
+  }
+
+  /* ─── History: an archive, kept quiet ────────────────────────────────── */
+  .ch-history {
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .ch-history-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .ch-history-list a {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 760px) {
+    .ch-pair,
+    .ch-work {
       grid-template-columns: 1fr;
-      gap: var(--space-1);
+    }
+
+    .ch-main {
+      padding: var(--space-6);
+    }
+
+    .ch-before {
+      padding: var(--space-6);
     }
   }
 </style>

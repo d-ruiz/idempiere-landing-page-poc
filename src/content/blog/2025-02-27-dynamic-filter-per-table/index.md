@@ -38,7 +38,7 @@ The purpose of \`Dynamic Validation per Table\` is to offer a more flexible way 
 -   Ensure employees working in one warehouse cannot access documents from another warehouse.
 -   Allow many users to access vendor invoices, but restrict invoices with specific charges (e.g., Salary, Consultation Charges, Bonus, or Loan) to finance users only.
 
-To see a more detailed and technical explanation of some of these use cases, [visit the wiki](https://wiki.idempiere.org/en/NF11_Dynamic_Filter_per_Table#Use_Cases).
+To see a more detailed and technical explanation of some of these use cases, [visit the docs](https://docs.idempiere.org/docs/new-features/v11/dynamic-validation-per-table).
 
 ## How to Configure Dynamic Filters per Table
 
@@ -68,7 +68,7 @@ Additionally, the **Role** and **User** fields help define rule restrictions:
 
 Why _**Dynamic Validation per Table**_ is just right: it strikes a nice balance between flexibility and being concise. 
 
-[This wiki page](https://wiki.idempiere.org/en/NF11_Dynamic_Filter_per_Table) does a good job of providing more information and practical examples.
+[This docs page](https://docs.idempiere.org/docs/new-features/v11/dynamic-validation-per-table) does a good job of providing more information and practical examples.
 
 ## Conclusion
 

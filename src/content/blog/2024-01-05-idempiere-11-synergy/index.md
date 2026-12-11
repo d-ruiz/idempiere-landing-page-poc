@@ -30,7 +30,7 @@ Experience the power of “Synergy” – introducing a refined system with bug 
 
 ### Support Quick Info Widget for Info Windows
 
-The [Quick Info widget](/blog/2022/11/17/quick-info-in-idempiere/) stands out as one of iDempiere’s best features. However, its power was limited to windows. With iDempiere 11, users will have the ability to [configure quick info widgets](https://wiki.idempiere.org/en/NF11_Support_Quick_Info_Widget_for_Info_Windows) within Info Windows, extending the flexibility of Info Windows even more.
+The [Quick Info widget](/blog/2022/11/17/quick-info-in-idempiere/) stands out as one of iDempiere’s best features. However, its power was limited to windows. With iDempiere 11, users will have the ability to [configure quick info widgets](https://docs.idempiere.org/docs/new-features/v11/support-quick-info-widget-for-info-windows) within Info Windows, extending the flexibility of Info Windows even more.
 
 ![](./quickinfoinfowindow-1024x519.png)
 
@@ -50,17 +50,17 @@ However, besides the unsupported features for non-ID tables, the integer \_ID ke
 
 [UUID (Universally Unique Identifiers)](https://en.wikipedia.org/wiki/Universally_unique_identifier) are the standard solution to address these issues, and iDempiere has implemented UUIDs as alternative keys since version 1.0, but they have never been fully used.
 
-Therefore, iDempiere 11 introduces the [capability to use the alternate UUID](https://wiki.idempiere.org/en/NF11_UUID_Key_Tables) key as a fully functional key for iDempiere tables.
+Therefore, iDempiere 11 introduces the [capability to use the alternate UUID](https://docs.idempiere.org/docs/new-features/v11/support-for-pure-uuid-key-tables) key as a fully functional key for iDempiere tables.
 
 #### Credit Management Factory
 
 Different businesses follow different Credit Management practices for their customers. This oftens requires customizing the behaviour of Credit Management during implementation, especially when the default Credit Management features are not sufficient. _While it’s recommended to propose enhancements to the core if they have broad applicability, specific requirements tailored to a domain or business might not be suitable for inclusion in the core system._
 
-In such cases, the Credit Manager factory service is here to help. It allows the implementor to override core behaviours related to Business Partner’s Credit Management and validation for Orders, Invoices, Payments, and Shipments. This [new service provides](https://wiki.idempiere.org/en/NF11_Credit_Management_Factory) the flexibility needed to adjust and tailor Credit Management processes according to specific business needs.
+In such cases, the Credit Manager factory service is here to help. It allows the implementor to override core behaviours related to Business Partner’s Credit Management and validation for Orders, Invoices, Payments, and Shipments. This [new service provides](https://docs.idempiere.org/docs/new-features/v11/credit-management-as-factory) the flexibility needed to adjust and tailor Credit Management processes according to specific business needs.
 
 #### Inject Context Variables From Role
 
-With iDempiere 11, you now have the capability to [define context variables to inject from a Role](https://wiki.idempiere.org/en/NF11_Inject_Context_Variables_From_Role). For instance:
+With iDempiere 11, you now have the capability to [define context variables to inject from a Role](https://docs.idempiere.org/docs/new-features/v11/inject-context-variables-from-role). For instance:
 
 ![](./01_inject_from_role-1024x707.png)
 
@@ -78,33 +78,33 @@ You can use these variables anywhere in the window definition, like the where cl
 
 #### Single SignOn
 
-In iDempiere 11, [support for Single Sign-On](https://wiki.idempiere.org/en/NF11_Single_SignOn) (SSO) has been introduced. SSO enables authentication through a third-party identity provider such as Azure MSAL or AWS Cognito server. This eliminates the need to store employee credentials in the database, enhancing security by reducing the exposure of user data to potential threats.
+In iDempiere 11, [support for Single Sign-On](https://docs.idempiere.org/docs/new-features/v11/single-sign-on) (SSO) has been introduced. SSO enables authentication through a third-party identity provider such as Azure MSAL or AWS Cognito server. This eliminates the need to store employee credentials in the database, enhancing security by reducing the exposure of user data to potential threats.
 
 #### Timezone defined by Organization
 
-In iDempiere 10, the feature allowing the definition of [a timezone per tenant](https://idempiere.atlassian.net/browse/IDEMPIERE-5093) was introduced. Nevertheless, there are situations where defining a [timezone per organization](https://wiki.idempiere.org/en/NF11_Timezone_By_Organization) proves beneficial. iDempiere 11 has now integrated this functionality.
+In iDempiere 10, the feature allowing the definition of [a timezone per tenant](https://idempiere.atlassian.net/browse/IDEMPIERE-5093) was introduced. Nevertheless, there are situations where defining a [timezone per organization](https://docs.idempiere.org/docs/new-features/v11/timezone-by-organization) proves beneficial. iDempiere 11 has now integrated this functionality.
 
 #### More about the new iDempiere 11 improvements
 
-These are just some of the [many improvements](https://wiki.idempiere.org/en/Category:New_Features_w11) included in the new version:
+These are just some of the [many improvements](https://docs.idempiere.org/docs/new-features/v11) included in the new version:
 
--   [Allow disabling OSGi Event Handlers](https://wiki.idempiere.org/en/NF11_Disable_OSGi_Event_Handler)
--   [OOMPH Import Projects](https://wiki.idempiere.org/en/NF11_OOMPH_Import_Projects)
--   [Added Java Options Field to Setup](https://wiki.idempiere.org/en/NF11_Add_Java_Options_Field_To_Setup)
--   [Allow to Specify Print Format for Dashboard Content Report](https://wiki.idempiere.org/en/NF11_Allow_to_Specify_Print_Format_for_Dashboard_Content_Report)
--   [Enabled the possibility to show Inactive Records through Reference](https://wiki.idempiere.org/en/NF11_Enable_Showing_Inactive_Records_through_Reference)
--   [Export SQL Insert Scripts](https://wiki.idempiere.org/en/NF11_Export_SQL_Insert_Scripts)
--   [Period Close Disallow When Unposted Documents Exist](https://wiki.idempiere.org/en/NF11_Period_Close_Disallow_When_Unposted_Documents_Exists)
--   [Period Control Document Close](https://wiki.idempiere.org/en/NF11_Period_Control_Document_Close)
--   [Stocked Expense Type Product](https://wiki.idempiere.org/en/NF11_Stocked_Expense_Type_Product)
--   [Tax Rate Tab in Tax Category](https://wiki.idempiere.org/en/NF11_Tax_Rate_Tab_in_Tax_Category)
--   [Delete Trace Logs Periodically](https://wiki.idempiere.org/en/NF11_Delete_Trace_Logs)
--   [Constraint Type for RecordID and UU](https://wiki.idempiere.org/en/NF11_Constraint_Type_for_RecordID_and_UU)
--   [Implemented Document Base Type Groups](https://wiki.idempiere.org/en/NF11_Document_Base_Type_Group)
--   [Generate Model Template](https://wiki.idempiere.org/en/NF11_Generate_Model_Template)
--   [Improved Process Log for more advanced logging options](https://wiki.idempiere.org/en/NF11_Improve_Process_Log_for_more_advanced_logging_options)
--   [Min Max Validation Process Parameters](https://wiki.idempiere.org/en/NF11_Min_Max_Validation_Process_Parameters)
--   [ESC/Alt+X Shortcut for Closing Tabs (Configurable)](https://wiki.idempiere.org/en/NF11_ESC/Alt%2BX_Shortcut_for_Closing_Tabs)
+-   [Allow disabling OSGi Event Handlers](https://docs.idempiere.org/docs/new-features/v11/disable-osgi-event-handler)
+-   [OOMPH Import Projects](https://docs.idempiere.org/docs/new-features/v11/oomph-import-projects)
+-   [Added Java Options Field to Setup](https://docs.idempiere.org/docs/new-features/v11/add-java-options-field-to-setup)
+-   [Allow to Specify Print Format for Dashboard Content Report](https://docs.idempiere.org/docs/new-features/v11/allow-to-specify-print-format-for-dashboard-content-report)
+-   [Enabled the possibility to show Inactive Records through Reference](https://docs.idempiere.org/docs/new-features/v11/enable-showing-inactive-records-through-reference)
+-   [Export SQL Insert Scripts](https://docs.idempiere.org/docs/new-features/v11/export-sql-insert-scripts)
+-   [Period Close Disallow When Unposted Documents Exist](https://docs.idempiere.org/docs/new-features/v11/period-close-disallow-when-unposted-documents-exists)
+-   [Period Control Document Close](https://docs.idempiere.org/docs/new-features/v11/period-control-document-close)
+-   [Stocked Expense Type Product](https://docs.idempiere.org/docs/new-features/v11/stocked-expense-type-product)
+-   [Tax Rate Tab in Tax Category](https://docs.idempiere.org/docs/new-features/v11/tax-rate-tab-in-tax-category)
+-   [Delete Trace Logs Periodically](https://docs.idempiere.org/docs/new-features/v11/delete-trace-logs)
+-   [Constraint Type for RecordID and UU](https://docs.idempiere.org/docs/new-features/v11/constraint-type-for-recordid-and-uu)
+-   [Implemented Document Base Type Groups](https://docs.idempiere.org/docs/new-features/v11/document-base-type-group)
+-   [Generate Model Template](https://docs.idempiere.org/docs/new-features/v11/generate-model-template)
+-   [Improved Process Log for more advanced logging options](https://docs.idempiere.org/docs/new-features/v11/improve-process-log-for-more-advanced-logging-options)
+-   [Min Max Validation Process Parameters](https://docs.idempiere.org/docs/new-features/v11/min-max-validation-process-parameters)
+-   [ESC/Alt+X Shortcut for Closing Tabs (Configurable)](https://docs.idempiere.org/docs/new-features/v11/refactor-escaltx-shortcut-for-closing-tabs)
 
 ### iDempiere documentation revamp!
 
