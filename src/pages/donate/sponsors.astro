@@ -1,0 +1,176 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import DonorList from '../../components/DonorList.astro';
+import { TRUST_ORGANIZATIONS } from '../../data/trustProof';
+import { ORG_PROFILES } from '../../data/organizations';
+import {
+  ACTIVE_DONORS,
+  DEVELOPER_SPONSORS,
+  DIGITALOCEAN_REFERRAL,
+  INACTIVE_DONORS,
+  INFRA_SPONSORS,
+  SPONSORSHIP_WIKI,
+} from '../../data/sponsors';
+
+const devSponsors = DEVELOPER_SPONSORS.map((name) => {
+  const org = TRUST_ORGANIZATIONS.find((o) => o.name === name);
+  const profile = ORG_PROFILES[name];
+  if (!org || !profile) throw new Error(`Developer sponsor "${name}" is not in TRUST_ORGANIZATIONS`);
+  return { ...org, url: profile.url };
+});
+---
+
+<Page
+  title="Sponsors | iDempiere"
+  description="The companies, donors and infrastructure providers who sponsor the iDempiere project and keep it free for everyone."
+  eyebrow="Donate"
+  heading="Our sponsors"
+  lede="iDempiere is free because these companies and people pay for what it costs: developers’ time, servers and the tools the project runs on. Thank you."
+>
+  <section class="pg-section" aria-labelledby="sp-dev-heading">
+    <h2 id="sp-dev-heading" class="pg-h2">Sponsoring developers</h2>
+    <ul class="sp-logos" role="list">
+      {devSponsors.map((o) => (
+        <li>
+          <a href={o.url} target="_blank" rel="noopener noreferrer" class="sp-logo">
+            <Image src={o.logo} alt={o.name} height={48} class="sp-logo-img" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="sp-donors-heading">
+    <h2 id="sp-donors-heading" class="pg-h2">Donors</h2>
+    <p class="pg-intro">People and companies who donated through PayPal in the last three months.</p>
+    <DonorList donors={ACTIVE_DONORS} />
+
+    <h3 class="sp-h3">In the last year</h3>
+    <p class="pg-intro">Donated in the last year, but not in the last three months.</p>
+    <DonorList donors={INACTIVE_DONORS} />
+  </section>
+
+  <section class="pg-section" aria-labelledby="sp-infra-heading">
+    <h2 id="sp-infra-heading" class="pg-h2">Infrastructure sponsors</h2>
+    <p class="pg-intro">Who provides the servers and services the project runs on.</p>
+    <dl class="sp-infra">
+      {INFRA_SPONSORS.map((s) => (
+        <div>
+          <dt>{s.what}</dt>
+          <dd><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></dd>
+        </div>
+      ))}
+      <div>
+        <dt>Open source credits</dt>
+        <dd>
+          <a href={DIGITALOCEAN_REFERRAL} target="_blank" rel="noopener noreferrer sponsored">DigitalOcean</a>
+          <span class="sp-note">
+            This is a referral link. Signing up through it gives you USD 200 in
+            credits for 60 days, and the project gets USD 25.
+          </span>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="pg-section sp-next" aria-labelledby="sp-next-heading">
+    <h2 id="sp-next-heading" class="pg-h2">You are next</h2>
+    <p class="pg-intro">
+      Donate any amount, or read how sponsorship works on the wiki.
+    </p>
+    <div class="sp-actions">
+      <a class="btn btn-primary" href="/donate">Donate to iDempiere &rarr;</a>
+      <a class="pg-link" href={SPONSORSHIP_WIKI} target="_blank" rel="noopener noreferrer">Sponsorship on the wiki &rarr;</a>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .sp-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    gap: var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sp-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 6rem;
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s ease;
+  }
+
+  .sp-logo:hover {
+    border-color: var(--color-primary);
+  }
+
+  .sp-logo :global(.sp-logo-img) {
+    max-width: 100%;
+    max-height: 48px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .sp-h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-text);
+    margin: var(--space-10) 0 var(--space-2) 0;
+  }
+
+  .sp-infra {
+    margin: 0;
+    max-width: 48rem;
+  }
+
+  .sp-infra div {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: var(--space-1) var(--space-6);
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .sp-infra dt {
+    color: var(--color-text-muted);
+  }
+
+  .sp-infra dd {
+    margin: 0;
+  }
+
+  .sp-infra a {
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .sp-note {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    margin-top: var(--space-1);
+  }
+
+  .sp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-8);
+  }
+
+  @media (max-width: 640px) {
+    .sp-infra div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

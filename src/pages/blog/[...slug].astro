@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Prose from '../../components/Prose.astro';
+import { formatDate, getPosts, isoDate, postHref, type Post } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    // getPosts() is newest first: the next-older post follows in the list.
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+
+// Most imported posts open with their own image; skip the cover then so the
+// same picture doesn't appear twice.
+const showCover = data.cover && !post.body?.trimStart().startsWith('![');
+---
+
+<Page
+  title={`${data.title} | iDempiere Blog`}
+  description={data.excerpt}
+  eyebrow={data.categories[0] ?? 'Blog'}
+  heading={data.title}
+  image={data.cover?.src}
+>
+  <p class="bp-byline">
+    By {data.author} · <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
+  </p>
+
+  {showCover && data.cover && (
+    <Image class="bp-cover" src={data.cover} alt={data.coverAlt} widths={[720, 1100]} sizes="(max-width: 1100px) 100vw, 1100px" loading="eager" />
+  )}
+
+  <Prose>
+    <Content />
+  </Prose>
+
+  {data.tags.length > 0 && (
+    <p class="bp-tags"><span>Tags:</span> {data.tags.join(', ')}</p>
+  )}
+
+  <nav class="bp-pager" aria-label="More posts">
+    {older ? <a href={postHref(older)}><span>Older</span>{older.data.title}</a> : <span />}
+    {newer && <a class="bp-newer" href={postHref(newer)}><span>Newer</span>{newer.data.title}</a>}
+  </nav>
+  <p class="bp-all"><a href="/blog/">All posts &rarr;</a></p>
+</Page>
+
+<style>
+  .bp-byline {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: calc(-1 * var(--space-6)) 0 var(--space-10) 0;
+  }
+
+  .bp-cover {
+    display: block;
+    width: 100%;
+    max-width: 72ch;
+    height: auto;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-10);
+  }
+
+  /* ─── After the post ─────────────────────────────────────────────── */
+  .bp-tags {
+    max-width: 72ch;
+    margin: var(--space-12) 0 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .bp-tags span {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .bp-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    max-width: 72ch;
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .bp-pager a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .bp-pager a:hover span,
+  .bp-pager a:focus-visible span {
+    text-decoration: underline;
+  }
+
+  .bp-pager span {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-primary);
+  }
+
+  .bp-newer {
+    text-align: right;
+  }
+
+  .bp-all {
+    margin: var(--space-8) 0 0 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .bp-all a {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 560px) {
+    .bp-pager {
+      grid-template-columns: 1fr;
+    }
+
+    .bp-newer {
+      text-align: left;
+    }
+  }
+</style>

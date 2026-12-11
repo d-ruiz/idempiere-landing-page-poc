@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { EVENT_GROUPS } from '../../data/events';
+import { formatDate, isoDate, postHref } from '../../lib/blog';
+
+const posts = new Map((await getCollection('blog')).map((p) => [p.id, p]));
+const groups = EVENT_GROUPS.map((g) => ({
+  ...g,
+  posts: g.posts.map((id) => {
+    const post = posts.get(id);
+    if (!post) throw new Error(`events.ts: no blog post with id "${id}"`);
+    return post;
+  }),
+}));
+---
+
+<Page
+  title="Events | iDempiere"
+  description="iDempiere community events: conferences, Hacktoberfest, community testing days and documentation month, with write-ups from each."
+  eyebrow="Community"
+  heading="Events"
+  lede="Conferences, Hacktoberfest, testing days and documentation sprints. Here is what the community has organized, with a write-up from each."
+>
+  {groups.map((g) => (
+    <section class="pg-section" id={g.id} aria-labelledby={`${g.id}-heading`}>
+      <h2 id={`${g.id}-heading`} class="pg-h2">{g.title}</h2>
+      <p class="pg-intro">{g.intro}</p>
+      <ul class="pg-list" role="list">
+        {g.posts.map((p) => (
+          <li class="pg-item ev-item">
+            <time class="ev-date" datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time>
+            <div>
+              <h3 class="pg-item-title"><a href={postHref(p)}>{p.data.title}</a></h3>
+              <p class="pg-item-desc">{p.data.excerpt}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="pg-section" aria-labelledby="ev-next-heading">
+    <h2 id="ev-next-heading" class="pg-h2">Help with the next one</h2>
+    <p class="pg-intro">
+      The marketing group coordinates events, outreach and training. Organize
+      a local meetup, help at a conference, or join the next testing day.
+    </p>
+    <a class="pg-link" href="/community/get-involved#events">Events and outreach &rarr;</a>
+  </section>
+</Page>
+
+<style>
+  .ev-item {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: baseline;
+  }
+
+  .ev-date {
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ev-item .pg-item-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ev-item .pg-item-title a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .ev-item .pg-item-desc {
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .ev-item {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

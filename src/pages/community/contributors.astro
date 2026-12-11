@@ -1,0 +1,266 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import {
+  CONTRIBUTORS,
+  CORE_TEAM,
+  FORMER_CONTRIBUTORS,
+  FOUNDERS,
+  MAJOR_CONTRIBUTORS,
+  SUGGEST_FORM,
+  type Person,
+} from '../../data/community';
+import { getRepoStats, getTopContributors } from '../../lib/github';
+import { postHrefBySlug } from '../../lib/blog';
+import { FOUNDING_YEAR } from '../../data/project';
+
+// Founders link to their bio on this page; everyone else to their
+// "Hero of the month" post, when they have one.
+const founderIds = new Map(FOUNDERS.map((f) => [f.name, `#${f.id}`]));
+const withLinks = (people: Person[]) =>
+  Promise.all(
+    people.map(async (p) => ({
+      ...p,
+      href: founderIds.get(p.name) ?? (p.hero ? await postHrefBySlug(p.hero) : undefined),
+    })),
+  );
+const core = await withLinks(CORE_TEAM);
+const major = await withLinks(MAJOR_CONTRIBUTORS);
+
+const [{ contributors: total }, coders] = await Promise.all([getRepoStats(), getTopContributors(20)]);
+---
+
+<Page
+  title="Contributors | iDempiere"
+  description="The people who build iDempiere: the core team, its founders, major contributors, and everyone who has committed code."
+  eyebrow="Community"
+  heading="Contributors"
+  lede="iDempiere is built and run by volunteers. These are some of the people who make it what it is. The list changes over time, and you can be on it."
+>
+  <section class="pg-section" aria-labelledby="ct-core-heading">
+    <h2 id="ct-core-heading" class="pg-h2">Core team</h2>
+    <p class="pg-intro">The developers who work on iDempiere’s core.</p>
+    <ul class="ct-people" role="list">
+      {core.map((p) => (
+        <li class="ct-person">
+          <h3 class="ct-name">{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
+          <p class="ct-roles">{p.roles.join(' · ')}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="ct-founders-heading">
+    <h2 id="ct-founders-heading" class="pg-h2">The founders</h2>
+    <p class="pg-intro">Carlos Ruiz and Heng Sin Low started iDempiere in {FOUNDING_YEAR} and still lead it.</p>
+    <ul class="pg-list" role="list">
+      {FOUNDERS.map((f) => (
+        <li class="pg-item ct-founder" id={f.id}>
+          <Image class="ct-photo" src={f.photo} alt={`Portrait of ${f.name}`} width={160} height={160} />
+          <div>
+            <h3 class="pg-item-title">{f.name}</h3>
+            <p class="ct-place">{f.place}</p>
+            {f.bio.map((para) => <p class="pg-item-desc">{para}</p>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="ct-major-heading">
+    <h2 id="ct-major-heading" class="pg-h2">Major contributors</h2>
+    <p class="pg-intro">Donors, sponsors, educators, testers and developers who have shaped the project.</p>
+    <ul class="ct-people" role="list">
+      {major.map((p) => (
+        <li class="ct-person">
+          <h3 class="ct-name">{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
+          <p class="ct-roles">{p.roles.join(' · ')}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="ct-more-heading">
+    <h2 id="ct-more-heading" class="pg-h2">Contributors</h2>
+    <ul class="ct-names" role="list">
+      {CONTRIBUTORS.map((n) => <li>{n}</li>)}
+    </ul>
+
+    <h3 class="ct-sub">Former contributors</h3>
+    <p class="pg-item-desc">
+      Less involved today, and listed in recognition of what they gave the project over the years.
+    </p>
+    <ul class="ct-names" role="list">
+      {FORMER_CONTRIBUTORS.map((p) => (
+        <li>{p.name}{p.roles.length > 0 && <span class="ct-former-role"> ({p.roles.join(', ')})</span>}</li>
+      ))}
+    </ul>
+  </section>
+
+  {coders.length > 0 && (
+    <section class="pg-section" aria-labelledby="ct-code-heading">
+      <h2 id="ct-code-heading" class="pg-h2">In the code</h2>
+      <p class="pg-intro">
+        {total}+ people have committed to iDempiere on GitHub. These are the
+        top {coders.length} by commits to the main branch.
+      </p>
+      <ol class="ct-coders" role="list">
+        {coders.map((c) => (
+          <li>
+            <a href={c.profileUrl} target="_blank" rel="noopener noreferrer">
+              <img src={c.avatarUrl} alt="" width="32" height="32" loading="lazy" decoding="async" />
+              <span class="ct-login">{c.login}</span>
+              <span class="ct-commits">{c.contributions.toLocaleString('en-US')} commits</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  <section class="pg-section" aria-labelledby="ct-join-heading">
+    <h2 id="ct-join-heading" class="pg-h2">Get on the list</h2>
+    <p class="pg-intro">
+      Contribute in whatever way fits you. If you know someone who belongs
+      here, suggest them.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href="/community/get-involved">Get involved &rarr;</a></li>
+      <li><a class="pg-link" href={SUGGEST_FORM} target="_blank" rel="noopener noreferrer">Suggest an addition &rarr;</a></li>
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .ct-people {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0 var(--space-8);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ct-person {
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .ct-name {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 800;
+    color: var(--color-text);
+    margin: 0 0 var(--space-1) 0;
+  }
+
+  .ct-name a {
+    color: inherit;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 0.15em;
+  }
+
+  .ct-name a:hover {
+    color: var(--color-primary);
+  }
+
+  .ct-roles {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .ct-founder {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: var(--space-8);
+    scroll-margin-top: var(--space-24);
+  }
+
+  .ct-photo {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+
+  .ct-place {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .ct-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    margin: var(--space-4) 0 0 0;
+    padding: 0;
+    font-size: var(--text-base);
+    color: var(--color-text);
+    max-width: 72ch;
+  }
+
+  .ct-former-role {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .ct-sub {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-text);
+    margin: var(--space-12) 0 var(--space-2) 0;
+  }
+
+  .ct-coders {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-2) var(--space-8);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ct-coders a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .ct-coders a:hover .ct-login {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .ct-coders img {
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .ct-login {
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .ct-commits {
+    margin-left: auto;
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 640px) {
+    .ct-founder {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+</style>

@@ -1,0 +1,160 @@
+---
+import Page from '../../layouts/Page.astro';
+import {
+  JIRA,
+  MM_SUPPORT,
+  FORUM,
+  CONTRIBUTING_MD,
+  DOCS_CONTRIBUTING_CORE,
+  DOCS_PLUGIN_DEV,
+  DOCS_AVAILABLE_PLUGINS,
+  PLUGIN_GUIDELINES,
+} from '../../data/contribute';
+
+// Sources (checked 2026-11-28): idempiere.org/for-developers (tech stack),
+// idempiere.org/plugins, idempiere.org/source-code, docs.idempiere.org.
+// This page routes to the real documentation; it does not duplicate it.
+const DOCS_DEV = 'https://docs.idempiere.org/docs/basic-development';
+const DOCS_INSTALL_DEV = 'https://docs.idempiere.org/docs/basic-installation/installing-for-development';
+const DEV_SETUP = 'https://github.com/hengsin/idempiere-dev-setup';
+const GITHUB = 'https://github.com/idempiere/idempiere';
+const PLUGIN_TUTORIALS = 'https://wiki.idempiere.org/en/Category:Plug-In_Development';
+
+const STACK = ['Java', 'OSGi', 'PostgreSQL', 'Oracle', 'ZK', 'Maven', 'Jetty', 'REST'];
+
+interface Step {
+  title: string;
+  desc: string;
+  links: { label: string; href: string }[];
+}
+
+const STEPS: Step[] = [
+  {
+    title: 'Set up a development environment',
+    desc: 'Clone the source and get a running instance in your IDE. On Linux, the setup script does the whole thing for you. The docs walk through it by hand on any platform.',
+    links: [
+      { label: 'Installing for development', href: DOCS_INSTALL_DEV },
+      { label: 'Setup script (Linux)', href: DEV_SETUP },
+      { label: 'Source on GitHub', href: GITHUB },
+    ],
+  },
+  {
+    title: 'Learn how extensions work',
+    desc: 'iDempiere is a set of OSGi bundles. Your code goes in a plugin of its own: new windows, processes, callouts, event handlers, or REST endpoints, deployed alongside the core without changing it. Much of an application is defined in the data dictionary, so many changes need no code at all.',
+    links: [
+      { label: 'Developing plugins', href: DOCS_PLUGIN_DEV },
+      { label: 'Plugin guidelines', href: PLUGIN_GUIDELINES },
+      { label: 'Plugin tutorials on the wiki', href: PLUGIN_TUTORIALS },
+    ],
+  },
+  {
+    title: 'Reuse before you build',
+    desc: 'There are more than 100 community plugins. Check whether someone has already solved your problem, and list your own plugin once it works so the next team can reuse it.',
+    links: [{ label: 'Available plugins', href: DOCS_AVAILABLE_PLUGINS }],
+  },
+  {
+    title: 'Contribute to the core',
+    desc: 'Found a bug or a gap that belongs in the core? Pick or open a ticket, follow the contributing guide, and send a pull request. Reviews happen in the open.',
+    links: [
+      { label: 'Contributing to the core', href: DOCS_CONTRIBUTING_CORE },
+      { label: 'Contributing guide', href: CONTRIBUTING_MD },
+      { label: 'Tickets in JIRA', href: JIRA },
+    ],
+  },
+];
+---
+
+<Page
+  title="Developer guide | iDempiere"
+  description="Start developing with iDempiere: set up an environment, build plugins on the OSGi platform, reuse community plugins, and contribute to the core."
+  eyebrow="Develop"
+  heading="Start building on iDempiere"
+  lede="Build your own enterprise applications on iDempiere, or improve iDempiere itself. This page gets you to the right place in the documentation, in the order you will need it."
+>
+  <section class="pg-section" aria-labelledby="dg-stack-heading">
+    <h2 id="dg-stack-heading" class="pg-h2">The stack</h2>
+    <ul class="dg-stack" role="list">
+      {STACK.map((t) => <li class="badge badge-neutral">{t}</li>)}
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="dg-steps-heading">
+    <h2 id="dg-steps-heading" class="pg-h2">Where to start</h2>
+    <ol class="pg-list dg-steps">
+      {STEPS.map((s, i) => (
+        <li class="pg-item dg-step">
+          <span class="dg-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="pg-item-title">{s.title}</h3>
+            <p class="pg-item-desc">{s.desc}</p>
+            <ul class="pg-links" role="list">
+              {s.links.map((l) => (
+                <li>
+                  <a class="pg-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                    {l.label} &rarr;
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="pg-section dg-help" aria-labelledby="dg-help-heading">
+    <h2 id="dg-help-heading" class="pg-h2">Stuck?</h2>
+    <p class="pg-intro">
+      Ask. The people who wrote the code answer questions in the forum and on
+      Mattermost, and the full developer documentation is on the docs site.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={MM_SUPPORT} target="_blank" rel="noopener noreferrer">Ask on Mattermost &rarr;</a></li>
+      <li><a class="pg-link" href={FORUM} target="_blank" rel="noopener noreferrer">Ask in the forum &rarr;</a></li>
+      <li><a class="pg-link" href={DOCS_DEV} target="_blank" rel="noopener noreferrer">Developer documentation &rarr;</a></li>
+      <li><a class="pg-link" href="/community/get-involved">Other ways to contribute &rarr;</a></li>
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .dg-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: var(--space-4) 0 0 0;
+    padding: 0;
+  }
+
+  .dg-step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: var(--space-4);
+  }
+
+  .dg-num {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    color: var(--color-primary);
+    line-height: 1.1;
+  }
+
+  .dg-help {
+    background: var(--color-surface-2);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+  }
+
+  @media (max-width: 600px) {
+    .dg-step {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    .dg-help {
+      padding: var(--space-6);
+    }
+  }
+</style>

@@ -1,0 +1,145 @@
+---
+import Page from '../../layouts/Page.astro';
+import DownloadList from '../../components/DownloadList.astro';
+import { ARCHIVE, DEVELOPMENT, STABLE } from '../../data/releases';
+import { getRepoStats } from '../../lib/github';
+
+// Catch a stale STABLE: the latest release-N branch on GitHub is the truth.
+const { latestRelease } = await getRepoStats();
+if (latestRelease !== STABLE.version) {
+  console.warn(
+    `[releases] STABLE is ${STABLE.version} but GitHub's latest release branch is ${latestRelease}. Update src/data/releases.ts.`,
+  );
+}
+
+const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const formatDate = (d: string) => fmt.format(new Date(`${d}T00:00:00Z`));
+const fileLabel = (label: string) => label.replace(/bits$/, '-bit');
+---
+
+<Page
+  title="Releases and installers | iDempiere"
+  description={`Download iDempiere installers for Linux, Debian, Windows and macOS: the recommended ${STABLE.version} ${STABLE.name} release, the development build, and every archived release.`}
+  eyebrow="Get iDempiere"
+  heading="Releases and installers"
+  lede="Installers for every iDempiere release, hosted on SourceForge. For most people the Docker image is simpler; use an installer when you want full control of the setup."
+>
+  <section class="pg-section" aria-labelledby="rel-stable-heading">
+    <p class="rel-tag">Recommended</p>
+    <h2 id="rel-stable-heading" class="pg-h2">{STABLE.version} {STABLE.name}</h2>
+    <p class="pg-intro">
+      Released {formatDate(STABLE.released)}. The stable, maintained version,
+      rebuilt daily from its release branch so it includes the latest fixes.
+    </p>
+    <DownloadList downloads={STABLE.downloads} />
+  </section>
+
+  <section class="pg-section" aria-labelledby="rel-dev-heading">
+    <h2 id="rel-dev-heading" class="pg-h2">Development build</h2>
+    <p class="pg-intro">
+      Built daily from the master branch: the next version, with features
+      that are not in the stable release yet. Sometimes unstable, so not for
+      production.
+    </p>
+    <DownloadList downloads={DEVELOPMENT.downloads} />
+  </section>
+
+  <section class="pg-section" aria-labelledby="rel-archive-heading">
+    <h2 id="rel-archive-heading" class="pg-h2">Archived releases</h2>
+    <p class="pg-intro">
+      Every earlier release on record. For production or testing, use the
+      versions above.
+    </p>
+    <ul class="pg-list" role="list">
+      {ARCHIVE.map((r) => (
+        <li class="pg-item rel-old">
+          <div>
+            <h3 class="rel-old-title">{r.title}</h3>
+            {r.date && <time class="rel-old-date" datetime={r.date}>{formatDate(r.date)}</time>}
+          </div>
+          <ul class="rel-old-files" role="list">
+            {r.downloads.map((d) => (
+              <li>
+                <span class="rel-old-platform">{d.platform}</span>
+                {d.files.map((f) => (
+                  <a href={f.href} target="_blank" rel="noopener noreferrer">{fileLabel(f.label)}</a>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="rel-help-heading">
+    <h2 id="rel-help-heading" class="pg-h2">Next steps</h2>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href="/download">Other ways to install, including Docker &rarr;</a></li>
+      <li><a class="pg-link" href="https://docs.idempiere.org/docs/category/basic-installation" target="_blank" rel="noopener noreferrer">Installation guide &rarr;</a></li>
+      <li><a class="pg-link" href="https://sourceforge.net/projects/idempiere/files/" target="_blank" rel="noopener noreferrer">All files on SourceForge &rarr;</a></li>
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .rel-tag {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-success);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .rel-old {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .rel-old-title {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 800;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .rel-old-date {
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+  }
+
+  .rel-old-files {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    font-size: var(--text-sm);
+  }
+
+  .rel-old-files li {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .rel-old-platform {
+    color: var(--color-text-muted);
+  }
+
+  .rel-old-files a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .rel-old {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>

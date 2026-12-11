@@ -1,0 +1,112 @@
+---
+import Page from '../../layouts/Page.astro';
+
+// Source: the old idempiere.org /community page, plus the pages built since.
+const SECTIONS = [
+  {
+    title: 'Get involved',
+    href: '/community/get-involved',
+    desc: 'Code is only one way in. Find the area that fits your skills and your time.',
+  },
+  {
+    title: 'Chat and forums',
+    href: '/community/channels',
+    desc: 'Ask questions, answer them, and meet the people behind the project.',
+  },
+  {
+    title: 'Contributors',
+    href: '/community/contributors',
+    desc: 'The core team, the founders who lead the project, and the people who have shaped it.',
+  },
+  {
+    title: 'Organizations',
+    href: '/community/organizations',
+    desc: 'The companies that contribute back to iDempiere on a regular basis.',
+  },
+  {
+    title: 'Events',
+    href: '/community/events',
+    desc: 'Conferences, Hacktoberfest, testing days and documentation sprints.',
+  },
+  {
+    title: 'Code of Conduct',
+    href: '/community/code-of-conduct',
+    desc: 'How we treat each other in every project space.',
+  },
+  {
+    title: 'Governance',
+    href: '/community/governance',
+    desc: 'Who leads the project, who merges code, and how donations are spent.',
+  },
+  {
+    title: 'Showcase',
+    href: '/about/showcase',
+    desc: 'Community members share how they run iDempiere in production.',
+  },
+  {
+    title: 'Blog',
+    href: '/blog/',
+    desc: 'Project news, release notes, and the Hero of the month.',
+  },
+  {
+    title: 'Sponsors',
+    href: '/donate/sponsors',
+    desc: 'The people and companies who fund development and infrastructure, and how to join them.',
+  },
+];
+---
+
+<Page
+  title="Community | iDempiere"
+  description="The iDempiere community: developers, implementors, business owners, end users, specialists and students from around the world. Find out how to take part."
+  eyebrow="Community"
+  heading="The community"
+  lede="iDempiere is only possible because of the people in it: developers, business owners, implementors, end users, subject matter specialists, open source enthusiasts and students. Everyone is welcome."
+>
+  <section class="pg-section" aria-labelledby="cm-explore-heading">
+    <h2 id="cm-explore-heading" class="pg-h2">Find your way in</h2>
+    <ul class="pg-list" role="list">
+      {SECTIONS.map((s) => (
+        <li class="pg-item cm-item">
+          <h3 class="pg-item-title"><a href={s.href}>{s.title} &rarr;</a></h3>
+          <p class="pg-item-desc">{s.desc}</p>
+        </li>
+      ))}
+    </ul>
+    <a href="/community/get-involved" class="btn btn-primary cm-cta">Join the community &rarr;</a>
+  </section>
+</Page>
+
+<style>
+  .cm-item {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: baseline;
+  }
+
+  .cm-item .pg-item-desc {
+    margin: 0;
+  }
+
+  .cm-item a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .cm-item a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .cm-cta {
+    margin-top: var(--space-10);
+  }
+
+  @media (max-width: 640px) {
+    .cm-item {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

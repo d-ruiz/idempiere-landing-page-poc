@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import { TRUST_ORGANIZATIONS } from '../../data/trustProof';
+import { ORG_PROFILES, orgId } from '../../data/organizations';
+import { postHrefBySlug } from '../../lib/blog';
+
+// Name, country, flag and logo come from TRUST_ORGANIZATIONS (also used on the
+// homepage); the profile adds the rest. A missing profile fails the build.
+const orgs = await Promise.all(
+  TRUST_ORGANIZATIONS.map(async (o) => {
+    const profile = ORG_PROFILES[o.name];
+    if (!profile) throw new Error(`No ORG_PROFILES entry for "${o.name}"`);
+    return {
+      ...o,
+      ...profile,
+      heroHref: profile.hero ? await postHrefBySlug(profile.hero) : undefined,
+    };
+  }),
+);
+---
+
+<Page
+  title="Organizations | iDempiere"
+  description="The companies that contribute most to iDempiere: implementors, cloud providers, educators and end users who give back to the project regularly."
+  eyebrow="Community"
+  heading="Organizations"
+  lede="iDempiere would not be what it is without the companies that give back to it. These organizations contribute to the project regularly, with code, sponsorship, donations and know-how."
+>
+  <section class="pg-section" aria-labelledby="org-list-heading">
+    <h2 id="org-list-heading" class="pg-h2">Top contributing organizations</h2>
+    <p class="pg-intro">
+      Looking for help running iDempiere? These companies contribute back on a
+      regular basis. If you choose another provider, encourage them to
+      contribute too, and to join this list.
+    </p>
+
+    <ul class="pg-list" role="list">
+      {orgs.map((o) => (
+        <li class="pg-item org" id={orgId(o.name)}>
+          <a class="org-logo" href={o.url} target="_blank" rel="noopener noreferrer" aria-label={`${o.name} website`}>
+            <Image src={o.logo} alt="" height={56} class="org-logo-img" />
+          </a>
+          <div>
+            <h3 class="pg-item-title">
+              <a href={o.url} target="_blank" rel="noopener noreferrer">{o.name}</a>
+            </h3>
+            {o.country && (
+              <p class="org-country">
+                {o.flag && <Image src={o.flag} alt="" width={16} height={16} />}
+                {o.country}
+              </p>
+            )}
+            <p class="pg-item-desc">{o.about}</p>
+            <p class="org-roles">
+              {o.roles.map((r) => <span class="badge badge-neutral">{r}</span>)}
+            </p>
+            {o.heroHref && <a class="pg-link" href={o.heroHref}>Read their Hero of the month story &rarr;</a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="org-join-heading">
+    <h2 id="org-join-heading" class="pg-h2">Join the list</h2>
+    <p class="pg-intro">
+      Whether you provide iDempiere services or run your business on it, you
+      are welcome here. Contribute code, sponsor development, or donate.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href="/community/get-involved">Ways to contribute &rarr;</a></li>
+      <li><a class="pg-link" href="/donate">Donate &rarr;</a></li>
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .org {
+    scroll-margin-top: var(--space-24);
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .org-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 6rem;
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+
+  .org-logo :global(.org-logo-img) {
+    max-width: 100%;
+    max-height: 56px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .pg-item-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pg-item-title a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .org-country {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .org-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  @media (max-width: 640px) {
+    .org {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    .org-logo {
+      width: 11rem;
+    }
+  }
+</style>

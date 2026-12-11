@@ -1,0 +1,103 @@
+---
+import Page from '../../layouts/Page.astro';
+import { formatDay, getPosts, isoDate, postHref } from '../../lib/blog';
+
+const posts = await getPosts();
+
+// Group by year, newest year first (posts are already sorted newest first).
+const years = new Map<number, typeof posts>();
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  years.set(year, [...(years.get(year) ?? []), post]);
+}
+---
+
+<Page
+  title="Blog | iDempiere"
+  description="News, release notes, community heroes and how-to articles from the iDempiere project and its contributors."
+  heading="Blog"
+  lede="Release notes, monthly recaps, community heroes and practical articles, written by the people who build iDempiere."
+>
+  <nav class="bl-years" aria-label="Jump to year">
+    {[...years.keys()].map((y) => <a href={`#y${y}`}>{y}</a>)}
+  </nav>
+
+  {[...years].map(([year, list]) => (
+    <section class="pg-section bl-year" id={`y${year}`} aria-labelledby={`y${year}-heading`}>
+      <h2 id={`y${year}-heading`} class="pg-h2">{year}</h2>
+      <ul class="pg-list" role="list">
+        {list.map((post) => (
+          <li class="pg-item bl-post">
+            <time class="bl-date" datetime={isoDate(post.data.date)}>{formatDay(post.data.date)}</time>
+            <div>
+              <h3 class="pg-item-title bl-title">
+                <a href={postHref(post)}>{post.data.title}</a>
+              </h3>
+              <p class="bl-meta">
+                {post.data.author}
+                {post.data.categories.length > 0 && <> · {post.data.categories.join(', ')}</>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Page>
+
+<style>
+  .bl-years {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-bottom: clamp(var(--space-10), 5vw, var(--space-16));
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .bl-years a {
+    color: var(--color-primary);
+  }
+
+  .bl-year {
+    scroll-margin-top: var(--space-24);
+  }
+
+  .bl-post {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+
+  .bl-date {
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bl-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .bl-title a:hover,
+  .bl-title a:focus-visible {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .bl-meta {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 560px) {
+    .bl-post {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

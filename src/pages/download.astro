@@ -21,8 +21,8 @@ const OPTIONS: Option[] = [
   {
     title: 'Installers',
     desc: 'Daily build installers for when you want full control of your installation, from the server layout to the database setup.',
-    href: 'https://sourceforge.net/projects/idempiere/files/',
-    linkLabel: 'Browse installers on SourceForge',
+    href: '/download/releases',
+    linkLabel: 'Choose an installer',
   },
   {
     title: 'Development environment',
@@ -32,9 +32,9 @@ const OPTIONS: Option[] = [
   },
   {
     title: 'Source code',
-    desc: 'The full source, every release tag, and the release notes that go with them.',
-    href: 'https://github.com/idempiere/idempiere/releases',
-    linkLabel: 'See all releases on GitHub',
+    desc: 'The full source on GitHub, with a release branch for every version.',
+    href: 'https://github.com/idempiere/idempiere',
+    linkLabel: 'Browse the source on GitHub',
   },
 ];
 ---
@@ -53,6 +53,10 @@ const OPTIONS: Option[] = [
       <p class="dl-lede">
         Free to download, free to run, free to change. No registration, no
         license key, no trial period.
+      </p>
+
+      <p class="dl-try">
+        Just want to look around first? <a href="/download/try">Try a demo server &rarr;</a>
       </p>
 
       <div class="dl-primary card">
@@ -75,7 +79,12 @@ const OPTIONS: Option[] = [
           <li class="dl-option">
             <h3 class="dl-option-title">{o.title}</h3>
             <p class="dl-option-desc">{o.desc}</p>
-            <a href={o.href} class="dl-link" target="_blank" rel="noopener noreferrer">
+            <a
+              href={o.href}
+              class="dl-link"
+              target={o.href.startsWith('http') ? '_blank' : undefined}
+              rel={o.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
               {o.linkLabel} &rarr;
             </a>
           </li>
@@ -102,6 +111,17 @@ const OPTIONS: Option[] = [
   .dl {
     background: var(--color-bg);
     padding: clamp(var(--space-12), 7vw, var(--space-24)) var(--space-6);
+  }
+
+  .dl-try {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: calc(-1 * var(--space-4)) 0 var(--space-8) 0;
+  }
+
+  .dl-try a {
+    font-weight: 600;
+    color: var(--color-primary);
   }
 
   .dl-inner {

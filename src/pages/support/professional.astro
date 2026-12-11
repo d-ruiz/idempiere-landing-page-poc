@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import { TRUST_ORGANIZATIONS } from '../../data/trustProof';
+import { ORG_PROFILES, orgId } from '../../data/organizations';
+
+// Built only from data the project already publishes: the organizations on
+// /community/organizations whose listed roles include offering services.
+// No new claims; each entry links to its full profile and its website.
+const SERVICE_ROLES = ['Implementor', 'Service provider', 'Cloud provider', 'Educator'];
+
+const providers = TRUST_ORGANIZATIONS.flatMap((o) => {
+  const p = ORG_PROFILES[o.name];
+  if (!p) throw new Error(`No ORG_PROFILES entry for "${o.name}"`);
+  const services = p.roles.filter((r) => SERVICE_ROLES.includes(r));
+  return services.length ? [{ ...o, url: p.url, services }] : [];
+});
+---
+
+<Page
+  title="Professional support | iDempiere"
+  description="Companies that offer iDempiere implementation, hosting, training and services, and contribute back to the project regularly."
+  eyebrow="Support"
+  heading="Professional support"
+  lede="iDempiere is free, and so is community support. When you need someone to implement, host, extend or teach it, these companies offer services and contribute back to the project on a regular basis."
+>
+  <section class="pg-section" aria-labelledby="pro-list-heading">
+    <h2 id="pro-list-heading" class="pg-h2">Service providers</h2>
+    <p class="pg-intro">
+      Choosing a provider that contributes keeps the project healthy. If you
+      work with someone not listed here, encourage them to contribute too, and
+      to join this list.
+    </p>
+    <ul class="pro-list" role="list">
+      {providers.map((o) => (
+        <li class="pro-item">
+          <div class="pro-logo">
+            <Image src={o.logo} alt="" height={40} class="pro-logo-img" />
+          </div>
+          <div class="pro-body">
+            <h3 class="pro-name">{o.name}</h3>
+            <p class="pro-meta">
+              {o.flag && <Image src={o.flag} alt="" width={14} height={14} />}
+              {o.country}
+            </p>
+            <p class="pro-services">{o.services.join(' · ')}</p>
+            <p class="pro-links">
+              <a href={`/community/organizations#${orgId(o.name)}`}>Profile</a>
+              <a href={o.url} target="_blank" rel="noopener noreferrer">Website<span class="pro-sr"> of {o.name}</span> &rarr;</a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="pro-more-heading">
+    <h2 id="pro-more-heading" class="pg-h2">See their work</h2>
+    <p class="pg-intro">
+      Many of these companies have published the solutions they built on
+      iDempiere, by industry and country.
+    </p>
+    <a class="pg-link" href="/about/solutions">Solutions by implementor &rarr;</a>
+  </section>
+
+  <section class="pg-section" aria-labelledby="pro-free-heading">
+    <h2 id="pro-free-heading" class="pg-h2">Prefer to do it yourself?</h2>
+    <p class="pg-intro">
+      Community support is free, in the forums and on Mattermost.
+    </p>
+    <a class="pg-link" href="/community/channels">Chat and forums &rarr;</a>
+  </section>
+</Page>
+
+<style>
+  .pro-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 0 var(--space-8);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pro-item {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .pro-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 4rem;
+    padding: var(--space-2);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+
+  .pro-logo :global(.pro-logo-img) {
+    max-width: 100%;
+    max-height: 40px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .pro-name {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 800;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .pro-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin: var(--space-1) 0 var(--space-2) 0;
+  }
+
+  .pro-services {
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .pro-links {
+    display: flex;
+    gap: var(--space-5);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .pro-links a {
+    color: var(--color-primary);
+  }
+
+  .pro-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,147 @@
+---
+// Content-page layout: Base (SEO, Nav, Footer) plus a left-aligned page
+// header and a single content column. Use it for every page below the
+// homepage. download, donate and 404 predate it and still style their own
+// headers; migrating them is a cleanup, not a requirement.
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  eyebrow?: string;
+  lede?: string;
+  /** Social preview image, passed through to Base. */
+  image?: string;
+}
+
+const { title, description, heading, eyebrow, lede, image } = Astro.props;
+---
+
+<Base title={title} description={description} image={image}>
+  <article class="pg">
+    <header class="pg-header">
+      {eyebrow && <p class="pg-eyebrow">{eyebrow}</p>}
+      <h1 class="pg-h1">{heading}</h1>
+      {lede && <p class="pg-lede">{lede}</p>}
+    </header>
+
+    <div class="pg-body">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .pg {
+    background: var(--color-bg);
+    padding: clamp(var(--space-12), 7vw, var(--space-24)) var(--space-6);
+  }
+
+  .pg-header,
+  .pg-body {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .pg-header {
+    margin-bottom: clamp(var(--space-10), 5vw, var(--space-16));
+  }
+
+  .pg-eyebrow {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .pg-h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    letter-spacing: var(--tracking-heading);
+    line-height: 1;
+    color: var(--color-text);
+    max-width: 18ch;
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .pg-lede {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  /* ─── Shared content patterns ─────────────────────────────────────── */
+  /* Slot content is scoped to the page that renders it, so these are global
+     under .pg-body. Pages compose them; anything page-specific stays in the
+     page's own <style>. Typography-led: rules and weight, not cards. */
+  .pg-body :global(.pg-section + .pg-section) {
+    margin-top: clamp(var(--space-12), 6vw, var(--space-20));
+  }
+
+  .pg-body :global(.pg-h2) {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--color-text);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .pg-body :global(.pg-intro) {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 62ch;
+    margin: 0 0 var(--space-6) 0;
+  }
+
+  .pg-body :global(.pg-list) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pg-body :global(.pg-item) {
+    padding: var(--space-6) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .pg-body :global(.pg-item-title) {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .pg-body :global(.pg-item-desc) {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 62ch;
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .pg-body :global(.pg-links) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pg-body :global(.pg-link) {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+</style>

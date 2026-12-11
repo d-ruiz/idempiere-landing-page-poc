@@ -55,12 +55,9 @@ iDempiere is used both as a **full ERP/CRM/SCM system out of the box** and as a 
 - **Build-time data:** `src/lib/github.ts` fetches GitHub stats at build time (`getRepoStats`, `getTopContributors`). See "Build-Time GitHub Data" below.
 - **Animations:** Subtle scroll-reveal using Intersection Observer. Respect `prefers-reduced-motion`. One implementation exists — the stat count-up in `TrustCommunity.astro`. Treat it as the reference pattern.
 
-### Not built yet
+### Migrated from WordPress (2026-12)
 
-Do not assume these exist just because they are described further down:
-
-- **Content Collections** — there is no `src/content/` and no `src/content/config.ts`. `Showcase.astro` is a hardcoded `STORIES` const. Blog does not exist.
-- **Routes** — only `index.astro`, `download.astro`, `donate.astro` and `design-test.astro` exist. Every other `navLinks` destination (`/about/*`, `/community/*`, `/develop/*`, `/support/*`, `/blog`) is currently a dead link.
+Every page of the old WordPress idempiere.org has a home on this site, and every nav and footer link resolves. See "Routing" for the route list and "WordPress migration" for the scripts and redirects. The only old page not ported is `/privacy-policy` (deliberately skipped; it returns 404).
 
 ---
 
@@ -137,11 +134,11 @@ Logo | About ▾ | Community ▾ | Develop ▾ | Support ▾ | Blog | [Get iDemp
 - Right column "Explore": Solutions, Showcase
 - Panel footer tagline: "Used as a full ERP out of the box — or as a foundation to build your own enterprise apps."
 
-**Community** submenu — current 8 community pages
+**Community** submenu: Get Involved, Chat and Forums, Contributors, Organizations, Sponsors, Events, Code of Conduct, Governance (8 items; Sponsors lives at `/donate/sponsors`. The `/community` index is not in the menu)
 
-**Develop** submenu — current Build pages. Label is "Develop" to signal this is for builders and contributors, not just end-users.
+**Develop** submenu: Developer Guide, Plugin Development, Contributing. Label is "Develop" to signal this is for builders and contributors, not just end-users.
 
-**Support** submenu — current 3 support pages
+**Support** submenu: Documentation, Bug Tracker, Professional Support (plus a `/support` index that is not in the menu)
 
 **Blog** — standalone link, no submenu
 
@@ -194,7 +191,7 @@ Do not add a separate "Open Source Promise" section back. Avoid icon-in-colored-
 #### 5. Showcase — `Showcase.astro`
 - Real deployment stories, each with monogram, label, summary, outcome, optional quote
 - Must include at least one non-ERP (platform) use case
-- Currently a hardcoded `STORIES` const — no content collection behind it yet
+- Stories come from `STORIES` in `src/data/showcase.ts`, shared with `/about/showcase`
 
 #### 6. Contribute & Donate — `ContributeDonate.astro`
 Merged from the old Get Involved + Support the Project. One heading frames both: contribute time or money.
@@ -215,16 +212,12 @@ Merged from the old Get Involved + Support the Project. One heading frames both:
 
 ## Key Pages (beyond homepage)
 
-These exist but the homepage wireframe is the priority. Build these after the homepage is approved:
+All built. Rules that still apply when changing them:
 
-- `/about/why-idempiere`
-- `/about/solutions`
-- `/about/showcase` — must include both ERP deployments AND custom app builds
-- `/community/*` — 7 pages
-- `/develop/*` — 3 pages (formerly "Build")
-- `/support/*` — 3 pages
-- `/blog` — uses Content Collections
-- `/donate` — dedicated donation page expanding on homepage section
+- `/about/showcase` must include both ERP deployments and custom app builds
+- `/support/professional` lists only organizations already on `/community/organizations` with a service role. No new claims about any company.
+- `/donate/sponsors` and `/donate/financial-reports` list only what the project publishes. Never add a sponsor, donor or report it has not.
+- Pages with no WordPress source (e.g. a new events, policy or governance page): ask before writing anything, and build only from facts the project supplies.
 
 ---
 
@@ -233,10 +226,18 @@ These exist but the homepage wireframe is the priority. Build these after the ho
 ### Data sources
 
 - **`src/data/project.ts`** — `FOUNDING_YEAR` (2011) and `YEARS_ACTIVE`, computed at build time. **Never hardcode a year count in copy.** Import `YEARS_ACTIVE`. Consumers: `Hero.astro` (badge text + aria-label), `Footer.astro` (mission line), `trustProof.ts` (the years-active stat). Because this is a static build, the value freezes at build time — the site must be rebuilt at least once a year to stay accurate.
-- **`src/data/trustProof.ts`** — `TRUST_STATS` and `TRUST_ORGANIZATIONS` (14 orgs). Stats come from the 2025 community survey (88 respondents) and are the single source of truth. Do not duplicate a stat's value elsewhere in a derived field.
+- **`src/data/trustProof.ts`** — `TRUST_STATS` and `TRUST_ORGANIZATIONS` (13 orgs). Stats come from the 2025 community survey (88 respondents) and are the single source of truth. Do not duplicate a stat's value elsewhere in a derived field.
 - **`src/data/contributors.json`** — committed snapshot of the top 20 contributors. Keys: `capturedAt`, `source`, `contributors`.
 - **`src/data/navLinks.ts`** — nav trees shared by `Nav.astro` and `Footer.astro`, plus `socialLinks` for the footer icon row.
-- **`src/data/donate.ts`** — `FUNDS`, PayPal donation links, financial report and sponsor URLs. Shared by `ContributeDonate.astro` and `/donate`. Sourced from idempiere.org/donate.
+- **`src/data/contribute.ts`** — contribution areas and their verified links: `HOMEPAGE_PATHS` (the homepage's 5) and `AREAS` (the full list on `/community/get-involved`). Sourced from idempiere.org/makeidempiere. Only link Mattermost channels the official site names.
+- **`src/data/solutions.ts`** — `IMPLEMENTORS`: 26 real solutions from 7 implementors, sourced from idempiere.org/solutions. Never add an entry that isn't from that source or confirmed by the implementor.
+- **`src/data/donate.ts`** — `FUNDS`, PayPal donation links, `FINANCIAL_REPORTS` (the PDFs, served from `public/wp-content/uploads/` at their old paths), and the sponsor and report page URLs. Shared by `ContributeDonate.astro` and `/donate`. Sourced from idempiere.org/donate.
+- **`src/data/organizations.ts`** — `ORG_PROFILES` (url, roles, about) keyed by `TRUST_ORGANIZATIONS` names, and `orgId()` for their anchors on `/community/organizations`. Pages throw at build time if an organization has no profile.
+- **`src/data/community.ts`** — core team, founders, contributors, support channels and the code of conduct URL, from the old contributors, founders and forums pages.
+- **`src/data/showcase.ts`** — `STORIES` (homepage + `/about/showcase`), awards and the testimonial.
+- **`src/data/events.ts`** — `EVENT_GROUPS`: blog post ids grouped for `/community/events`.
+- **`src/data/releases.ts`** — `STABLE`, `DEVELOPMENT` and `ARCHIVE` installer links (SourceForge). `/download/releases` warns at build time when `STABLE.version` falls behind GitHub's latest `release-N` branch: update it then.
+- **`src/data/sponsors.ts`** — developer sponsors, PayPal donors and infrastructure sponsors, from idempiere.org/sponsors.
 
 ### Build-Time GitHub Data
 
@@ -258,42 +259,43 @@ npm run refresh:contributors
 
 `scripts/refresh-contributors.mjs` reads the official API first (so the snapshot matches what a normal build renders), honors `GITHUB_TOKEN`, and falls back to `github.com/.../graphs/contributors-data` — a different host with a separate rate budget. That fallback attributes commits slightly differently (it disagreed with the API by up to ~40% on some counts), so it warns when used and is a last resort.
 
-### Content Collections — not built
+### Content Collections
 
-There is no `src/content/`. When adding it, define in `src/content/config.ts`:
-- `blog` collection — posts with title, date, author, tags, excerpt
-- `showcase` collection — entries with title, description, category (`erp` | `platform`), country, logo
+Defined in `src/content.config.ts`:
 
-`Showcase.astro` currently holds its stories in a local const and would migrate to the `showcase` collection.
+- **`blog`** — `src/content/blog/YYYY-MM-DD-slug/index.md`, images next to each post. Frontmatter: `title`, `slug` (`YYYY/MM/DD/slug`, which becomes the URL `/blog/YYYY/MM/DD/slug/`, same as WordPress), `date`, `updated?`, `author`, `categories`, `tags`, `excerpt`, `cover?`, `coverAlt?`, `wpId?`. Helpers in `src/lib/blog.ts` (`getPosts`, `postHref`, `postHrefBySlug`, date formatting). Rendered inside `src/components/Prose.astro`, the shared markdown typography.
+- **`repoDocs`** — the repo's `CODE_OF_CONDUCT.md`, fetched from GitHub at build time, falling back to `src/data/snapshots/CODE_OF_CONDUCT.md` with a warning. Used by `/community/code-of-conduct`.
 
 ### Routing
 
-**What exists today:** `src/pages/index.astro`, `download.astro`, `donate.astro`, and `design-test.astro` (a standalone design-system reference page that does not use `Base.astro`). Every other nav and footer link to the routes below is currently dead — the nav trees in `navLinks.ts` are built out ahead of the pages.
-
-Planned tree:
-
 ```
 src/pages/
-  index.astro          ← Homepage (built)
-  download.astro       ← Get iDempiere (built)
-  donate.astro         ← Dedicated donation page (built)
-  blog/
-    index.astro
-    [slug].astro
-  about/
-    why-idempiere.astro
-    solutions.astro
-    showcase.astro
-  community/
-    index.astro
-    [slug].astro
-  develop/
-    index.astro
-    [slug].astro
-  support/
-    index.astro
-    [slug].astro
+  index.astro  download.astro  donate.astro  404.astro  design-test.astro
+  about/      why-idempiere  solutions  showcase
+  community/  index  get-involved  channels  contributors  organizations
+              events  code-of-conduct  governance
+  develop/    guide  plugins  contributing
+  download/   releases  try
+  support/    index  docs  bugs  professional
+  donate/     sponsors  financial-reports
+  blog/       index  [...slug]
 ```
+
+`design-test` is a standalone design-system reference page: it does not use `Base.astro` and is excluded from the sitemap.
+
+**Layouts:** content pages use `src/layouts/Page.astro` (wraps `Base`; props `title`, `description`, `heading`, `eyebrow?`, `lede?`, `image?`). It provides shared content classes under `.pg-body`: `pg-section`, `pg-h2`, `pg-intro`, `pg-list`, `pg-item`, `pg-item-title`, `pg-item-desc`, `pg-links`, `pg-link`. `download`, `donate` and `404` predate it and style their own headers.
+
+**Old WordPress URLs** redirect via `redirects` in `astro.config.mjs`, built from two sources (see "WordPress migration"). Never redirect a path that is a real page; the config skips those automatically.
+
+### WordPress migration
+
+The old site was migrated through its public REST API. Scripts, in the order they were run:
+
+- `npm run export:wp` (`scripts/wp-export.mjs`) — snapshots pages, posts, categories, tags, users and media into `wp-export/` (gitignored), plus `urls.txt`, the list of every old URL.
+- `npm run import:blog` (`scripts/wp-import-blog.mjs`) — one-shot HTML to Markdown import of the posts into `src/content/blog`. Refuses to overwrite without `--force`. Posts may have been edited by hand since, so do not rerun it with `--force` casually.
+- `node scripts/wp-redirects.mjs` — writes `src/data/wpRedirects.json`: older post permalinks (`/YYYY/MM/DD/slug`, `/slug`) and category and tag pages. Committed, so builds never need `wp-export/`.
+
+`src/data/wpUrlMap.mjs` (`WP_PAGE_MAP`) is the single map of old page paths to new routes. The importer rewrites in-post links with it, and `astro.config.mjs` merges it with `wpRedirects.json` into `redirects`. When a page moves, change it there. Redirects are static meta-refresh pages; real HTTP 301s depend on the host.
 
 ### SEO
 

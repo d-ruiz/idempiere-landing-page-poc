@@ -1,0 +1,131 @@
+---
+import Page from '../../layouts/Page.astro';
+import { BUG_GUIDE, CONTRIBUTING_MD } from '../../data/contribute';
+
+// Sources: the old idempiere.org /support page ("Tickets") and the repo's
+// CONTRIBUTING.md (how to write a good bug report).
+const JIRA = 'https://idempiere.atlassian.net/jira/your-work';
+const JIRA_ISSUES = 'https://idempiere.atlassian.net/issues/';
+const FEATURE_GUIDE = 'https://wiki.idempiere.org/en/New_Feature_Suggestion_Guidelines';
+const SECURITY = 'https://docs.idempiere.org/docs/basic-development/contributing-to-core/how-to-report-a-vulnerability';
+
+const GOOD_REPORT = [
+  'Search JIRA first. If a closed issue matches, open a new one and link to it.',
+  'Check that it still happens in the latest version, ideally on a demo server with the GardenWorld data.',
+  'Use a clear, descriptive title.',
+  'Give the exact steps to reproduce it, what happened, and what you expected instead.',
+  'Add screenshots, or a stack trace from the logs if iDempiere crashed.',
+];
+---
+
+<Page
+  title="Bug tracker | iDempiere"
+  description="Report iDempiere bugs and suggest features in JIRA. Read the bug reporting and feature suggestion guidelines first, and report security issues privately."
+  eyebrow="Support"
+  heading="Bug tracker"
+  lede="Found a bug, or have an idea for an improvement? iDempiere tracks both as tickets in JIRA."
+>
+  <section class="pg-section" aria-labelledby="bg-jira-heading">
+    <h2 id="bg-jira-heading" class="pg-h2">Report in JIRA</h2>
+    <p class="pg-intro">
+      Read the guidelines before you open a ticket. They help the project and
+      you get through the process smoothly.
+    </p>
+    <div class="bg-actions">
+      <a class="btn btn-primary" href={JIRA} target="_blank" rel="noopener noreferrer">Open JIRA &rarr;</a>
+      <ul class="pg-links" role="list">
+        <li><a class="pg-link" href={BUG_GUIDE} target="_blank" rel="noopener noreferrer">Bug reporting guidelines &rarr;</a></li>
+        <li><a class="pg-link" href={FEATURE_GUIDE} target="_blank" rel="noopener noreferrer">Feature suggestion guidelines &rarr;</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pg-section" aria-labelledby="bg-good-heading">
+    <h2 id="bg-good-heading" class="pg-h2">What makes a good report</h2>
+    <ol class="bg-list" role="list">
+      {GOOD_REPORT.map((item, i) => (
+        <li><span class="bg-num" aria-hidden="true">{i + 1}</span><span>{item}</span></li>
+      ))}
+    </ol>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={JIRA_ISSUES} target="_blank" rel="noopener noreferrer">Search existing issues &rarr;</a></li>
+      <li><a class="pg-link" href="/download/try">Demo servers &rarr;</a></li>
+      <li><a class="pg-link" href={CONTRIBUTING_MD} target="_blank" rel="noopener noreferrer">Full guide in CONTRIBUTING.md &rarr;</a></li>
+    </ul>
+  </section>
+
+  <aside class="bg-not" aria-labelledby="bg-not-heading">
+    <h2 id="bg-not-heading" class="bg-not-title">Not a bug?</h2>
+    <p>
+      <strong>Security vulnerabilities</strong> never go in JIRA, where
+      tickets are public. Follow the <a href={SECURITY} target="_blank" rel="noopener noreferrer">security policy</a>.
+    </p>
+    <p>
+      <strong>Questions and support</strong> belong in the{' '}
+      <a href="/community/channels">forums and chat</a>, not in tickets.
+    </p>
+  </aside>
+</Page>
+
+<style>
+  .bg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-8);
+  }
+
+  .bg-list {
+    list-style: none;
+    margin: 0 0 var(--space-6) 0;
+    padding: 0;
+    max-width: 48rem;
+  }
+
+  .bg-list li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--color-divider);
+    color: var(--color-text);
+  }
+
+  .bg-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .bg-not {
+    max-width: 62ch;
+    margin-top: clamp(var(--space-12), 6vw, var(--space-20));
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+  }
+
+  .bg-not-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-text);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .bg-not p {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .bg-not strong {
+    color: var(--color-text);
+  }
+
+  .bg-not a {
+    color: var(--color-primary);
+  }
+</style>

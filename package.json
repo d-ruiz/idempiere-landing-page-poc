@@ -10,6 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "refresh:contributors": "node --env-file-if-exists=.env scripts/refresh-contributors.mjs",
+    "export:wp": "node scripts/wp-export.mjs",
+    "import:blog": "node scripts/wp-import-blog.mjs",
     "astro": "astro"
   },
   "dependencies": {
@@ -17,5 +19,8 @@
     "@tailwindcss/vite": "^4.3.1",
     "astro": "^7.1.0",
     "tailwindcss": "^4.3.1"
+  },
+  "devDependencies": {
+    "turndown": "^7.2.5"
   }
 }

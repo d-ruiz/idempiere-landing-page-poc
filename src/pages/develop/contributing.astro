@@ -1,0 +1,152 @@
+---
+import Page from '../../layouts/Page.astro';
+import { CONTRIBUTING_MD, DOCS_CONTRIBUTING_CORE, FORUM, JIRA, MM_SUPPORT } from '../../data/contribute';
+import { CODE_OF_CONDUCT_MD } from '../../data/community';
+import { getRepoStats } from '../../lib/github';
+
+// Sources: the old idempiere.org /source-code page (wp-export, 2026-12-11) and
+// the repo's CONTRIBUTING.md. The review process itself is described once, on
+// /community/governance; this page links to it rather than repeating it.
+const GITHUB = 'https://github.com/idempiere/idempiere';
+const COMMITS = 'https://github.com/idempiere/idempiere/commits/master';
+const OPENHUB = 'https://www.openhub.net/p/iDempiere';
+const LICENSE = 'https://github.com/idempiere/idempiere/blob/master/LICENSE.md';
+const SECURITY = 'https://docs.idempiere.org/docs/basic-development/contributing-to-core/how-to-report-a-vulnerability';
+const JIRA_ISSUES = 'https://idempiere.atlassian.net/issues/';
+
+const { latestRelease } = await getRepoStats();
+const releaseBranch = latestRelease.replace(/^v/, 'release-');
+---
+
+<Page
+  title="Contributing code | iDempiere"
+  description="Contribute to the iDempiere core: get the source from GitHub, report bugs in JIRA, and send pull requests that the core team reviews and merges."
+  eyebrow="Develop"
+  heading="Contributing code"
+  lede="iDempiere is built by volunteer developers. Bug fixes, improvements and new features all go through the same open process, and you are welcome in it."
+>
+  <section class="pg-section" aria-labelledby="co-source-heading">
+    <h2 id="co-source-heading" class="pg-h2">The source</h2>
+    <p class="pg-intro">
+      The code is on GitHub, licensed under the{' '}
+      <a href={LICENSE} target="_blank" rel="noopener noreferrer">GPL v2</a>.
+      Browse it online or clone it:
+    </p>
+    <pre class="co-code"><code>git clone {GITHUB}.git</code></pre>
+    <dl class="co-branches">
+      <div>
+        <dt><code>master</code></dt>
+        <dd>The next version, in development.</dd>
+      </div>
+      <div>
+        <dt><code>{releaseBranch}</code></dt>
+        <dd>The current stable version ({latestRelease}). Each version has its own release branch.</dd>
+      </div>
+    </dl>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={GITHUB} target="_blank" rel="noopener noreferrer">Repository on GitHub &rarr;</a></li>
+      <li><a class="pg-link" href={COMMITS} target="_blank" rel="noopener noreferrer">Change log &rarr;</a></li>
+      <li><a class="pg-link" href={OPENHUB} target="_blank" rel="noopener noreferrer">Statistics on Open Hub &rarr;</a></li>
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="co-bugs-heading">
+    <h2 id="co-bugs-heading" class="pg-h2">Found a bug?</h2>
+    <p class="pg-intro">
+      Search JIRA first; if nobody has reported it, open a ticket with a clear
+      title, the exact steps to reproduce it, and what you expected instead.
+      Reproducing it on a demo server first helps maintainers a lot.
+    </p>
+    <p class="pg-intro co-warning">
+      <strong>Security vulnerabilities do not go in JIRA.</strong> Follow the
+      security policy instead.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={JIRA_ISSUES} target="_blank" rel="noopener noreferrer">Search issues in JIRA &rarr;</a></li>
+      <li><a class="pg-link" href="/download/try">Demo servers &rarr;</a></li>
+      <li><a class="pg-link" href={SECURITY} target="_blank" rel="noopener noreferrer">Security policy &rarr;</a></li>
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="co-pr-heading">
+    <h2 id="co-pr-heading" class="pg-h2">Send a pull request</h2>
+    <p class="pg-intro">
+      Pick or open a ticket, read the contributing guide and the code of
+      conduct, and open a pull request against <code>master</code>. Anyone can
+      review it; when it has passed review and testing, a core team member
+      merges it.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={CONTRIBUTING_MD} target="_blank" rel="noopener noreferrer">Contributing guide &rarr;</a></li>
+      <li><a class="pg-link" href={DOCS_CONTRIBUTING_CORE} target="_blank" rel="noopener noreferrer">Contributing to the core (docs) &rarr;</a></li>
+      <li><a class="pg-link" href="/community/governance#changes">How code gets in &rarr;</a></li>
+      <li><a class="pg-link" href={CODE_OF_CONDUCT_MD} target="_blank" rel="noopener noreferrer">Code of conduct &rarr;</a></li>
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="co-help-heading">
+    <h2 id="co-help-heading" class="pg-h2">Ask first</h2>
+    <p class="pg-intro">
+      Not sure where to start, or how a part of the code works? Say hello in
+      the Mattermost support channel or ask in the forum. People there will
+      point you to a good first task.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={MM_SUPPORT} target="_blank" rel="noopener noreferrer">Mattermost support channel &rarr;</a></li>
+      <li><a class="pg-link" href={FORUM} target="_blank" rel="noopener noreferrer">Forum &rarr;</a></li>
+      <li><a class="pg-link" href={JIRA} target="_blank" rel="noopener noreferrer">Open tickets in JIRA &rarr;</a></li>
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .co-code {
+    max-width: 40rem;
+    padding: var(--space-4) var(--space-5);
+    margin: 0 0 var(--space-5) 0;
+    background: var(--color-text);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    font-size: var(--text-sm);
+  }
+
+  .co-code code,
+  .co-branches code,
+  .pg-intro code {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+
+  .co-branches {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-6) 0;
+    max-width: 48rem;
+  }
+
+  .co-branches div {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .co-branches dt {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .co-branches dd {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .pg-intro a {
+    color: var(--color-primary);
+  }
+
+  .co-warning strong {
+    color: var(--color-text);
+  }
+</style>

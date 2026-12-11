@@ -1,0 +1,305 @@
+---
+import Page from '../../layouts/Page.astro';
+import { FOUNDING_YEAR } from '../../data/project';
+
+// Sources: the old idempiere.org /about, /for-companies and /for-implementers
+// pages (wp-export/pages.json). Section ids are the anchors the About menu
+// links to (aboutWhy in navLinks.ts): keep them stable.
+
+const LICENSE = 'https://github.com/idempiere/idempiere/blob/master/LICENSE.md';
+const AUDIT_POST = '/blog/2025/03/28/feedback-after-a-security-audit/';
+
+interface Reason {
+  id: string;
+  label: string;
+  title: string;
+  body: string[];
+  facts: string[];
+  links: { label: string; href: string }[];
+}
+
+const REASONS: Reason[] = [
+  {
+    id: 'freedom',
+    label: 'Freedom',
+    title: 'No lock-in, by license',
+    body: [
+      'iDempiere is licensed under GPL v2 and stays open. There are no license fees, no premium edition with features held back, and no vendor who can change the terms on you.',
+      'You can give access to every employee, vendor and customer who needs it, without counting seats.',
+    ],
+    facts: [
+      'Run it on your own servers, on AWS, on Azure, or anywhere else.',
+      'Your data lives in your own PostgreSQL or Oracle database.',
+    ],
+    links: [{ label: 'Read the license', href: LICENSE }],
+  },
+  {
+    id: 'community',
+    label: 'Community',
+    title: 'Governed in the open',
+    body: [
+      'No single company owns iDempiere. Professionals from different fields and countries improve it every day: core developers, implementors, plugin authors, translators, testers and end users.',
+      'They share the work, so each implementation builds on what the others have already solved.',
+    ],
+    facts: [],
+    links: [
+      { label: 'Meet the contributors', href: '/community/contributors' },
+      { label: 'Organizations behind it', href: '/community/organizations' },
+      { label: 'How decisions are made', href: '/community/governance' },
+    ],
+  },
+  {
+    id: 'platform',
+    label: 'Flexibility',
+    title: 'An OSGi platform, not a fixed product',
+    body: [
+      'The core stays slim and everything else is a plugin. Built on OSGi, iDempiere lets you add or change functionality without working on the core.',
+      'It is also a development framework. New windows are defined in its Application Dictionary and come with the non-functional requirements already handled, so you build them in minutes instead of writing them from scratch.',
+    ],
+    facts: ['Java, OSGi, PostgreSQL or Oracle, ZK, Jetty, Maven and a REST API.'],
+    links: [
+      { label: 'Developer guide', href: '/develop/guide' },
+      { label: 'Plugins', href: '/develop/plugins' },
+    ],
+  },
+  {
+    id: 'quality',
+    label: 'Quality',
+    title: 'Proven in production',
+    body: [
+      'The code has run real businesses since Compiere first shipped in 2001, through ADempiere and now iDempiere. It is built for complex organizations from day one.',
+      'Companies building on it put it through independent review. TGI, a French implementor, had its iDempiere-based application audited by Orange Cyberdefense, and published the results.',
+    ],
+    facts: [
+      'Multi-tenant, multi-organization and multi-currency in one instance.',
+      'Scales out across several application servers with load balancing.',
+    ],
+    links: [
+      { label: 'Read the security audit story', href: AUDIT_POST },
+      { label: 'See real solutions', href: '/about/solutions' },
+    ],
+  },
+];
+
+const VALUES = [
+  'Fairness', 'Respect', 'Diversity', 'Collaboration', 'Inclusivity',
+  'Transparency', 'Quality', 'Freedom', 'Attribution', 'Thinking of the greater good',
+];
+
+const PATHS = [
+  {
+    who: 'Running a business',
+    desc: 'Use it as your ERP, CRM and supply chain system, and tailor it to how you work.',
+    href: '/about/solutions',
+    label: 'What it covers',
+  },
+  {
+    who: 'Implementing for clients',
+    desc: 'Build the solution your clients need with no license costs to pass on, and share the effort with implementors worldwide.',
+    href: '/community/organizations',
+    label: 'Organizations in the community',
+  },
+  {
+    who: 'Developing',
+    desc: 'Build plugins or whole applications on the platform, and contribute back to the core.',
+    href: '/develop/guide',
+    label: 'Start developing',
+  },
+];
+
+const isExternal = (href: string) => href.startsWith('http');
+---
+
+<Page
+  title="Why iDempiere | iDempiere"
+  description="Why organizations choose iDempiere: open source under GPL v2 with no lock-in, governed by its community, built on a modular OSGi platform, and proven in production."
+  eyebrow="About"
+  heading="Why iDempiere"
+  lede={`Open source ERP, CRM and supply chain software, and a platform for building your own enterprise applications. A worldwide community has maintained it since ${FOUNDING_YEAR}, on foundations that go back to Compiere and ADempiere.`}
+>
+  <nav class="why-jump" aria-label="On this page">
+    {REASONS.map((r) => <a href={`#${r.id}`}>{r.label}</a>)}
+  </nav>
+
+  {REASONS.map((r) => (
+    <section class="pg-section why-reason" id={r.id} aria-labelledby={`${r.id}-heading`}>
+      <p class="why-label">{r.label}</p>
+      <div class="why-main">
+        <h2 id={`${r.id}-heading`} class="pg-h2">{r.title}</h2>
+        {r.body.map((p) => <p class="why-p">{p}</p>)}
+        {r.facts.length > 0 && (
+          <ul class="why-facts" role="list">
+            {r.facts.map((f) => <li>{f}</li>)}
+          </ul>
+        )}
+        <ul class="pg-links" role="list">
+          {r.links.map((l) => (
+            <li>
+              <a
+                class="pg-link"
+                href={l.href}
+                target={isExternal(l.href) ? '_blank' : undefined}
+                rel={isExternal(l.href) ? 'noopener noreferrer' : undefined}
+              >{l.label} &rarr;</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="pg-section why-stands" aria-labelledby="why-stands-heading">
+    <h2 id="why-stands-heading" class="pg-h2">What the project stands for</h2>
+    <dl class="why-mv">
+      <div>
+        <dt>Mission</dt>
+        <dd>Help organizations everywhere grow with freedom, through high-quality code and a culture that supports, recognizes and respects the community that builds it.</dd>
+      </div>
+      <div>
+        <dt>Vision</dt>
+        <dd>Be the best free and open source enterprise software: a slim core with plugins for any business need, reliable, and open for good.</dd>
+      </div>
+    </dl>
+    <p class="why-values-label">Project values</p>
+    <ul class="why-values" role="list">
+      {VALUES.map((v) => <li>{v}</li>)}
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="why-next-heading">
+    <h2 id="why-next-heading" class="pg-h2">Where to go next</h2>
+    <ul class="pg-list" role="list">
+      {PATHS.map((p) => (
+        <li class="pg-item why-path">
+          <h3 class="pg-item-title">{p.who}</h3>
+          <div>
+            <p class="pg-item-desc">{p.desc}</p>
+            <a class="pg-link" href={p.href}>{p.label} &rarr;</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <a href="/download" class="btn btn-primary why-cta">Get iDempiere &rarr;</a>
+  </section>
+</Page>
+
+<style>
+  .why-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-bottom: clamp(var(--space-10), 5vw, var(--space-16));
+  }
+
+  .why-jump a {
+    color: var(--color-primary);
+  }
+
+  /* Label in a narrow left column, argument on the right. */
+  .why-reason {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-divider);
+    scroll-margin-top: var(--space-24);
+  }
+
+  .why-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-primary);
+    margin: var(--space-2) 0 0 0;
+  }
+
+  .why-main {
+    max-width: 64ch;
+  }
+
+  .why-p {
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .why-facts {
+    list-style: none;
+    margin: 0 0 var(--space-5) 0;
+    padding: 0;
+  }
+
+  .why-facts li {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    padding: var(--space-2) 0;
+    border-top: 1px dashed var(--color-divider);
+  }
+
+  .why-mv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-8);
+    margin: var(--space-6) 0 var(--space-10) 0;
+  }
+
+  .why-mv dt {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .why-mv dd {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .why-values-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-3) 0;
+  }
+
+  .why-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .why-path {
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .why-cta {
+    margin-top: var(--space-10);
+  }
+
+  @media (max-width: 640px) {
+    .why-reason,
+    .why-path {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>

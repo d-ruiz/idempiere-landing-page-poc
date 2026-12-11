@@ -1,0 +1,132 @@
+---
+import Page from '../../layouts/Page.astro';
+import { MM_DOCS } from '../../data/contribute';
+import { STABLE } from '../../data/releases';
+
+// Source: the old idempiere.org /documentation page (wp-export, 2026-12-11).
+// Dropped on migration: the GlobalQSS SchemaSpy diagrams (404) and the
+// "Legacy Redhuan forums" link (pointed at the bare web.archive.org homepage).
+//
+// The Javadoc path follows the release number (javadoc13, ...). Check it
+// still resolves when STABLE in releases.ts moves to a new version.
+const stableNum = STABLE.version.replace(/^v/, '');
+
+interface Resource {
+  label: string;
+  href: string;
+  desc?: string;
+}
+
+const GROUPS: { id: string; title: string; intro?: string; items: Resource[] }[] = [
+  {
+    id: 'wiki',
+    title: 'Wiki',
+    intro: 'Years of community knowledge: how-tos, configuration notes and plugin pages.',
+    items: [
+      { label: 'English wiki', href: 'https://wiki.idempiere.org/en/Main_Page' },
+      { label: 'All languages', href: 'https://wiki.idempiere.org/wiki/Main_Page', desc: 'Entry point for every language the wiki supports.' },
+    ],
+  },
+  {
+    id: 'javadoc',
+    title: 'Javadoc',
+    items: [
+      { label: `Version ${stableNum}`, href: `https://jenkins-artifacts.idempiere.org/javadoc${stableNum}/`, desc: 'The current stable release.' },
+      { label: 'Development', href: 'https://jenkins-artifacts.idempiere.org/javadocdev/', desc: 'The master branch.' },
+    ],
+  },
+  {
+    id: 'books',
+    title: 'Books',
+    intro: 'Written for iDempiere’s predecessors, so not everything applies. The family shares enough that they still help with the learning curve.',
+    items: [
+      { label: 'ADempiere 3.4 ERP Solutions', href: 'https://www.amazon.com/dp/B005UNYDL4' },
+      { label: 'ADempiere 3.6 Cookbook', href: 'https://www.amazon.com/dp/1849513384' },
+      { label: 'Compiere 3', href: 'https://www.amazon.com/dp/B00LKDBNZM' },
+    ],
+  },
+  {
+    id: 'legacy',
+    title: 'Legacy resources',
+    intro: 'From the Compiere and ADempiere projects iDempiere grew out of. Useful for history and for older code.',
+    items: [
+      { label: 'Compiere documentation (archived)', href: 'https://web.archive.org/web/20190311204021/http://wiki.compiere.com/display/docs/Documentation+Home' },
+      { label: 'ADempiere wiki', href: 'http://www.adempiere.com/ADempiere_ERP' },
+      { label: 'ADempiere forums', href: 'https://sourceforge.net/p/adempiere/discussion/' },
+      { label: 'ADempiere tickets', href: 'https://sourceforge.net/p/adempiere/_list/tickets' },
+      { label: 'Compiere forums', href: 'https://sourceforge.net/p/compiere/discussion/' },
+      { label: 'Compiere tickets', href: 'https://sourceforge.net/p/compiere/_list/tickets' },
+      { label: 'GlobalQSS iDempiere wiki', href: 'http://www.globalqss.com/wiki/index.php/IDempiere' },
+    ],
+  },
+];
+---
+
+<Page
+  title="Documentation | iDempiere"
+  description="iDempiere documentation: the official docs, the community wiki, Javadoc for the stable and development versions, books, and legacy Compiere and ADempiere resources."
+  eyebrow="Support"
+  heading="Documentation"
+  lede="Start with the official documentation. The wiki, the Javadoc and the legacy resources below fill in the rest."
+>
+  <section class="pg-section dc-main" aria-labelledby="dc-docs-heading">
+    <h2 id="dc-docs-heading" class="pg-h2">Official documentation</h2>
+    <p class="pg-intro">
+      Installation, functional guides and development, written
+      and maintained by the community.
+    </p>
+    <a class="btn btn-primary" href="https://docs.idempiere.org/" target="_blank" rel="noopener noreferrer">Open docs.idempiere.org &rarr;</a>
+  </section>
+
+  {GROUPS.map((g) => (
+    <section class="pg-section" id={g.id} aria-labelledby={`${g.id}-heading`}>
+      <h2 id={`${g.id}-heading`} class="pg-h2">{g.title}</h2>
+      {g.intro && <p class="pg-intro">{g.intro}</p>}
+      <ul class="dc-list" role="list">
+        {g.items.map((r) => (
+          <li>
+            <a href={r.href} target="_blank" rel="noopener noreferrer">{r.label}&nbsp;&rarr;</a>
+            {r.desc && <span class="dc-desc">{r.desc}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="pg-section" aria-labelledby="dc-help-heading">
+    <h2 id="dc-help-heading" class="pg-h2">Help improve the docs</h2>
+    <p class="pg-intro">
+      Found something out of date, or a gap? The documentation team works in
+      the open on Mattermost, and no code is required.
+    </p>
+    <a class="pg-link" href={MM_DOCS} target="_blank" rel="noopener noreferrer">Documentation channel &rarr;</a>
+  </section>
+</Page>
+
+<style>
+  .dc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 48rem;
+  }
+
+  .dc-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .dc-list a {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .dc-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

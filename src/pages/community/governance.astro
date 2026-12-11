@@ -1,0 +1,248 @@
+---
+import Page from '../../layouts/Page.astro';
+import { MM_MARKETING } from '../../data/contribute';
+
+// Source: governance facts provided by the project (2026-12-11), and the
+// pull request process in docs.idempiere.org (linked below). Headcounts are
+// deliberately left out: they change, and the member lists live on
+// /community/contributors.
+
+const DOCS_PR = 'https://docs.idempiere.org/docs/basic-development/testing/manual-testing#when-you-open-a-pull-request';
+const DOCS_REVIEW = 'https://docs.idempiere.org/docs/basic-development/contributing-to-core/contributing-to-idempiere#review-pull-requests';
+// Weekly meeting: Fridays 13:00 German time, held in the marketing channel.
+// Shown in UTC, so the UTC hour shifts with European daylight saving time.
+const MARKETING_MINUTES = 'https://wiki.idempiere.org/en/Category:Marketing_Committee_Meetings';
+
+const CHANGE_STEPS = [
+  {
+    title: 'Open a pull request',
+    desc: 'Describe what you tested. The pull request template asks for the scenario from the ticket and the related scenarios your change could affect. For a UI change, write the steps: window, record, action, expected result.',
+  },
+  {
+    title: 'Get it reviewed',
+    desc: 'Anyone can review. Reviewers merge the change into a temporary branch, apply its migration scripts, test beyond the happy path, and report honestly what they tested. They look at correctness, collateral impact, tests, and how clear the change is.',
+  },
+  {
+    title: 'A core team member merges it',
+    desc: 'When the change has passed review and testing, a member of the core team merges it.',
+  },
+  {
+    title: 'Before a release, only fixes',
+    desc: 'Each release goes through a stabilization phase where only bug fixes are merged, and the community runs Testing Days against the release candidate.',
+  },
+];
+
+const MARKETING_AREAS = [
+  {
+    title: 'Communication and content',
+    desc: 'Blog posts, release announcements, social media and regular formats like the iDempiere Gotcha posts. Turning technical changes into language implementors, partners and end users can follow.',
+  },
+  {
+    title: 'Community building',
+    desc: 'Encouraging and recognizing contributions, running open calls for proposals, and inviting trusted people into areas like security triage.',
+  },
+  {
+    title: 'Public presence',
+    desc: 'This website, the visibility of the documentation, conferences and talks.',
+  },
+  {
+    title: 'Brand protection',
+    desc: 'Making sure the iDempiere name and trademark are used correctly.',
+  },
+];
+---
+
+<Page
+  title="Governance | iDempiere"
+  description="How iDempiere is governed: the project leaders, the core team that reviews and merges code, the marketing team, and how donations are spent."
+  eyebrow="Community"
+  heading="Governance"
+  lede="No company owns iDempiere. It is run by its community, with clear roles: who leads, who reviews and merges code, who speaks for the project, and who approves spending."
+>
+  <nav class="gv-jump" aria-label="On this page">
+    <a href="#leaders">Project leaders</a>
+    <a href="#core-team">Core team</a>
+    <a href="#changes">How code gets in</a>
+    <a href="#marketing">Marketing team</a>
+    <a href="#finances">Finances</a>
+  </nav>
+
+  <section class="pg-section gv-section" id="leaders" aria-labelledby="leaders-heading">
+    <h2 id="leaders-heading" class="pg-h2">Project leaders</h2>
+    <p class="gv-p">
+      The project's two founders, Carlos Ruiz and Heng Sin Low, lead
+      iDempiere. They can veto any decision that goes against the
+      project's values and policies.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href="/community/contributors#ct-founders-heading">About the founders &rarr;</a></li>
+      <li><a class="pg-link" href="/about/why-idempiere#why-stands-heading">The project's values &rarr;</a></li>
+    </ul>
+  </section>
+
+  <section class="pg-section gv-section" id="core-team" aria-labelledby="core-team-heading">
+    <h2 id="core-team-heading" class="pg-h2">Core team</h2>
+    <p class="gv-p">
+      The core team reviews and approves changes to the code, and merges
+      them.
+    </p>
+    <p class="gv-p">
+      Membership is earned. Developers who show good practices, write good
+      code, are good citizens of the community, and keep it up over time are
+      invited to join.
+    </p>
+    <a class="pg-link" href="/community/contributors#ct-core-heading">Meet the core team &rarr;</a>
+  </section>
+
+  <section class="pg-section gv-section" id="changes" aria-labelledby="changes-heading">
+    <h2 id="changes-heading" class="pg-h2">How code gets in</h2>
+    <ol class="gv-steps" role="list">
+      {CHANGE_STEPS.map((s, i) => (
+        <li class="gv-step">
+          <span class="gv-num" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h3 class="pg-item-title">{s.title}</h3>
+            <p class="pg-item-desc">{s.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={DOCS_PR} target="_blank" rel="noopener noreferrer">Opening a pull request &rarr;</a></li>
+      <li><a class="pg-link" href={DOCS_REVIEW} target="_blank" rel="noopener noreferrer">Reviewing pull requests &rarr;</a></li>
+    </ul>
+  </section>
+
+  <section class="pg-section gv-section" id="marketing" aria-labelledby="marketing-heading">
+    <h2 id="marketing-heading" class="pg-h2">Marketing team</h2>
+    <p class="gv-p">
+      Developers build iDempiere. The marketing team, a volunteer group, makes
+      sure people find it, understand it and want to take part, and keeps the
+      community connected. Its message follows the project's mission: open
+      source, code quality and a respectful, collaborative community, without
+      hype.
+    </p>
+    <ul class="pg-list" role="list">
+      {MARKETING_AREAS.map((a) => (
+        <li class="pg-item gv-area">
+          <h3 class="pg-item-title">{a.title}</h3>
+          <p class="pg-item-desc">{a.desc}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="gv-p gv-join">
+      <strong>Joining is open.</strong> The team meets every Friday at 12:00
+      UTC (11:00 UTC while Europe is on summer time) in the marketing channel
+      on Mattermost. Anyone can attend. Attend regularly, and you can become
+      part of the team.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={MM_MARKETING} target="_blank" rel="noopener noreferrer">Join the meeting on Mattermost &rarr;</a></li>
+      <li><a class="pg-link" href={MARKETING_MINUTES} target="_blank" rel="noopener noreferrer">Past meeting minutes &rarr;</a></li>
+    </ul>
+  </section>
+
+  <section class="pg-section gv-section" id="finances" aria-labelledby="finances-heading">
+    <h2 id="finances-heading" class="pg-h2">Finances</h2>
+    <p class="gv-p">
+      Donations are managed by a financial team of three: Heng Sin Low, Carlos
+      Ruiz and Thomas Bayen.
+    </p>
+    <dl class="gv-rules">
+      <div>
+        <dt>Any expense</dt>
+        <dd>needs approval from at least two of the three.</dd>
+      </div>
+      <div>
+        <dt>Over USD 500</dt>
+        <dd>needs approval from all three.</dd>
+      </div>
+    </dl>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href="/donate/financial-reports">Financial reports &rarr;</a></li>
+      <li><a class="pg-link" href="/donate">Donate &rarr;</a></li>
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .gv-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-bottom: clamp(var(--space-10), 5vw, var(--space-16));
+  }
+
+  .gv-jump a {
+    color: var(--color-primary);
+  }
+
+  .gv-section {
+    scroll-margin-top: var(--space-24);
+  }
+
+  .gv-p {
+    max-width: 64ch;
+    font-size: var(--text-base);
+    line-height: 1.65;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .gv-p strong {
+    color: var(--color-text);
+  }
+
+  .gv-join {
+    margin-top: var(--space-6);
+  }
+
+  .gv-steps {
+    list-style: none;
+    margin: var(--space-4) 0 var(--space-6) 0;
+    padding: 0;
+  }
+
+  .gv-step {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .gv-num {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-primary);
+  }
+
+  .gv-step .pg-item-desc,
+  .gv-area .pg-item-desc {
+    margin: 0;
+  }
+
+  .gv-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-12);
+    margin: var(--space-2) 0 var(--space-6) 0;
+  }
+
+  .gv-rules dt {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .gv-rules dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

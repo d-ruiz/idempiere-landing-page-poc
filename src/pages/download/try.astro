@@ -1,0 +1,134 @@
+---
+import Page from '../../layouts/Page.astro';
+import { STABLE } from '../../data/releases';
+
+// Source: the old idempiere.org /test-sites page (wp-export, 2026-12-11).
+// Version labels follow STABLE in releases.ts: the dev servers run master,
+// which is always the next version.
+const next = `v${Number(STABLE.version.replace(/^v/, '')) + 1}`;
+const VULN_GUIDE = 'https://docs.idempiere.org/docs/basic-development/contributing-to-core/how-to-report-a-vulnerability';
+
+const SERVERS = [
+  {
+    name: `${STABLE.version} ${STABLE.name}`,
+    tag: 'Latest stable',
+    href: 'https://demo.globalqss.com/webui/',
+    desc: 'The current stable release, with the Colombian localization and the REST API installed.',
+    stack: 'release branch · OpenJDK 17 · PostgreSQL 18 · Ubuntu 22.04 · deployed continuously',
+  },
+  {
+    name: `${next} development build`,
+    tag: 'Next version',
+    href: 'https://test.idempiere.org/webui/',
+    desc: 'The master branch, with features that are not in the stable release yet but will be in the next one. Includes the REST API.',
+    stack: 'master · OpenJDK 17 · PostgreSQL 18 · Ubuntu 22.04 · deployed continuously',
+  },
+  {
+    name: `${next} development build on Oracle`,
+    tag: 'Next version',
+    href: 'https://test-oracle.idempiere.org/webui/',
+    desc: 'The master branch running on an Oracle database.',
+    stack: 'master · Oracle JDK 17 · Oracle 18c XE · Debian 9 · deployed daily',
+  },
+];
+---
+
+<Page
+  title="Try iDempiere | Demo servers"
+  description="Try iDempiere in your browser on public demo servers: the latest stable release and the development build, on PostgreSQL and Oracle. Nothing to install."
+  eyebrow="Get iDempiere"
+  heading="Try iDempiere"
+  lede="See how iDempiere works without installing anything. These public servers run the latest versions and are redeployed automatically, so you always see current code."
+>
+  <section class="pg-section" aria-labelledby="try-servers-heading">
+    <h2 id="try-servers-heading" class="pg-h2">Demo servers</h2>
+    <ul class="pg-list" role="list">
+      {SERVERS.map((s) => (
+        <li class="pg-item try-server">
+          <div>
+            <p class="try-tag">{s.tag}</p>
+            <h3 class="pg-item-title">{s.name}</h3>
+            <p class="pg-item-desc">{s.desc}</p>
+            <p class="try-stack">{s.stack}</p>
+          </div>
+          <a class="btn btn-primary try-btn" href={s.href} target="_blank" rel="noopener noreferrer">
+            Open demo<span class="try-sr"> of {s.name}</span> &rarr;
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pg-section try-note" aria-labelledby="try-security-heading">
+    <h2 id="try-security-heading" class="pg-h2">About security on the demo servers</h2>
+    <p class="pg-intro">
+      These servers are deliberately not locked down. They are isolated and
+      hold no sensitive data. Do not enter anything real.
+    </p>
+    <p class="pg-intro">
+      An advanced role in iDempiere is close to having the operating system
+      account it runs under, on any installation. That is why it should never
+      run as root, and why access through an advanced role on a demo server
+      is expected, not a security hole. A hole is something harmful you can do
+      without a user, or with the <em>GardenWorld Admin Not Advanced</em> role.
+    </p>
+    <p class="pg-intro">
+      If you probe them, please do it gently, and report what you find.
+    </p>
+    <a class="pg-link" href={VULN_GUIDE} target="_blank" rel="noopener noreferrer">How to report a vulnerability &rarr;</a>
+  </section>
+
+  <section class="pg-section" aria-labelledby="try-next-heading">
+    <h2 id="try-next-heading" class="pg-h2">Ready to run your own?</h2>
+    <p class="pg-intro">Install it on your own server. It is free, with no registration.</p>
+    <a class="btn btn-primary" href="/download">Get iDempiere &rarr;</a>
+  </section>
+</Page>
+
+<style>
+  .try-server {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .try-tag {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-primary);
+    margin: 0 0 var(--space-1) 0;
+  }
+
+  .try-stack {
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    margin: 0;
+  }
+
+  .try-btn {
+    flex: none;
+  }
+
+  .try-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .try-note {
+    max-width: 68ch;
+  }
+
+  @media (max-width: 640px) {
+    .try-server {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

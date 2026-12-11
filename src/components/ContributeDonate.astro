@@ -1,46 +1,6 @@
 ---
 import { FUNDS } from '../data/donate';
-
-interface ContributionPath {
-  title: string;
-  desc: string;
-  ctaLabel: string;
-  href: string;
-}
-
-const PATHS: ContributionPath[] = [
-  {
-    title: 'Code and plugins',
-    desc: 'Fix bugs, build plugins, or ship new features in Java. All experience levels are welcome, from a first pull request to a shipped plugin.',
-    ctaLabel: 'Browse open issues',
-    href: 'https://idempiere.atlassian.net/secure/Dashboard.jspa?selectPageId=10000',
-  },
-  {
-    title: 'Documentation',
-    desc: 'Keep the wiki and developer docs accurate for the next person who needs them. No code required.',
-    ctaLabel: 'Join the docs channel',
-    href: 'https://mattermost.idempiere.org/idempiere/channels/documentation',
-  },
-  {
-    title: 'Testing and bug triage',
-    desc: 'Try new features before release, confirm bugs, and help maintainers reproduce issues faster.',
-    ctaLabel: 'Read the bug reporting guide',
-    href: 'https://wiki.idempiere.org/en/Bug_Reporting_Guidelines',
-  },
-  {
-    title: 'Community support',
-    desc: 'Answer a question in the forum or chat. It is one of the easiest ways to start contributing today.',
-    ctaLabel: 'Visit the support forum',
-    href: 'https://groups.google.com/g/idempiere',
-  },
-  {
-    title: 'Translation, design, and events',
-    desc: 'Translate the interface into your language, improve the UI, or organize a local meetup.',
-    ctaLabel: 'See all the ways to help',
-    href: 'https://idempiere.org/makeidempiere/',
-  },
-];
-
+import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
 ---
 
 <section class="cd" aria-labelledby="cd-heading">
@@ -64,7 +24,12 @@ const PATHS: ContributionPath[] = [
             <li class="cd-item">
               <h4 class="cd-item-title">{p.title}</h4>
               <p class="cd-item-desc">{p.desc}</p>
-              <a href={p.href} class="cd-item-link" target="_blank" rel="noopener noreferrer">
+              <a
+                href={p.href}
+                class="cd-item-link"
+                target={p.href.startsWith('http') ? '_blank' : undefined}
+                rel={p.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
                 {p.ctaLabel} &rarr;
               </a>
             </li>

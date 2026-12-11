@@ -1,0 +1,129 @@
+---
+import Page from '../../layouts/Page.astro';
+import {
+  CODE_OF_CONDUCT_MD,
+  HISTORY_LINKS,
+  OTHER_CHANNELS,
+  SUPPORT_CHANNELS,
+  SUPPORT_GUIDE,
+  type Channel,
+} from '../../data/community';
+import { socialLinks } from '../../data/navLinks';
+
+// Merges the old /social and /forums pages. Social networks reuse the footer's
+// socialLinks (GitHub, Mattermost and Google Groups are covered above, so only
+// the social networks proper are listed here).
+const SOCIAL = socialLinks.filter((l) => ['youtube', 'linkedin', 'facebook'].includes(l.icon));
+
+const groups: { id: string; title: string; intro?: string; items: Channel[] }[] = [
+  {
+    id: 'support',
+    title: 'Ask for help',
+    intro: 'Pick chat for quick questions and the forum for anything that needs a considered answer.',
+    items: SUPPORT_CHANNELS,
+  },
+  { id: 'other', title: 'Other forums and channels', items: OTHER_CHANNELS },
+  { id: 'history', title: 'History', items: HISTORY_LINKS },
+];
+---
+
+<Page
+  title="Chat and forums | iDempiere"
+  description="Where the iDempiere community talks: Mattermost chat, support forums in English, Spanish and German, and the project's social networks."
+  eyebrow="Community"
+  heading="Chat and forums"
+  lede="Where the community talks, asks for help and helps others. Everyone is welcome, whether you are asking a question or answering one."
+>
+  <aside class="ch-first" aria-labelledby="ch-first-heading">
+    <h2 id="ch-first-heading" class="ch-first-title">Before you post</h2>
+    <p>
+      Read the guide to asking for support and the code of conduct. Both
+      apply whether you ask or answer, and they keep the channels friendly
+      for everyone.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={SUPPORT_GUIDE} target="_blank" rel="noopener noreferrer">Asking for support &rarr;</a></li>
+      <li><a class="pg-link" href={CODE_OF_CONDUCT_MD} target="_blank" rel="noopener noreferrer">Code of conduct &rarr;</a></li>
+    </ul>
+  </aside>
+
+  {groups.map((g) => (
+    <section class="pg-section" id={g.id} aria-labelledby={`${g.id}-heading`}>
+      <h2 id={`${g.id}-heading`} class="pg-h2">{g.title}</h2>
+      {g.intro && <p class="pg-intro">{g.intro}</p>}
+      <ul class="pg-list" role="list">
+        {g.items.map((c) => (
+          <li class="pg-item ch-item">
+            <h3 class="pg-item-title">
+              <a href={c.href} target="_blank" rel="noopener noreferrer">{c.name}&nbsp;&rarr;</a>
+            </h3>
+            <p class="pg-item-desc">{c.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="pg-section" aria-labelledby="ch-social-heading">
+    <h2 id="ch-social-heading" class="pg-h2">Follow the project</h2>
+    <ul class="pg-links" role="list">
+      {SOCIAL.map((l) => (
+        <li><a class="pg-link" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} &rarr;</a></li>
+      ))}
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .ch-first {
+    max-width: 62ch;
+    padding: var(--space-6);
+    margin-bottom: clamp(var(--space-12), 6vw, var(--space-20));
+    background: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg);
+  }
+
+  .ch-first-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .ch-first p {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .ch-item {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: baseline;
+  }
+
+  .ch-item .pg-item-desc {
+    margin: 0;
+  }
+
+  .ch-item a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .ch-item a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .ch-item {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

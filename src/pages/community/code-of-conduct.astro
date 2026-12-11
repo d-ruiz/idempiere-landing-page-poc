@@ -1,0 +1,46 @@
+---
+import { getEntry, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Prose from '../../components/Prose.astro';
+import { SUPPORT_GUIDE } from '../../data/community';
+
+// The text is the repo's CODE_OF_CONDUCT.md, rendered as-is (see repoDocs in
+// src/content.config.ts). Do not edit it here: change it in the repo.
+const doc = await getEntry('repoDocs', 'code-of-conduct');
+if (!doc) throw new Error('repoDocs: code-of-conduct missing');
+const { Content } = await render(doc);
+---
+
+<Page
+  title="Code of Conduct | iDempiere"
+  description="The iDempiere code of conduct: how we treat each other in the forums, chat, repositories and at events, and what happens when someone doesn't."
+  eyebrow="Community"
+  heading="Code of Conduct"
+  lede="iDempiere aims to be friendly, safe and welcoming for everyone. This is what we expect from everyone who takes part, in every project space."
+>
+  <Prose>
+    <Content />
+  </Prose>
+
+  <p class="coc-source">
+    This is the code of conduct from the iDempiere repository.{' '}
+    <a href={doc.data.view} target="_blank" rel="noopener noreferrer">View it on GitHub</a>.
+    Before asking for help, also read the{' '}
+    <a href={SUPPORT_GUIDE} target="_blank" rel="noopener noreferrer">guide to asking for support</a>.
+  </p>
+</Page>
+
+<style>
+  .coc-source {
+    max-width: 72ch;
+    margin: var(--space-12) 0 0 0;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-divider);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .coc-source a {
+    color: var(--color-primary);
+  }
+</style>

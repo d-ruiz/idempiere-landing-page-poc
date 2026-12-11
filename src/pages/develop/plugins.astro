@@ -1,0 +1,145 @@
+---
+import Page from '../../layouts/Page.astro';
+import { DOCS_AVAILABLE_PLUGINS, DOCS_PLUGIN_DEV, FORUM, PLUGIN_GUIDELINES } from '../../data/contribute';
+
+// Source: the old idempiere.org /plugins page (wp-export, 2026-12-11).
+const WIKI_PLUGINS = 'https://wiki.idempiere.org/en/Category:Available_Plugins';
+const PLUGIN_TUTORIALS = 'https://wiki.idempiere.org/en/Category:Plug-In_Development';
+const JOIN_EFFORTS = 'https://wiki.idempiere.org/en/Lets_join_efforts';
+
+// Examples named on the source page.
+const EXAMPLES = [
+  'Material requirements planning (MRP)',
+  'Theory of constraints buffer management',
+  'Kanban boards for document processing',
+  'Online maps',
+  'Mobile point of sale',
+  'Payroll',
+  'Country localizations',
+  'Themes and visual styles',
+];
+
+const STEPS = [
+  {
+    title: 'Read the plugin guidelines',
+    desc: 'Start with the guidelines the community follows for shared plugins.',
+    link: { label: 'Plugin guidelines', href: PLUGIN_GUIDELINES },
+  },
+  {
+    title: 'Describe it on the wiki',
+    desc: 'Create a wiki page that explains what your plugin does and how to install it.',
+  },
+  {
+    title: 'Add it to the directory',
+    desc: 'List the page in the plugin directory so others can find it.',
+    link: { label: 'Plugin directory', href: WIKI_PLUGINS },
+  },
+];
+---
+
+<Page
+  title="Plugins | iDempiere"
+  description="Extend iDempiere with more than 100 community plugins, from MRP and payroll to localizations and themes. Find a plugin, publish your own, or build one."
+  eyebrow="Develop"
+  heading="Plugins"
+  lede="More than 100 plugins extend iDempiere, each adding functionality without touching the core or the other plugins. They are built by teams and individuals in the community and shared for everyone’s benefit."
+>
+  <section class="pg-section" aria-labelledby="pl-find-heading">
+    <h2 id="pl-find-heading" class="pg-h2">Find a plugin</h2>
+    <p class="pg-intro">
+      Plugins cover industries from manufacturing and distribution to services
+      and retail. A few examples:
+    </p>
+    <ul class="pl-examples" role="list">
+      {EXAMPLES.map((e) => <li>{e}</li>)}
+    </ul>
+    <p class="pg-intro">
+      Tried one? Tell the community how it went in the forum. Reviews help the
+      authors improve it and help the next person choose.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={DOCS_AVAILABLE_PLUGINS} target="_blank" rel="noopener noreferrer">Available plugins in the docs &rarr;</a></li>
+      <li><a class="pg-link" href={WIKI_PLUGINS} target="_blank" rel="noopener noreferrer">Plugin directory on the wiki &rarr;</a></li>
+      <li><a class="pg-link" href={FORUM} target="_blank" rel="noopener noreferrer">Review a plugin in the forum &rarr;</a></li>
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="pl-share-heading">
+    <h2 id="pl-share-heading" class="pg-h2">Share your plugin</h2>
+    <p class="pg-intro">Built something useful? Publish it and build your reputation in the community, in three steps.</p>
+    <ol class="pl-steps" role="list">
+      {STEPS.map((s, i) => (
+        <li class="pg-item pl-step">
+          <span class="pl-num" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h3 class="pg-item-title">{s.title}</h3>
+            <p class="pg-item-desc">{s.desc}</p>
+            {s.link && (
+              <a class="pg-link" href={s.link.href} target="_blank" rel="noopener noreferrer">{s.link.label} &rarr;</a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="pg-section" aria-labelledby="pl-build-heading">
+    <h2 id="pl-build-heading" class="pg-h2">Build a plugin</h2>
+    <p class="pg-intro">
+      Start with the plugin development docs and the tutorials on the wiki. If
+      you are new to iDempiere development, the developer guide sets up your
+      environment first.
+    </p>
+    <ul class="pg-links" role="list">
+      <li><a class="pg-link" href={DOCS_PLUGIN_DEV} target="_blank" rel="noopener noreferrer">Plugin development docs &rarr;</a></li>
+      <li><a class="pg-link" href={PLUGIN_TUTORIALS} target="_blank" rel="noopener noreferrer">Tutorials on the wiki &rarr;</a></li>
+      <li><a class="pg-link" href="/develop/guide">Developer guide &rarr;</a></li>
+    </ul>
+  </section>
+
+  <section class="pg-section" aria-labelledby="pl-join-heading">
+    <h2 id="pl-join-heading" class="pg-h2">Join efforts</h2>
+    <p class="pg-intro">
+      Have an idea for a plugin but not sure how to start, or want to build it
+      with others? Add it to the “Let’s join efforts” page on the wiki and
+      work on it with community members around the world.
+    </p>
+    <a class="pg-link" href={JOIN_EFFORTS} target="_blank" rel="noopener noreferrer">Let’s join efforts &rarr;</a>
+  </section>
+</Page>
+
+<style>
+  .pl-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    list-style: none;
+    margin: 0 0 var(--space-6) 0;
+    padding: 0;
+    max-width: 64rem;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .pl-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pl-step {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .pl-num {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-primary);
+  }
+</style>

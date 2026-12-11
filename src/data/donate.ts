@@ -47,5 +47,32 @@ export const ONE_TIME_DONATION: DonationOption = {
   recurring: false,
 };
 
-export const FINANCIAL_REPORTS_URL = 'https://www.idempiere.org/financial-reports/';
-export const SPONSORS_URL = 'https://www.idempiere.org/sponsors/';
+export const FINANCIAL_REPORTS_URL = '/donate/financial-reports';
+export const SPONSORS_URL = '/donate/sponsors';
+
+export interface FinancialReport {
+  /** Period the report closes, as the old site labelled it. */
+  label: string;
+  /** Served from public/, at the same path as on the old WordPress site. */
+  href: string;
+}
+
+// Source: idempiere.org/financial-reports (wp-export, 2026-12-11). Newest first.
+// To add one: put the PDF under public/wp-content/uploads/YYYY/MM/ and list it here.
+const report = (label: string, path: string): FinancialReport => ({
+  label,
+  href: `/wp-content/uploads/${path}`,
+});
+
+export const FINANCIAL_REPORTS: FinancialReport[] = [
+  report('June 2026', '2026/07/Public_Report_Jun_2026.pdf'),
+  report('March 2026', '2026/04/Public_Report_Mar_2026.pdf'),
+  report('December 2025', '2026/04/Public_Report_Dec_2025.pdf'),
+  report('September 2025', '2025/10/Public_Report_Sep_2025.pdf'),
+  report('June 2025', '2025/08/Public_Report_Jun_2025.pdf.pdf'),
+  report('March 2025', '2025/04/Public_Report_Mar_2025.pdf'),
+  report('December 2024', '2025/01/Public_Report_Dec_2024.pdf'),
+  report('September 2024', '2024/10/Public_Report_Oct_04_2024-1.pdf'),
+  report('June 2024', '2024/07/Public_Report_Jul_12_2024.pdf'),
+  report('February 2024', '2024/03/Public_Report_Feb_29_2024.pdf'),
+];
