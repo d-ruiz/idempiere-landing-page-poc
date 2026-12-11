@@ -1,5 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import { STORIES } from '../data/showcase';
+import VideoFacade from './VideoFacade.astro';
+
+// Only the stories with a video or photo. The rest (Triniti, the platform
+// live ticker) are on /about/showcase.
+const [lead, ...rest] = STORIES.filter((s) => s.homepage);
 ---
 
 <section class="showcase" aria-labelledby="showcase-heading">
@@ -13,22 +19,58 @@ import { STORIES } from '../data/showcase';
       day.
     </p>
 
+    <!-- Twenty years in production is the strongest evidence here, so it
+         leads, with the customer's own video. -->
+    <article class="showcase-lead">
+      {lead.media?.kind === 'video' && (
+        <div class="showcase-lead-media">
+          <VideoFacade
+            youtubeId={lead.media.youtubeId}
+            title={lead.media.title}
+            poster={lead.media.poster}
+            label={`Watch: ${lead.title} on iDempiere`}
+            sizes="(max-width: 900px) 100vw, 640px"
+          />
+        </div>
+      )}
+      <div class="showcase-lead-text">
+        <p class="showcase-meta">
+          <span class="badge badge-neutral">{lead.label}</span>
+          {lead.country && <span class="showcase-country">{lead.country}</span>}
+        </p>
+        <h3 class="showcase-title">{lead.title}</h3>
+        {lead.quote && <p class="showcase-lead-quote">&ldquo;{lead.quote}&rdquo;</p>}
+        <p class="showcase-summary">{lead.summary}</p>
+        <p class="showcase-outcome">{lead.outcome}</p>
+      </div>
+    </article>
+
     <ul class="showcase-grid" role="list">
-      {STORIES.map((s, i) => (
-        <li class:list={['showcase-card', { 'showcase-card-lead': i === 0 }]}>
-          <div class="showcase-card-head">
-            <span class="showcase-monogram" aria-hidden="true">{s.monogram}</span>
-            <span class="showcase-label">{s.label}</span>
+      {rest.map((s) => (
+        <li class="showcase-card">
+          {s.media?.kind === 'image' && (
+            <div class="showcase-card-media">
+              <Image
+                src={s.media.src}
+                alt=""
+                widths={[480, 720]}
+                sizes="(max-width: 900px) 100vw, 560px"
+                loading="lazy"
+                class="showcase-card-img"
+              />
+            </div>
+          )}
+
+          <div class="showcase-card-body">
+            <p class="showcase-meta">
+              <span class="badge badge-neutral">{s.label}</span>
+              {s.country && <span class="showcase-country">{s.country}</span>}
+            </p>
+            <h3 class="showcase-title">{s.title}</h3>
+            <p class="showcase-summary">{s.summary}</p>
+            <p class="showcase-outcome">{s.outcome}</p>
+            {s.quote && <p class="showcase-quote">&ldquo;{s.quote}&rdquo;</p>}
           </div>
-
-          <h3 class="showcase-title">{s.title}</h3>
-          {s.country && <span class="showcase-country">{s.country}</span>}
-
-          <p class="showcase-summary">{s.summary}</p>
-
-          <p class="showcase-outcome">{s.outcome}</p>
-
-          {s.quote && <p class="showcase-quote">&ldquo;{s.quote}&rdquo;</p>}
         </li>
       ))}
     </ul>
@@ -63,88 +105,17 @@ import { STORIES } from '../data/showcase';
     margin: 0 0 var(--space-12) 0;
   }
 
-  /* ─── Story list ──────────────────────────────────────────────────── */
-  /* The lead story is the only boxed one. The rest are entries set in two
-     columns and separated by rules, the same device Core Values and the
-     contribute list use, so the section reads as one story told at length
-     and five told briefly rather than a grid of identical cards. */
-  .showcase-grid {
-    list-style: none;
-    margin: 0 0 var(--space-10) 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: clamp(var(--space-10), 6vw, var(--space-20));
-    /* Natural heights. Stories of different lengths end ragged. */
-    align-items: start;
-  }
-
-  .showcase-card {
+  /* ─── Shared story text ───────────────────────────────────────────── */
+  .showcase-meta {
     display: flex;
-    flex-direction: column;
-    padding: var(--space-8) 0;
-    border-top: 1px solid var(--color-divider);
-  }
-
-  /* Twenty years in production is the strongest evidence here, so it leads at
-     full width on a tinted panel. */
-  .showcase-card-lead {
-    grid-column: 1 / -1;
-    padding: clamp(var(--space-8), 4vw, var(--space-12));
-    margin-bottom: var(--space-6);
-    background: var(--color-surface-2);
-    border: none;
-    border-radius: var(--radius-lg);
-  }
-
-  .showcase-card-lead .showcase-title {
-    font-size: var(--text-xl);
-  }
-
-  .showcase-card-lead .showcase-summary {
-    font-size: var(--text-base);
-    max-width: 62ch;
-  }
-
-  .showcase-card-lead .showcase-outcome {
-    max-width: 62ch;
-  }
-
-  .showcase-card-lead .showcase-quote {
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-style: normal;
-    font-weight: 500;
-    letter-spacing: var(--tracking-tight);
-    line-height: 1.3;
-    color: var(--color-text);
-    max-width: 34ch;
-    margin-top: var(--space-5);
-  }
-
-  .showcase-card-head {
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
+    gap: var(--space-2) var(--space-3);
+    margin: 0 0 var(--space-3) 0;
   }
 
-  .showcase-monogram {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-sm);
-    background: var(--color-primary-highlight);
-    color: var(--color-primary);
-    font-family: var(--font-display);
-    font-weight: 700;
+  .showcase-country {
     font-size: var(--text-xs);
-  }
-
-  .showcase-label {
-    font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-text-muted);
   }
@@ -154,19 +125,9 @@ import { STORIES } from '../data/showcase';
     font-size: var(--text-lg);
     font-weight: 800;
     letter-spacing: -0.02em;
+    line-height: 1.15;
     color: var(--color-text);
-    margin: 0;
-  }
-
-  .showcase-country {
-    display: block;
-    font-size: var(--text-xs);
-    color: var(--color-text-faint);
-    margin: var(--space-1) 0 var(--space-4) 0;
-  }
-
-  .showcase-title + .showcase-summary {
-    margin-top: var(--space-4);
+    margin: 0 0 var(--space-3) 0;
   }
 
   .showcase-summary {
@@ -194,6 +155,69 @@ import { STORIES } from '../data/showcase';
     margin: var(--space-3) 0 0 0;
   }
 
+  /* ─── Lead story ──────────────────────────────────────────────────── */
+  .showcase-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(var(--space-8), 4vw, var(--space-12));
+    align-items: center;
+    padding: clamp(var(--space-5), 3vw, var(--space-8));
+    margin-bottom: var(--space-8);
+    background: var(--color-surface-2);
+    border-radius: var(--radius-lg);
+  }
+
+  .showcase-lead .showcase-title {
+    font-size: var(--text-xl);
+  }
+
+  .showcase-lead-quote {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.3;
+    color: var(--color-text);
+    max-width: 30ch;
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  /* ─── Story cards ─────────────────────────────────────────────────── */
+  .showcase-grid {
+    list-style: none;
+    margin: 0 0 var(--space-10) 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .showcase-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .showcase-card-media {
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--color-divider);
+    overflow: hidden;
+  }
+
+  .showcase-card-media :global(.showcase-card-img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .showcase-card-body {
+    padding: var(--space-6);
+  }
+
   /* ─── Bridge CTA ──────────────────────────────────────────────────── */
   .showcase-cta {
     font-size: var(--text-sm);
@@ -203,6 +227,7 @@ import { STORIES } from '../data/showcase';
 
   /* ─── Responsive ──────────────────────────────────────────────────── */
   @media (max-width: 900px) {
+    .showcase-lead,
     .showcase-grid {
       grid-template-columns: 1fr;
     }

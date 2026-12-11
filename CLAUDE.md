@@ -190,9 +190,12 @@ Also carries the open-source promise, which used to be its own section. The prom
 Do not add a separate "Open Source Promise" section back. Avoid icon-in-colored-circle layout; typography-led cards.
 
 #### 5. Showcase — `Showcase.astro`
-- Real deployment stories, each with monogram, label, summary, outcome, optional quote
-- Must include at least one non-ERP (platform) use case
-- Stories come from `STORIES` in `src/data/showcase.ts`, shared with `/about/showcase`
+- Real deployment stories, each with label, summary, outcome, optional quote and optional `media`
+- Three stories, those marked `homepage` in `STORIES`: Palich leads with its testimonial video, U Palicha and ISO 22000 sit beside each other as photo cards. Stories without a photo (Triniti, the basketball live ticker) are only on `/about/showcase`; the homepage looked worse with them (user decision, 2026-12).
+- Media is real project material only, never stock: the video, photos from the stories' blog posts (copied into `src/assets/showcase`), and for the anonymous platform story the `StoryDiagram.astro` illustration (used on `/about/showcase`).
+- Videos go through `VideoFacade.astro`: a link to youtube.com over a self-hosted poster, swapped for a youtube-nocookie player on click. Never embed a YouTube iframe directly; nothing should load from YouTube before someone presses play.
+- No platform (non-ERP) story here: the platform use is covered by How People Use iDempiere, and the platform story lives on `/about/showcase`
+- Stories come from `STORIES` in `src/data/showcase.ts`, shared with `/about/showcase` (which opens with the same video)
 
 #### 6. Contribute & Donate — `ContributeDonate.astro`
 Merged from the old Get Involved + Support the Project. One heading frames both: contribute time or money.
@@ -334,7 +337,7 @@ The old site was migrated through its public REST API. Scripts, in the order the
 - [ ] Years active and license are never hardcoded — years come from `YEARS_ACTIVE`, the license is GPL v2
 - [ ] "Get iDempiere" is the clearest primary action on every page
 - [ ] Donation section has context, not just a button
-- [ ] Showcase includes at least one non-ERP use case
+- [ ] `/about/showcase` includes at least one non-ERP use case
 - [ ] No placeholder content shipped, and **no invented people or fabricated data** — contributor names, avatars and counts must be real (live API or the committed snapshot), never mock
 - [ ] No claim is restated across sections
 - [x] GitHub data degrades gracefully when the API is rate limited — `getTopContributors` falls back to `contributors.json`, `getRepoStats` to its `FALLBACK` const per field

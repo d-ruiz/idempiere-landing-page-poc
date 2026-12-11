@@ -1,0 +1,73 @@
+---
+// Illustration for the platform story (basketball live ticker): a public React
+// app on a phone, backed by iDempiere over its REST API. Labels come from the
+// story itself. No scores, names or other data: the club stays anonymous, and
+// the drawing shows what was built, not a screenshot of it.
+//
+// Drawn on a 16:10 canvas so it lines up with the photo cards next to it.
+---
+
+<svg
+  viewBox="0 0 400 250"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class="story-diagram"
+  role="img"
+  aria-label="A public React app on a phone, using iDempiere as its backend through the REST API"
+>
+  <rect width="400" height="250" fill="#d0e6f5" />
+
+  <!-- Phone with the ticker app -->
+  <rect x="48" y="28" width="112" height="194" rx="16" fill="#14202e" />
+  <rect x="55" y="40" width="98" height="170" rx="9" fill="#ffffff" />
+  <rect x="97" y="33" width="14" height="3" rx="1.5" fill="#4a6077" />
+
+  <text x="104" y="60" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="8" font-weight="700" letter-spacing="0.6" fill="#1074b4">LIVE</text>
+  <circle cx="84" cy="57" r="3" fill="#b02a2a" />
+
+  <!-- Score block: shapes only, no invented numbers -->
+  <rect x="63" y="68" width="82" height="44" rx="6" fill="#f2f5f9" />
+  <rect x="71" y="78" width="24" height="24" rx="4" fill="#1074b4" />
+  <rect x="113" y="78" width="24" height="24" rx="4" fill="#4a6077" />
+  <rect x="100" y="87" width="8" height="2.5" rx="1" fill="#8da3b8" />
+  <rect x="100" y="92" width="8" height="2.5" rx="1" fill="#8da3b8" />
+
+  <!-- Quarter and clock pills -->
+  <rect x="71" y="118" width="30" height="10" rx="5" fill="#e8edf4" />
+  <rect x="107" y="118" width="30" height="10" rx="5" fill="#e8edf4" />
+
+  <!-- Fixture rows -->
+  <rect x="63" y="138" width="82" height="16" rx="4" fill="#f2f5f9" />
+  <rect x="63" y="158" width="82" height="16" rx="4" fill="#f2f5f9" />
+  <rect x="63" y="178" width="82" height="16" rx="4" fill="#f2f5f9" />
+  <rect x="69" y="144" width="40" height="4" rx="2" fill="#cdd6e2" />
+  <rect x="69" y="164" width="34" height="4" rx="2" fill="#cdd6e2" />
+  <rect x="69" y="184" width="44" height="4" rx="2" fill="#cdd6e2" />
+
+  <text x="104" y="238" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="11" font-weight="700" fill="#14202e">React app</text>
+
+  <!-- Connection -->
+  <line x1="168" y1="125" x2="226" y2="125" stroke="#1074b4" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" />
+  <path d="M224 119 L232 125 L224 131" stroke="#1074b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="199" y="114" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0a4a7a">REST API</text>
+
+  <!-- iDempiere backend -->
+  <rect x="240" y="64" width="124" height="122" rx="10" fill="#1074b4" />
+  <text x="302" y="96" text-anchor="middle" font-family="Cabinet Grotesk, Helvetica Neue, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.3" fill="#ffffff">iDempiere</text>
+  <text x="302" y="112" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="9" fill="rgba(255,255,255,0.75)">as the backend</text>
+
+  <rect x="256" y="124" width="92" height="16" rx="4" fill="rgba(255,255,255,0.16)" />
+  <rect x="256" y="144" width="92" height="16" rx="4" fill="rgba(255,255,255,0.16)" />
+  <rect x="256" y="164" width="92" height="16" rx="4" fill="rgba(255,255,255,0.16)" />
+  <text x="302" y="135" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="9" font-weight="600" fill="#ffffff">Teams</text>
+  <text x="302" y="155" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="9" font-weight="600" fill="#ffffff">Fixtures</text>
+  <text x="302" y="175" text-anchor="middle" font-family="Satoshi, Inter, sans-serif" font-size="9" font-weight="600" fill="#ffffff">Results</text>
+</svg>
+
+<style>
+  .story-diagram {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
