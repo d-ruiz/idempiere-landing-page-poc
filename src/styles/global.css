@@ -24,7 +24,11 @@
   --tracking-display: -0.045em;
   --tracking-heading: -0.03em;
   --tracking-tight:   -0.02em;
-  --tracking-label:    0.08em;
+
+  /* Layout. One container width for every page, so an inner page's h1 lines
+     up with the nav logo above it. Narrow reading measure is set on text in
+     ch, never by shrinking the container. */
+  --container: 1200px;
 
   /* Radii */
   --radius-sm: 6px;
@@ -96,7 +100,6 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.6;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -126,6 +129,26 @@ a:hover {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* ─── Section heading ───────────────────────────────────────────────────────── */
+/* The homepage section h2. Components add only their own margin and measure. */
+.section-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.05;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* Small sentence-case label: the replacement for tracked all-caps eyebrows. */
+.label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 0;
 }
 
 /* ─── Utility Classes ────────────────────────────────────────────────────────── */
@@ -253,10 +276,3 @@ a:hover {
   box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-primary) 18%, transparent);
 }
 
-/* ─── Contrast Check Helper ──────────────────────────────────────────────────── */
-.on-primary {
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse);
-  padding: var(--space-4);
-  border-radius: 8px;
-}

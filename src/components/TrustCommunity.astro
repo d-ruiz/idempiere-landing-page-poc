@@ -49,7 +49,7 @@ const organizations = TRUST_ORGANIZATIONS.map((org) => {
 <section class="tc" aria-labelledby="tc-heading">
   <div class="tc-inner">
 
-    <h2 id="tc-heading" class="tc-h2">Used in production, built <em>in the open</em></h2>
+    <h2 id="tc-heading" class="section-h2 tc-h2">Used in production, built <em>in the open</em></h2>
 
     <div class:list={['tc-grid', { 'tc-grid-single': !hasPeople }]}>
 
@@ -62,7 +62,7 @@ const organizations = TRUST_ORGANIZATIONS.map((org) => {
                 {stat.count === null ? stat.value : (
                   <>
                     <span class="sr-only">{stat.value}</span>
-                    <span aria-hidden="true"><span class="tc-stat-count" style={`--digits:${String(stat.count).length}`}>{stat.count}</span>{stat.suffix}</span>
+                    <span aria-hidden="true"><span class="tc-stat-count">{stat.count}</span>{stat.suffix}</span>
                   </>
                 )}
               </dd>
@@ -152,7 +152,7 @@ const organizations = TRUST_ORGANIZATIONS.map((org) => {
   }
 
   .tc-inner {
-    max-width: 1200px;
+    max-width: var(--container);
     margin: 0 auto;
   }
 
@@ -160,12 +160,6 @@ const organizations = TRUST_ORGANIZATIONS.map((org) => {
   /* No eyebrow and no lede here. The stats are the argument, and any prose
      summarising them would just restate the numbers sitting right below. */
   .tc-h2 {
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    font-weight: 700;
-    letter-spacing: var(--tracking-heading);
-    line-height: 1.05;
-    color: var(--color-text);
     margin: 0 0 var(--space-12) 0;
     max-width: 20ch;
   }
@@ -231,14 +225,13 @@ const organizations = TRUST_ORGANIZATIONS.map((org) => {
   }
 
   /* Holds the digits the count-up animates, so the +/% beside them never moves.
-     Cabinet Grotesk ships no tabular-figure feature, but its digits are already
-     uniform width: the wobble comes from kerning pairs ("11" is 2.8px narrower
-     than "10"). Killing kerning fixes that; reserving --digits worth of width
-     absorbs the 1-to-2 digit jump on the way up from 0. */
+     The script pins its min-width to the final value's measured width before
+     counting. A CSS reservation in ch does not work here: Cabinet Grotesk's
+     digits are proportional ("1" is much narrower than "0"), so 2ch left a
+     visible gap in "15 +". Killing kerning stops the per-frame wobble. */
   .tc-stat-count {
     display: inline-block;
     font-kerning: none;
-    min-width: calc(var(--digits, 1) * 1ch);
   }
 
   .tc-stat-label {
@@ -295,22 +288,14 @@ const organizations = TRUST_ORGANIZATIONS.map((org) => {
     /* Lighter than the .card default of --space-6. 24px of padding around a
        44px-tall logo leaves the plate looking stranded. */
     padding: var(--space-4);
-    transition: border-color 0.15s ease, transform 0.15s ease;
   }
 
-  .tc-org-tile:hover {
-    border-color: var(--color-primary);
-    transform: translateY(-2px);
-  }
-
-  /* These are the logos each organization actually publishes, and they do not
-     agree with each other: Zuellig is pure black on transparent and would
-     disappear on the dark theme, while Trek Global, Quality Systems and
-     Logilite have a white background baked into the file and would show as a
-     white box on it. A constant white plate resolves both without per-logo
-     filters, which would wreck the colored marks (Adaxa, Reka, Logilite).
-     In light mode it sits on the white card and is invisible. It stays white
-     in dark mode by design, so do not switch it to a surface token. */
+  /* These are the logos each organization actually publishes, and some (Trek
+     Global, Quality Systems, Logilite) have a white background baked into the
+     file. A white plate keeps them from showing as a white box if the tile
+     surface ever changes, without per-logo filters that would wreck the
+     colored marks (Adaxa, Reka, Logilite). Keep it white rather than a surface
+     token. */
   .tc-org-plate {
     display: flex;
     align-items: center;
@@ -459,16 +444,6 @@ const organizations = TRUST_ORGANIZATIONS.map((org) => {
     }
   }
 
-  /* ─── Motion ──────────────────────────────────────────────────────── */
-  @media (prefers-reduced-motion: reduce) {
-    .tc-org-tile {
-      transition: none;
-    }
-
-    .tc-org-tile:hover {
-      transform: none;
-    }
-  }
 </style>
 
 <script>
@@ -491,6 +466,9 @@ const organizations = TRUST_ORGANIZATIONS.map((org) => {
       const progress = Math.min((now - start) / DURATION, 1);
       el.textContent = String(Math.round(easeOut(progress) * target));
       if (progress < 1) requestAnimationFrame(frame);
+      // Measured before the web font may have loaded, so release it once the
+      // final value is back in place rather than trust it forever.
+      else el.style.minWidth = '';
     }
 
     requestAnimationFrame(frame);
@@ -523,6 +501,8 @@ const organizations = TRUST_ORGANIZATIONS.map((org) => {
       if (el.getBoundingClientRect().top < window.innerHeight) continue;
 
       targets.set(el, target);
+      // Reserve the final value's real width so the suffix never moves.
+      el.style.minWidth = `${el.getBoundingClientRect().width}px`;
       el.textContent = '0';
       observer.observe(el);
     }

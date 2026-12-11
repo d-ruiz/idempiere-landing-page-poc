@@ -46,6 +46,7 @@ iDempiere is used both as a **full ERP/CRM/SCM system out of the box** and as a 
 ## Tech Stack
 
 - **Framework:** Astro 7 (`^7.1.0`)
+- **Node:** `>=22.23.4` (Astro 7's minimum, also in `engines`). `.nvmrc` pins 22.24.0: run `nvm use` in a shell that still has an older Node on its PATH.
 - **Styling:** Tailwind CSS v4, wired through the `@tailwindcss/vite` plugin in `astro.config.mjs` (not the `@astrojs/tailwind` integration)
 - **Language:** TypeScript
 - **Icons:** inline SVG, hand-written in each component. No icon library is installed.
@@ -283,7 +284,7 @@ src/pages/
 
 `design-test` is a standalone design-system reference page: it does not use `Base.astro` and is excluded from the sitemap.
 
-**Layouts:** content pages use `src/layouts/Page.astro` (wraps `Base`; props `title`, `description`, `heading`, `eyebrow?`, `lede?`, `image?`). It provides shared content classes under `.pg-body`: `pg-section`, `pg-h2`, `pg-intro`, `pg-list`, `pg-item`, `pg-item-title`, `pg-item-desc`, `pg-links`, `pg-link`. `download`, `donate` and `404` predate it and style their own headers.
+**Layouts:** content pages use `src/layouts/Page.astro` (wraps `Base`; props `title`, `description`, `heading`, `eyebrow?`, `lede?`, `image?`). It provides shared content classes under `.pg-body`: `pg-section`, `pg-h2`, `pg-intro`, `pg-list`, `pg-item`, `pg-item-title`, `pg-item-desc`, `pg-links`, `pg-link`, and an optional `header` slot rendered under the lede. Every page except the homepage and `design-test` uses it. All pages share one container width, `--container` (1200px) in `global.css`; narrow the reading measure on text, never the container.
 
 **Old WordPress URLs** redirect via `redirects` in `astro.config.mjs`, built from two sources (see "WordPress migration"). Never redirect a path that is a real page; the config skips those automatically.
 

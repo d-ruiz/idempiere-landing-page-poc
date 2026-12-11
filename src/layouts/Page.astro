@@ -1,8 +1,8 @@
 ---
 // Content-page layout: Base (SEO, Nav, Footer) plus a left-aligned page
 // header and a single content column. Use it for every page below the
-// homepage. download, donate and 404 predate it and still style their own
-// headers; migrating them is a cleanup, not a requirement.
+// homepage. The optional "header" slot renders under the lede, for a line
+// that belongs to the page intro rather than the body (e.g. /download).
 import Base from './Base.astro';
 
 interface Props {
@@ -24,6 +24,7 @@ const { title, description, heading, eyebrow, lede, image } = Astro.props;
       {eyebrow && <p class="pg-eyebrow">{eyebrow}</p>}
       <h1 class="pg-h1">{heading}</h1>
       {lede && <p class="pg-lede">{lede}</p>}
+      <slot name="header" />
     </header>
 
     <div class="pg-body">
@@ -40,7 +41,7 @@ const { title, description, heading, eyebrow, lede, image } = Astro.props;
 
   .pg-header,
   .pg-body {
-    max-width: 1100px;
+    max-width: var(--container);
     margin: 0 auto;
   }
 
@@ -49,11 +50,9 @@ const { title, description, heading, eyebrow, lede, image } = Astro.props;
   }
 
   .pg-eyebrow {
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
     font-weight: 700;
     color: var(--color-primary);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
     margin: 0 0 var(--space-4) 0;
   }
 

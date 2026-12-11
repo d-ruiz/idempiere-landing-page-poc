@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
+import Page from '../layouts/Page.astro';
 import {
   FUNDS,
   DONATION_OPTIONS,
@@ -9,112 +9,71 @@ import {
 } from '../data/donate';
 ---
 
-<Base
+<Page
   title="Donate to iDempiere"
   description="iDempiere is free because people choose to keep it that way. Donations fund development, infrastructure, and the events that grow the community."
+  heading="Keep iDempiere free"
+  lede="No company underwrites this project. It runs on volunteer time and on the donations of people and organizations who get value from it. If iDempiere saves you license fees, a small part of that saving keeps it going for everyone."
 >
-  <section class="dn" aria-labelledby="dn-heading">
-    <div class="dn-inner">
+  <div class="dn-grid">
 
-      <h1 id="dn-heading" class="dn-h1">Keep iDempiere free</h1>
-
-      <p class="dn-lede">
-        No company underwrites this project. It runs on volunteer time and on
-        the donations of people and organizations who get value from it. If
-        iDempiere saves you license fees, a small part of that saving keeps it
-        going for everyone.
+    <div class="dn-give card" aria-labelledby="dn-give-heading">
+      <h2 id="dn-give-heading" class="dn-h2">Give monthly</h2>
+      <p class="dn-desc">
+        Recurring donations let the project plan ahead. Cancel any time
+        from your PayPal account.
       </p>
 
-      <div class="dn-grid">
-
-        <div class="dn-give card" aria-labelledby="dn-give-heading">
-          <h2 id="dn-give-heading" class="dn-h2">Give monthly</h2>
-          <p class="dn-desc">
-            Recurring donations let the project plan ahead. Cancel any time
-            from your PayPal account.
-          </p>
-
-          <ul class="dn-tiers" role="list">
-            {DONATION_OPTIONS.map((o) => (
-              <li>
-                <a
-                  href={o.href}
-                  class:list={['btn', 'dn-tier', o.recommended ? 'btn-primary dn-tier-recommended' : 'btn-ghost']}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {o.label}
-                  {o.recommended && <span class="dn-tier-tag">Recommended</span>}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div class="dn-once">
-            <p class="dn-desc">Prefer a single donation of your own choosing?</p>
-            <a href={ONE_TIME_DONATION.href} class="btn btn-ghost dn-once-btn" target="_blank" rel="noopener noreferrer">
-              {ONE_TIME_DONATION.label} &rarr;
+      <ul class="dn-tiers" role="list">
+        {DONATION_OPTIONS.map((o) => (
+          <li>
+            <a
+              href={o.href}
+              class:list={['btn', 'dn-tier', o.recommended ? 'btn-primary dn-tier-recommended' : 'btn-ghost']}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {o.label}
+              {o.recommended && <span class="dn-tier-tag">Recommended</span>}
             </a>
-          </div>
+          </li>
+        ))}
+      </ul>
 
-          <p class="dn-note">Donations are processed by PayPal.</p>
-        </div>
-
-        <div class="dn-funds" aria-labelledby="dn-funds-heading">
-          <h2 id="dn-funds-heading" class="dn-h2">Where the money goes</h2>
-          <ul class="dn-funds-list" role="list">
-            {FUNDS.map((f) => (
-              <li>
-                <h3 class="dn-fund-label">{f.label}</h3>
-                <p class="dn-desc">{f.desc}</p>
-              </li>
-            ))}
-          </ul>
-
-          <p class="dn-desc">
-            The project publishes its financial reports and a list of its sponsors.
-          </p>
-          <p class="dn-links">
-            <a href={FINANCIAL_REPORTS_URL}>Read the financial reports &rarr;</a>
-            <a href={SPONSORS_URL}>See our sponsors &rarr;</a>
-          </p>
-        </div>
-
+      <div class="dn-once">
+        <p class="dn-desc">Prefer a single donation of your own choosing?</p>
+        <a href={ONE_TIME_DONATION.href} class="btn btn-ghost dn-once-btn" target="_blank" rel="noopener noreferrer">
+          {ONE_TIME_DONATION.label} &rarr;
+        </a>
       </div>
 
+      <p class="dn-note">Donations are processed by PayPal.</p>
     </div>
-  </section>
-</Base>
+
+    <div class="dn-funds" aria-labelledby="dn-funds-heading">
+      <h2 id="dn-funds-heading" class="dn-h2">Where the money goes</h2>
+      <ul class="dn-funds-list" role="list">
+        {FUNDS.map((f) => (
+          <li>
+            <h3 class="dn-fund-label">{f.label}</h3>
+            <p class="dn-desc">{f.desc}</p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="dn-desc">
+        The project publishes its financial reports and a list of its sponsors.
+      </p>
+      <p class="dn-links">
+        <a href={FINANCIAL_REPORTS_URL}>Read the financial reports &rarr;</a>
+        <a href={SPONSORS_URL}>See our sponsors &rarr;</a>
+      </p>
+    </div>
+
+  </div>
+</Page>
 
 <style>
-  .dn {
-    background: var(--color-bg);
-    padding: clamp(var(--space-12), 7vw, var(--space-24)) var(--space-6);
-  }
-
-  .dn-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .dn-h1 {
-    font-family: var(--font-display);
-    font-size: var(--text-3xl);
-    font-weight: 800;
-    letter-spacing: var(--tracking-heading);
-    line-height: 1;
-    color: var(--color-text);
-    margin: 0 0 var(--space-5) 0;
-  }
-
-  .dn-lede {
-    font-size: var(--text-lg);
-    color: var(--color-text-muted);
-    line-height: 1.5;
-    max-width: 58ch;
-    margin: 0 0 var(--space-12) 0;
-  }
-
   .dn-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -187,10 +146,8 @@ import {
     background: var(--color-surface);
     border: 1px solid var(--color-primary);
     color: var(--color-primary);
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     line-height: 1.4;
     white-space: nowrap;
   }
