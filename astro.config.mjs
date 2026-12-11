@@ -10,6 +10,7 @@ import wpRedirects from './src/data/wpRedirects.json' with { type: 'json' };
 // Pages come from WP_PAGE_MAP; posts, categories and tags from wpRedirects.json
 // (regenerate with `node scripts/wp-redirects.mjs`). An old path that is a real
 // page on the new site (e.g. /support, /download) is served, not redirected.
+/** @param {string} path */
 const isPage = (path) =>
   existsSync(`./src/pages${path}.astro`) || existsSync(`./src/pages${path}/index.astro`);
 const redirects = Object.fromEntries(
