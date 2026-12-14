@@ -168,7 +168,7 @@ The page was deliberately consolidated from nine sections down to these six. The
 Merged from the old Trust Bar + Community Spotlight. Proof and the people behind it belong together; split apart they restated each other.
 
 - Two sub-columns: **left** = stats + organization tiles, **right** = contributor list
-- The four stats are Years active, Countries represented, Median users (largest deployment), Have contributed back. Sourced from the 2025 community survey except years active, which is computed. No copy beyond numbers and labels — let them speak.
+- The four stats are Years active, Countries downloading iDempiere, Median users (largest deployment), Have contributed back. Years active is computed, countries comes from SourceForge download stats at build time (see "Build-Time SourceForge Data"), the other two from the 2025 community survey. No copy beyond numbers and labels — let them speak.
 - Stat values count up on scroll (see "Animations"). Contributor rows are avatar + login + commit count, from `getTopContributors(15)`.
 - Degrades to a **single column** when contributor data is unavailable, rather than rendering an empty half.
 - **No activity/commit/ticket feed.** It was built and deliberately removed. Do not reintroduce one.
@@ -214,6 +214,7 @@ Wording: short links say **"Donate"** (people who want to give look for that wor
 - `DonateNote.astro`, a tinted aside with one text link, at the end of `/download` and `/download/releases`: the moment someone has just been given something.
 - One muted line after every blog post (`blog/[...slug].astro`, outside the Markdown body), and a "Build a business on iDempiere?" section on `/support/professional`.
 - `/donate` credits recent donors by name (`DonorList` with `ACTIVE_DONORS`).
+- `/short-donate`, the "Donate" widget inside iDempiere itself (see "Key Pages"). It reaches people actively using iDempiere, so it speaks to them directly.
 
 Never: pop-ups, banners (sticky or dismissible), countdowns, fake urgency, a donate button styled like the primary CTA, or a funding goal or progress bar the project has not supplied.
 
@@ -233,6 +234,7 @@ All built. Rules that still apply when changing them:
 - `/about/showcase` must include both ERP deployments and custom app builds
 - `/support/professional` lists only organizations already on `/community/organizations` with a service role. No new claims about any company.
 - `/donate/sponsors` and `/donate/financial-reports` list only what the project publishes. Never add a sponsor, donor or report it has not.
+- `/short-donate` is not a site page: it is the "Donate" panel of the iDempiere home dashboard, which every install since 8.2 embeds as `<iframe src="https://www.idempiere.org/short-donate/" style="...height:450px">` (migration `i8.2z/202109161712_IDEMPIERE-4906.sql`). That iframe cannot change in existing installs, so: never redirect or remove the URL, it must fit 450px high in a ~200px column without scrolling (and look right maximized), links open a new tab (`<base target="_blank">`), no JS and no third-party requests (no font CDN), and framing must stay allowed (no `X-Frame-Options`/`frame-ancestors` on that path). Standalone like `design-test`: no `Base`, `noindex`, out of the sitemap.
 - Pages with no WordPress source (e.g. a new events, policy or governance page): ask before writing anything, and build only from facts the project supplies.
 
 ---
@@ -242,7 +244,7 @@ All built. Rules that still apply when changing them:
 ### Data sources
 
 - **`src/data/project.ts`** — `FOUNDING_YEAR` (2011) and `YEARS_ACTIVE`, computed at build time. **Never hardcode a year count in copy.** Import `YEARS_ACTIVE`. Consumers: `Hero.astro` (badge text + aria-label), `Footer.astro` (mission line), `trustProof.ts` (the years-active stat). Because this is a static build, the value freezes at build time — the site must be rebuilt at least once a year to stay accurate.
-- **`src/data/trustProof.ts`** — `TRUST_STATS` and `TRUST_ORGANIZATIONS` (13 orgs). Stats come from the 2025 community survey (88 respondents) and are the single source of truth. Do not duplicate a stat's value elsewhere in a derived field.
+- **`src/data/trustProof.ts`** — `TRUST_STATS` and `TRUST_ORGANIZATIONS` (13 orgs). Median deployment and contributed back come from the 2025 community survey (88 respondents); the countries value there is only the SourceForge fallback. This file is the single source of truth for the stats. Do not duplicate a stat's value elsewhere in a derived field.
 - **`src/data/contributors.json`** — committed snapshot of the top 20 contributors. Keys: `capturedAt`, `source`, `contributors`.
 - **`src/data/navLinks.ts`** — nav trees shared by `Nav.astro` and `Footer.astro`, plus `socialLinks` for the footer icon row.
 - **`src/data/contribute.ts`** — contribution areas and their verified links: `HOMEPAGE_PATHS` (the homepage's 5) and `AREAS` (the full list on `/community/get-involved`). Sourced from idempiere.org/makeidempiere. Only link Mattermost channels the official site names.
@@ -277,6 +279,10 @@ npm run refresh:contributors
 
 `scripts/refresh-contributors.mjs` reads the official API first (so the snapshot matches what a normal build renders), honors `GITHUB_TOKEN`, and falls back to `github.com/.../graphs/contributors-data` — a different host with a separate rate budget. That fallback attributes commits slightly differently (it disagreed with the API by up to ~40% on some counts), so it warns when used and is a last resort.
 
+### Build-Time SourceForge Data
+
+`src/lib/sourceforge.ts` exports `getDownloadCountries()`: the number of countries that downloaded the stable release (`STABLE.version` and `STABLE.released` from `releases.ts`, up to the build date), from SourceForge's `files/<version>/stats/json` endpoint. No auth. Memoized per process, 10 s timeout. On any failure or an empty result it warns and returns `FALLBACK_DOWNLOAD_COUNTRIES`, a value SourceForge actually reported (update it with its date when you check it). It follows `STABLE`, so after a new LTS the count restarts from that release's date and will be small for its first weeks.
+
 ### Content Collections
 
 Defined in `src/content.config.ts`:
@@ -288,7 +294,7 @@ Defined in `src/content.config.ts`:
 
 ```
 src/pages/
-  index.astro  download.astro  donate.astro  404.astro  design-test.astro
+  index.astro  download.astro  donate.astro  404.astro  design-test.astro  short-donate.astro
   rss.xml.ts  llms.txt.ts  llms-full.txt.ts
   about/      why-idempiere  solutions  showcase  faq
   community/  index  get-involved  channels  contributors  organizations
@@ -300,7 +306,7 @@ src/pages/
   blog/       index  [...slug]
 ```
 
-`design-test` is a standalone design-system reference page: it does not use `Base.astro` and is excluded from the sitemap.
+`design-test` is a standalone design-system reference page and `short-donate` the iDempiere dashboard widget (see "Key Pages"): neither uses `Base.astro`, both are excluded from the sitemap.
 
 **Layouts:** content pages use `src/layouts/Page.astro` (wraps `Base`; props `title`, `description`, `heading`, `eyebrow?`, `lede?`, `image?`). It provides shared content classes under `.pg-body`: `pg-section`, `pg-h2`, `pg-intro`, `pg-list`, `pg-item`, `pg-item-title`, `pg-item-desc`, `pg-links`, `pg-link`, and an optional `header` slot rendered under the lede. Every page except the homepage and `design-test` uses it. All pages share one container width, `--container` (1200px) in `global.css`; narrow the reading measure on text, never the container.
 

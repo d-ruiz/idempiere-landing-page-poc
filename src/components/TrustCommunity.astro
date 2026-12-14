@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { TRUST_STATS, TRUST_ORGANIZATIONS } from '../data/trustProof';
 import { getTopContributors } from '../lib/github';
+import { getDownloadCountries } from '../lib/sourceforge';
 
 // Count is tuned so the people column reads at a similar length to the
 // stats + organizations column beside it.
@@ -19,7 +20,12 @@ const hasPeople = contributors.length > 0;
 // static. The animation is an enhancement and must never misrepresent the value.
 const STAT_VALUE = /^(\d+)([+%]?)$/;
 
-const stats = TRUST_STATS.map((stat) => {
+// The countries stat is live: SourceForge download countries for the stable
+// release, falling back to the value in trustProof.ts.
+const downloadCountries = await getDownloadCountries();
+
+const stats = TRUST_STATS.map((s) => {
+  const stat = s.id === 'countries' ? { ...s, value: String(downloadCountries) } : s;
   const parts = STAT_VALUE.exec(stat.value);
   return {
     ...stat,

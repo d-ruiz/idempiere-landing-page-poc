@@ -1,5 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import { YEARS_ACTIVE } from './project';
+import { STABLE } from './releases';
+import { FALLBACK_DOWNLOAD_COUNTRIES } from '../lib/sourceforge';
 
 import adaxa from '../assets/logos/adaxa.png';
 import bxService from '../assets/logos/bx-service.png';
@@ -44,7 +46,10 @@ export interface Organization {
   logo: ImageMetadata;
 }
 
-// Source: 2025 iDempiere community survey (survey-3046528.xlsx), 88 valid respondents.
+// Sources: median deployment and contributed back come from the 2025 iDempiere
+// community survey (survey-3046528.xlsx), 88 valid respondents. Countries comes
+// from SourceForge download stats of the stable release: the value here is the
+// fallback, and TrustCommunity.astro replaces it with the live count at build.
 export const TRUST_STATS: TrustStat[] = [
   {
     id: 'years-active',
@@ -55,9 +60,9 @@ export const TRUST_STATS: TrustStat[] = [
   },
   {
     id: 'countries',
-    value: '36',
-    label: 'Countries represented',
-    sublabel: '2025 community survey, 88 respondents',
+    value: String(FALLBACK_DOWNLOAD_COUNTRIES),
+    label: 'Countries downloading iDempiere',
+    sublabel: `iDempiere ${STABLE.version.replace(/^v/, '')} downloads since release, via SourceForge`,
   },
   {
     id: 'median-deployment',

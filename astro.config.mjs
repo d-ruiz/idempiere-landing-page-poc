@@ -39,10 +39,13 @@ for (const dir of readdirSync(BLOG_DIR)) {
 
 export default defineConfig({
   site: 'https://idempiere.org',
-  // design-test is an internal design-system reference, not a public page.
+  // design-test is an internal design-system reference, and short-donate the
+  // iDempiere dashboard widget: neither is a public page.
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/design-test') && !page.endsWith('/404/'),
+      filter: (page) =>
+        !page.includes('/design-test') &&
+        !page.includes('/short-donate') && !page.endsWith('/404/'),
       serialize(item) {
         const lastmod = postLastmod.get(new URL(item.url).pathname);
         return lastmod ? { ...item, lastmod } : item;

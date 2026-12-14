@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # WordPress export snapshot (scripts/wp-export.mjs)
 wp-export/
+
+# Cloudflare Wrangler local state
+.wrangler/

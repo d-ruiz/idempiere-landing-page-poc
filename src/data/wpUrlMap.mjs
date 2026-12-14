@@ -57,7 +57,7 @@ export const WP_PAGE_MAP = {
 
   // Donate
   '/donate': '/donate',
-  '/short-donate': '/donate',
+  // '/short-donate' is a real page (the iDempiere dashboard widget): never redirect it.
   '/sponsors': '/donate/sponsors',
   '/financial-reports': '/donate/financial-reports',
 
