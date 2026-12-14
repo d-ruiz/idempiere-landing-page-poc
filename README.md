@@ -6,6 +6,8 @@ iDempiere is a 100% free and open source (GPL v2) enterprise application platfor
 a full ERP/CRM/SCM out of the box, and an OSGi framework for building your own
 enterprise applications. Main repository: https://github.com/idempiere/idempiere
 
+This website's repository: https://github.com/idempiere/idempiere-website
+
 ## Getting started
 
 Requires Node.js 22.23.4 or newer (`.nvmrc` pins the version: run `nvm use`).

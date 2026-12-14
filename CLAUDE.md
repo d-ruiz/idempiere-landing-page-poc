@@ -389,7 +389,8 @@ Cloudflare Workers, static assets only (`wrangler.jsonc`, no Worker script). The
 
 ## Resources & References
 
-- **GitHub repo:** https://github.com/idempiere/idempiere
+- **GitHub repo (iDempiere):** https://github.com/idempiere/idempiere
+- **Website repo (this project):** https://github.com/idempiere/idempiere-website
 - **Current site:** https://idempiere.org
 - **Wiki:** https://wiki.idempiere.org
 - **Community forum:** https://groups.google.com/g/idempiere
