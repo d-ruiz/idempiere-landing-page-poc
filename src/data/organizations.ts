@@ -37,7 +37,7 @@ export const ORG_PROFILES: Record<string, OrgProfile> = {
     hero: 'idempiere-hero-of-the-month-june-2021',
   },
   'Chuck Boecking Academy': {
-    url: 'https://www.chuckboecking.com/',
+    url: 'https://www.chuck-stack.org/',
     roles: ['Educator', 'Implementor', 'Development sponsor'],
     about: 'Chuck seeded the project funding initiative and is one of its top donors, as well as one of the most used education resources in the community. He has worked with the code base since 2002 and supports implementations for medium-sized companies in professional services, distribution and outsourced manufacturing.',
     hero: 'idempiere-hero-of-the-month-february-2022',

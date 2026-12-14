@@ -28,7 +28,7 @@ export const ACTIVE_DONORS: Donor[] = [
   // No country: he asked for it not to be public (2026-12-11).
   { person: 'Evgeny Barg', org: 'Palich LLC', url: 'https://palich.ru/' },
   { person: 'Hideaki Hagiwara', org: 'OSS ERP Solutions', url: 'https://www.oss-erp.co.jp/', country: 'Japan' },
-  { org: 'Chuck Boecking', url: 'https://www.chuckboecking.com/', country: 'USA' },
+  { org: 'Chuck Boecking', url: 'https://www.chuck-stack.org/', country: 'USA' },
   { org: 'Cap Barthodia team', url: 'https://www.capbarthodia.com', country: 'France' },
   { person: 'Bret Stern', org: 'Machine Management', url: 'http://www.machinemanagement.com/', country: 'USA' },
   { person: 'Gaurav Sontakke', org: 'S-Pieretech', url: 'https://www.spieretech.com/', country: 'Bahrain' },
@@ -60,7 +60,7 @@ export const INFRA_SPONSORS: InfraSponsor[] = [
   { what: 'Test and Jenkins servers', name: 'INGEINT', url: 'https://www.ingeint.com/' },
   { what: 'Mattermost and wiki servers', name: 'DevCoffee', url: 'https://devcoffee.com.br/' },
   { what: 'Website server', name: 'iDempiere consulting srl', url: 'https://www.idempiere.consulting/' },
-  { what: 'Finances server', name: 'Chuck Boecking', url: 'https://www.chuckboecking.com/' },
+  { what: 'Finances server', name: 'Chuck Boecking', url: 'https://www.chuck-stack.org/' },
   { what: 'Automated AI reviews of pull requests', name: 'CodeRabbit', url: 'https://www.coderabbit.ai' },
   { what: 'JIRA OnDemand', name: 'Atlassian', url: 'https://www.atlassian.com/' },
   { what: 'Git repository', name: 'GitHub', url: 'https://github.com/' },

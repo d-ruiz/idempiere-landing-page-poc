@@ -20,7 +20,7 @@ wpId: 1633
 
 ## What is an ISO certification project, in short?
 
-Chuck Boecking in his [ERP Academy](https://www.chuckboecking.com/) blog very clearly and succinctly describes the essence of ISO certification project:
+Chuck Boecking in his [ERP Academy](https://www.chuck-stack.org/) blog very clearly and succinctly describes the essence of ISO certification project:
 
 1.  Say what you do
 2.  Do what you say

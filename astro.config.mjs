@@ -44,7 +44,7 @@ const hostRedirects = {
         /[#?]|\.\w+$|\/$/.test(to) ? to : `${to}/`;
       for (const [from, to] of Object.entries({ ...redirects, ...HOST_REDIRECTS })) {
         lines.push(`${from} ${slashed(to)} 301`);
-        if (!from.endsWith('/') && !/\.\w+$/.test(from)) lines.push(`${from}/ ${to} 301`);
+        if (!from.endsWith('/') && !/\.\w+$/.test(from)) lines.push(`${from}/ ${slashed(to)} 301`);
       }
       writeFileSync(new URL('_redirects', dir), lines.join('\n') + '\n');
       if (lines.length > 2000) logger.warn(`${lines.length} redirect rules: Cloudflare allows 2000`);
