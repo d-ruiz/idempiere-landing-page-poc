@@ -320,7 +320,16 @@ The old site was migrated through its public REST API. Scripts, in the order the
 - `npm run import:blog` (`scripts/wp-import-blog.mjs`) — one-shot HTML to Markdown import of the posts into `src/content/blog`. Refuses to overwrite without `--force`. Posts may have been edited by hand since, so do not rerun it with `--force` casually.
 - `node scripts/wp-redirects.mjs` — writes `src/data/wpRedirects.json`: older post permalinks (`/YYYY/MM/DD/slug`, `/slug`) and category and tag pages. Committed, so builds never need `wp-export/`.
 
-`src/data/wpUrlMap.mjs` (`WP_PAGE_MAP`) is the single map of old page paths to new routes. The importer rewrites in-post links with it, and `astro.config.mjs` merges it with `wpRedirects.json` into `redirects`. When a page moves, change it there. Redirects are static meta-refresh pages; real HTTP 301s depend on the host.
+`src/data/wpUrlMap.mjs` (`WP_PAGE_MAP`) is the single map of old page paths to new routes. The importer rewrites in-post links with it, and `astro.config.mjs` merges it with `wpRedirects.json` into `redirects`. When a page moves, change it there. Astro builds them as meta-refresh pages, and the `host-redirects` integration in `astro.config.mjs` writes the same map (plus `HOST_REDIRECTS`, the old sitemap URLs) to `dist/_redirects` as real 301s, both with and without a trailing slash. Cloudflare allows 2000 static rules; the build warns past that.
+
+### Hosting
+
+Cloudflare Workers, static assets only (`wrangler.jsonc`, no Worker script). The domain's other DNS records (wildcard, wiki, docs, mattermost…) are not part of this site.
+
+- **Deploy:** `.github/workflows/deploy.yml` on push to `master`, weekly (keeps contributors, download countries and `YEARS_ACTIVE` fresh) and by hand. The build uses the Actions `GITHUB_TOKEN`.
+- **Headers:** `public/_headers`. Every page gets `X-Frame-Options: SAMEORIGIN` except `/short-donate`, which detaches it so iDempiere installs can frame it. Keep it that way.
+- **HSTS, HTTPS and www → apex** are Cloudflare dashboard settings, not files in this repo.
+- Check production behavior locally with `npm run build && npx wrangler dev`.
 
 ### SEO
 

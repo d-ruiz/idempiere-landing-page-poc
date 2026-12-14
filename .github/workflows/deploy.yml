@@ -1,0 +1,38 @@
+name: Deploy
+
+# Builds the static site and deploys it to Cloudflare Workers (wrangler.jsonc).
+# The weekly run keeps build-time data fresh: GitHub contributors and release,
+# SourceForge download countries, and YEARS_ACTIVE.
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '0 5 * * 1' # Mondays 05:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          # Built-in Actions token: lifts the GitHub API limit from 60 to 1000+/hour.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

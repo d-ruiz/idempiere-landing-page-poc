@@ -1,0 +1,13 @@
+// Cloudflare Workers, static assets only (no Worker script). `npm run build`
+// writes ./dist, including _redirects (astro.config.mjs) and _headers (public/).
+// Local check of the production behavior: npm run build && npx wrangler dev
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "idempiere-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
