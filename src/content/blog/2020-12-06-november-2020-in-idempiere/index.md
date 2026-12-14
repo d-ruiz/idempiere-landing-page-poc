@@ -18,7 +18,7 @@ November 2020 was a great month in the iDempiere project! There were many contri
 
 ---
 
-The project is now on a stabilization stage because of the upcoming release, not many new features have been added during this month because the focus is to assure the stability and performance of the soon-to-be new stable version. Thanks to all the community for the help in this process, and especially, to [Carlos Ruiz and Heng Sin Low](/community/contributors) for the incredible amount of effort you put into making this possible.
+The project is now on a stabilization stage because of the upcoming release, not many new features have been added during this month because the focus is to assure the stability and performance of the soon-to-be new stable version. Thanks to all the community for the help in this process, and especially, to [Carlos Ruiz and Heng Sin Low](/community/contributors/) for the incredible amount of effort you put into making this possible.
 
 Additionally, during November two test days were successfully held, 13 participants from around the globe created 51 test scenarios to help to stabilize the upcoming 8.2 release.
 
@@ -134,7 +134,7 @@ For a complete list and suggest contributions you can refer to this [spreadshee
 
 ---
 
-**[Carlos Ruiz](/community/contributors)** and **[Heng Sin Low](/community/contributors)** were not contestants for the Hero of the month contest due to the great disparity between their continuous contributions and the other community members. They are always the **heroes of iDempiere**. Among their contributions in this month are:
+**[Carlos Ruiz](/community/contributors/)** and **[Heng Sin Low](/community/contributors/)** were not contestants for the Hero of the month contest due to the great disparity between their continuous contributions and the other community members. They are always the **heroes of iDempiere**. Among their contributions in this month are:
 
 **Heng Sin Low**
 
@@ -205,4 +205,4 @@ For a complete list and suggest contributions you can refer to this [spreadshee
 -   Test servers maintenance
 -   Triage servers creation
 
-_Do you think you should have been added to this list? Please tell us why on the marketing_ [_forums_](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/idempiere-marketing) _or_ [_Mattermost channel_](https://mattermost.idempiere.org/idempiere/channels/marketing)_. Want to be included in the next “Month in iDempiere” post?_ [_Get involved_](/community/get-involved) _with the project._
+_Do you think you should have been added to this list? Please tell us why on the marketing_ [_forums_](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/idempiere-marketing) _or_ [_Mattermost channel_](https://mattermost.idempiere.org/idempiere/channels/marketing)_. Want to be included in the next “Month in iDempiere” post?_ [_Get involved_](/community/get-involved/) _with the project._

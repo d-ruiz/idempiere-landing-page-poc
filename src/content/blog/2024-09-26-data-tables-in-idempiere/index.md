@@ -63,6 +63,6 @@ Data tables make it easier to analyze large sets of information in a streamlined
 
 Data tables are an integral part of iDempiere’s reporting functionality, offering businesses a flexible and efficient way to view, analyze, and act on data. By leveraging data tables, users can gain clearer insights, make informed decisions, and enhance overall productivity. If you’re ready to take full advantage of this feature, start experimenting with data tables in your iDempiere system today!
 
-You can start exploring Datatables in iDempiere today in one of our [test servers](/download/try). Do you have further questions? Join our community forums to share your experiences and learn from other users.
+You can start exploring Datatables in iDempiere today in one of our [test servers](/download/try/). Do you have further questions? Join our community forums to share your experiences and learn from other users.
 
 For more details, visit the technical documentation [here](https://idempiere.atlassian.net/browse/IDEMPIERE-5949).

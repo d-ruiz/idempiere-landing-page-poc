@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
 import Prose from '../../components/Prose.astro';
-import { formatDate, getPosts, isoDate, postHref, type Post } from '../../lib/blog';
+import { formatDate, getPosts, isoDate, postDescription, postHref, type Post } from '../../lib/blog';
 import { blogPosting } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -25,14 +25,21 @@ const { post, newer, older } = Astro.props;
 const { data } = post;
 const { Content } = await render(post);
 
+const description = postDescription(post);
+// Search results cut titles past about 65 characters: long ones drop "Blog".
+const pageTitle =
+  data.title.length + ' | iDempiere Blog'.length <= 65
+    ? `${data.title} | iDempiere Blog`
+    : `${data.title} | iDempiere`;
+
 // Most imported posts open with their own image; skip the cover then so the
 // same picture doesn't appear twice.
 const showCover = data.cover && !post.body?.trimStart().startsWith('![');
 ---
 
 <Page
-  title={`${data.title} | iDempiere Blog`}
-  description={data.excerpt}
+  title={pageTitle}
+  description={description}
   eyebrow={data.categories[0] ?? 'Blog'}
   heading={data.title}
   image={data.cover}
@@ -46,7 +53,7 @@ const showCover = data.cover && !post.body?.trimStart().startsWith('![');
   }}
   jsonLd={blogPosting({
     headline: data.title,
-    description: data.excerpt,
+    description,
     path: postHref(post),
     published: data.date,
     modified: data.updated,
@@ -74,7 +81,7 @@ const showCover = data.cover && !post.body?.trimStart().startsWith('![');
 
   <p class="bp-donate">
     iDempiere is free and community funded.{" "}
-    <a href="/donate">Donate to keep it that way &rarr;</a>
+    <a href="/donate/">Donate to keep it that way &rarr;</a>
   </p>
 
   <nav class="bp-pager" aria-label="More posts">

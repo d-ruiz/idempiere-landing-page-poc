@@ -125,4 +125,4 @@ Additionally, we would like to mention that in April we got two money donors: *
     -   Forums support
     -   Mattermost support
 
-_Do you think you should have been added to this list? Please tell us why on the marketing [forums](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/idempiere-marketing) or [Mattermost channel](https://mattermost.idempiere.org/idempiere/channels/marketing). Want to be included in the next “Month in iDempiere” post? [Get involved](/community/get-involved) with the project._
+_Do you think you should have been added to this list? Please tell us why on the marketing [forums](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/idempiere-marketing) or [Mattermost channel](https://mattermost.idempiere.org/idempiere/channels/marketing). Want to be included in the next “Month in iDempiere” post? [Get involved](/community/get-involved/) with the project._

@@ -89,4 +89,4 @@ I feel many people hesitate to be involved because they’re shy, or because of 
 
 ---
 
-_Do you want to be the next hero of the month?_ [_Get involved_](/community/get-involved) _with the project_!
+_Do you want to be the next hero of the month?_ [_Get involved_](/community/get-involved/) _with the project_!

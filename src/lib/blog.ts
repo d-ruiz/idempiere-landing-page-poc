@@ -63,3 +63,41 @@ export async function hasUsefulCover(post: Post): Promise<boolean> {
   for (const h of hashes.values()) if (h === hash) uses++;
   return uses < GENERIC_THRESHOLD;
 }
+
+// ─── Meta descriptions ───────────────────────────────────────────────────────
+// Search results show about 160 characters. Excerpts stay as written (the
+// index, RSS and llms-full use them whole); the meta description is cut to
+// fit, at a sentence end when one falls late enough, else at a word.
+const DESCRIPTION_MAX = 160;
+
+export function fitDescription(text: string, max = DESCRIPTION_MAX): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const head = t.slice(0, max + 1);
+  const sentence = Math.max(head.lastIndexOf('. '), head.lastIndexOf('? '), head.lastIndexOf('! '));
+  if (sentence >= max * 0.6) return t.slice(0, sentence + 1);
+  return `${t.slice(0, t.lastIndexOf(' ', max - 1)).replace(/[\s,;:.–-]+$/, '')}…`;
+}
+
+// The "Hero of the month" posts all share one boilerplate excerpt, so their
+// descriptions would be identical. Those get one built from the post itself:
+// its title and the hero's name, the post's first ## heading.
+const HERO_BOILERPLATE = 'iDempiere enthusiasts share';
+
+/** The meta description of a post: its excerpt, unique and short enough for search results. */
+export function postDescription(post: Post): string {
+  const { title, excerpt } = post.data;
+  if (excerpt.startsWith(HERO_BOILERPLATE)) {
+    const name = post.body
+      ?.match(/^## (.+)$/m)?.[1]
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .trim();
+    if (name) {
+      return fitDescription(
+        `Meet ${name}, ${title.replace(/^iDempiere /, '')}. A profile of a community member and the contributions the iDempiere community recognized.`,
+      );
+    }
+    return fitDescription(`${title}. ${excerpt}`);
+  }
+  return fitDescription(excerpt);
+}

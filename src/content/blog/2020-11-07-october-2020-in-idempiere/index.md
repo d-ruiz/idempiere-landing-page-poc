@@ -110,7 +110,7 @@ For a complete list and suggest contributions you can refer to this [spreadshee
 
 ---
 
-**[Carlos Ruiz](/community/contributors)** and **[Heng Sin Low](/community/contributors)** were not contestants for the Hero of the month contest due to the great disparity between their continuous contributions and the other community members. They are always the **heroes of iDempiere**. Among their contributions in this month are:
+**[Carlos Ruiz](/community/contributors/)** and **[Heng Sin Low](/community/contributors/)** were not contestants for the Hero of the month contest due to the great disparity between their continuous contributions and the other community members. They are always the **heroes of iDempiere**. Among their contributions in this month are:
 
 **Heng Sin Low**
 
@@ -158,4 +158,4 @@ For a complete list and suggest contributions you can refer to this [spreadshee
 -   Support
 -   Test servers maintenance
 
-_Do you think you should have been added to this list? Please tell us why on the marketing_ [_forums_](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/idempiere-marketing) _or_ [_Mattermost channel_](https://mattermost.idempiere.org/idempiere/channels/marketing)_. Want to be included in the next “Month in iDempiere” post?_ [_Get involved_](/community/get-involved) _with the project._
+_Do you think you should have been added to this list? Please tell us why on the marketing_ [_forums_](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/idempiere-marketing) _or_ [_Mattermost channel_](https://mattermost.idempiere.org/idempiere/channels/marketing)_. Want to be included in the next “Month in iDempiere” post?_ [_Get involved_](/community/get-involved/) _with the project._

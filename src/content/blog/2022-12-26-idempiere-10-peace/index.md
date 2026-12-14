@@ -18,7 +18,7 @@ wpId: 2562
 
 iDempiere 10 “Peace” is here. The 10th release is a big milestone for the project and you chose a great name that communicates what this community is about. A diverse community working together in peace towards a greater goal.
 
-“Peace” brings a better system. Bug fixes, performance improvements, and usability features. Inside iDempiere 10 you’ll interact with enhancements that make iDempiere user-friendlier and even more customizable to push your customization boundaries even further. [Download it now](/download)!
+“Peace” brings a better system. Bug fixes, performance improvements, and usability features. Inside iDempiere 10 you’ll interact with enhancements that make iDempiere user-friendlier and even more customizable to push your customization boundaries even further. [Download it now](/download/)!
 
 Implementors and companies using iDempiere should upgrade as soon as possible to take full advantage of the many stability, performance, and usability enhancements. Furthermore, iDempiere “Peace” is now the officially long-term supported version, meaning, that any important bugs and issues found will be fixed.
 
@@ -125,13 +125,13 @@ Enhance discount schema to support the [setting of fixed unit price for each dis
 
 ## Play with iDempiere 10
 
-See iDempiere 10 in action! Open one of our [test servers](/download/try) and try one of the many new features before you decide to upgrade your system.
+See iDempiere 10 in action! Open one of our [test servers](/download/try/) and try one of the many new features before you decide to upgrade your system.
 
 ---
 
 ## The iDempiere 10 “Peace” Release Squad
 
-This project wouldn’t be possible without the effort of its amazing community. To see a list of the top organizations behind iDempiere, please visit our [organizations’ page](/community/organizations). The group of people listed below tirelessly supported the release thought-out the year:
+This project wouldn’t be possible without the effort of its amazing community. To see a list of the top organizations behind iDempiere, please visit our [organizations’ page](/community/organizations/). The group of people listed below tirelessly supported the release thought-out the year:
 
 **Release Lead:** [Carlos Ruiz](/blog/2021/01/12/december-2020-hero-i/)
 
@@ -165,6 +165,6 @@ iDempiere 10 would not have been possible without the contributions of many peop
 
 Many thanks to all of the community volunteers who contribute to the [support forums](https://groups.google.com/g/idempiere) by answering questions from iDempiere users around the world.
 
-If contributing to iDempiere appeals to you, please join us and get involved. Discover the different teams that come together to [make iDempiere](/community/get-involved).
+If contributing to iDempiere appeals to you, please join us and get involved. Discover the different teams that come together to [make iDempiere](/community/get-involved/).
 
 _This list is made manually, if you feel you should have been included please let us know!_

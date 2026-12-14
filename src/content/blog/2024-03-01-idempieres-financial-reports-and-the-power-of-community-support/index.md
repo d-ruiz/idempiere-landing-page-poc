@@ -12,7 +12,7 @@ coverAlt: "Donate"
 wpId: 3152
 ---
 
-In line with our commitment to transparency and openness, we have published our first [financial report](/donate/financial-reports). Moving forward, we will regularly share updates to provide insight into our financials.
+In line with our commitment to transparency and openness, we have published our first [financial report](/donate/financial-reports/). Moving forward, we will regularly share updates to provide insight into our financials.
 
 ---
 
@@ -26,12 +26,12 @@ We are a **truly community-driven open-source project** that does not rely on pa
 
 ## How iDempiere Exists
 
-iDempiere exists thanks to the amazing support and effort of the [Core team](/community/contributors) and the [community](/community/contributors) in general. **We depend entirely on people’s goodwill, your willingness to contribute, and donations**.
+iDempiere exists thanks to the amazing support and effort of the [Core team](/community/contributors/) and the [community](/community/contributors/) in general. **We depend entirely on people’s goodwill, your willingness to contribute, and donations**.
 
 When you donate you help us ensure that the project can be sustainable in the long term without the need for venture capital. It ensures that the Core team can dedicate time and effort to improving the project, keeping it stable, and evolving.
 
 ## Your Support Matters
 
-**Your support is crucial in sustaining iDempiere’s mission**. We invite you to contribute to our project’s longevity by [making a donation today](/donate). Together, we can keep iDempiere open, free, and thriving for years to come.
+**Your support is crucial in sustaining iDempiere’s mission**. We invite you to contribute to our project’s longevity by [making a donation today](/donate/). Together, we can keep iDempiere open, free, and thriving for years to come.
 
-[Donate](/donate)
+[Donate](/donate/)

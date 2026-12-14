@@ -65,7 +65,7 @@ export const HOMEPAGE_PATHS: ContributionPath[] = [
     title: 'Translation, design, and events',
     desc: 'Translate the interface into your language, improve the UI, or organize a local meetup.',
     ctaLabel: 'See all the ways to help',
-    href: '/community/get-involved',
+    href: '/community/get-involved/',
   },
 ];
 

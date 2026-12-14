@@ -234,7 +234,7 @@ All built. Rules that still apply when changing them:
 - `/about/showcase` must include both ERP deployments and custom app builds
 - `/support/professional` lists only organizations already on `/community/organizations` with a service role. No new claims about any company.
 - `/donate/sponsors` and `/donate/financial-reports` list only what the project publishes. Never add a sponsor, donor or report it has not.
-- `/short-donate` is not a site page: it is the "Donate" panel of the iDempiere home dashboard, which every install since 8.2 embeds as `<iframe src="https://www.idempiere.org/short-donate/" style="...height:450px">` (migration `i8.2z/202109161712_IDEMPIERE-4906.sql`). That iframe cannot change in existing installs, so: never redirect or remove the URL, it must fit 450px high in a ~200px column without scrolling (and look right maximized), links open a new tab (`<base target="_blank">`), no JS and no third-party requests (no font CDN), and framing must stay allowed (no `X-Frame-Options`/`frame-ancestors` on that path). Standalone like `design-test`: no `Base`, `noindex`, out of the sitemap.
+- `/short-donate` is not a site page: it is the "Donate" panel of the iDempiere home dashboard, which every install since 8.2 embeds as `<iframe src="https://www.idempiere.org/short-donate/" style="...height:450px">` (migration `i8.2z/202109161712_IDEMPIERE-4906.sql`). That iframe cannot change in existing installs, so: never redirect or remove the URL, it must fit 450px high in a ~200px column without scrolling (and look right maximized), links open a new tab (`<base target="_blank">`), no JS and no third-party requests (no font CDN), and framing must stay allowed (no `X-Frame-Options`/`frame-ancestors` on that path). Standalone: no `Base`, `noindex`, out of the sitemap.
 - Pages with no WordPress source (e.g. a new events, policy or governance page): ask before writing anything, and build only from facts the project supplies.
 
 ---
@@ -294,7 +294,7 @@ Defined in `src/content.config.ts`:
 
 ```
 src/pages/
-  index.astro  download.astro  donate.astro  404.astro  design-test.astro  short-donate.astro
+  index.astro  download.astro  donate.astro  404.astro  short-donate.astro
   rss.xml.ts  llms.txt.ts  llms-full.txt.ts
   about/      why-idempiere  solutions  showcase  faq
   community/  index  get-involved  channels  contributors  organizations
@@ -306,9 +306,9 @@ src/pages/
   blog/       index  [...slug]
 ```
 
-`design-test` is a standalone design-system reference page and `short-donate` the iDempiere dashboard widget (see "Key Pages"): neither uses `Base.astro`, both are excluded from the sitemap.
+`short-donate` is the iDempiere dashboard widget (see "Key Pages"): it does not use `Base.astro` and is excluded from the sitemap.
 
-**Layouts:** content pages use `src/layouts/Page.astro` (wraps `Base`; props `title`, `description`, `heading`, `eyebrow?`, `lede?`, `image?`). It provides shared content classes under `.pg-body`: `pg-section`, `pg-h2`, `pg-intro`, `pg-list`, `pg-item`, `pg-item-title`, `pg-item-desc`, `pg-links`, `pg-link`, and an optional `header` slot rendered under the lede. Every page except the homepage and `design-test` uses it. All pages share one container width, `--container` (1200px) in `global.css`; narrow the reading measure on text, never the container.
+**Layouts:** content pages use `src/layouts/Page.astro` (wraps `Base`; props `title`, `description`, `heading`, `eyebrow?`, `lede?`, `image?`). It provides shared content classes under `.pg-body`: `pg-section`, `pg-h2`, `pg-intro`, `pg-list`, `pg-item`, `pg-item-title`, `pg-item-desc`, `pg-links`, `pg-link`, and an optional `header` slot rendered under the lede. Every page except the homepage and `short-donate` uses it. All pages share one container width, `--container` (1200px) in `global.css`; narrow the reading measure on text, never the container.
 
 **Old WordPress URLs** redirect via `redirects` in `astro.config.mjs`, built from two sources (see "WordPress migration"). Never redirect a path that is a real page; the config skips those automatically.
 
@@ -339,6 +339,8 @@ Cloudflare Workers, static assets only (`wrangler.jsonc`, no Worker script). The
 - SEO lives in `src/layouts/Base.astro` — it takes `title`/`description`/optional `image` props (Open Graph + Twitter card) and derives the canonical URL from `Astro.site`. There is no `SEO.astro` component; pass props to `Base` instead of building one.
 - **Structured data (JSON-LD):** builders in `src/lib/schema.ts`. `Base` always emits `Organization` + `WebSite` and merges a page's `jsonLd` prop into one `@graph`. `Page.astro` adds a `BreadcrumbList` (Home > section, when the section has its own page > page heading). The homepage adds `SoftwareApplication` + `SoftwareSourceCode`, blog posts `BlogPosting`, `/about/faq` `FAQPage`. Build nodes from the data the page renders, never hand-written JSON.
 - **For AI crawlers (GEO):** `public/robots.txt` allows all crawlers, AI training and search bots included (user decision, 2026-12-11), and names the AI agents explicitly. `/llms.txt` and `/llms-full.txt` (llmstxt.org) are generated from `src/lib/llms.ts`, `SITE_DESCRIPTION`, `STABLE` and `FAQS`. When adding a top-level page, add it to `SECTIONS` in `src/lib/llms.ts`.
+- **Internal links end in `/`** (`/about/faq/`, `/about/why-idempiere/#freedom`), matching the canonicals and the sitemap. Without the slash every link costs crawlers a redirect on Cloudflare. Applies to data files, components and blog Markdown alike.
+- **Meta descriptions and titles:** descriptions ≤160 characters, titles ≤65 where the content allows. `SITE_DESCRIPTION` stays within that. Blog posts get theirs from `postDescription()` in `src/lib/blog.ts` (cuts the excerpt to fit, and builds a unique one for the "Hero of the month" posts, whose excerpts are shared boilerplate); long post titles drop "Blog" from the ` | iDempiere Blog` suffix.
 - **RSS:** `/rss.xml` (`@astrojs/rss`), linked from `Base`. The old WordPress `/feed` redirects to it.
 - **Sitemap `lastmod`:** blog posts only, from frontmatter `updated ?? date` (in `astro.config.mjs`). Other pages deliberately have none: a build date would be inaccurate.
 

@@ -45,7 +45,7 @@ const providers = TRUST_ORGANIZATIONS.flatMap((o) => {
             </p>
             <p class="pro-services">{o.services.join(' · ')}</p>
             <p class="pro-links">
-              <a href={`/community/organizations#${orgId(o.name)}`}>Profile</a>
+              <a href={`/community/organizations/#${orgId(o.name)}`}>Profile</a>
               <a href={o.url} target="_blank" rel="noopener noreferrer">Website<span class="pro-sr"> of {o.name}</span> &rarr;</a>
             </p>
           </div>
@@ -60,7 +60,7 @@ const providers = TRUST_ORGANIZATIONS.flatMap((o) => {
       Many of these companies have published the solutions they built on
       iDempiere, by industry and country.
     </p>
-    <a class="pg-link" href="/about/solutions">Solutions by implementor &rarr;</a>
+    <a class="pg-link" href="/about/solutions/">Solutions by implementor &rarr;</a>
   </section>
 
   <section class="pg-section" aria-labelledby="pro-sponsor-heading">
@@ -70,7 +70,7 @@ const providers = TRUST_ORGANIZATIONS.flatMap((o) => {
       donate, and sponsors can suggest the work they would like their donation
       to support.
     </p>
-    <a class="pg-link" href="/donate">Support the project &rarr;</a>
+    <a class="pg-link" href="/donate/">Support the project &rarr;</a>
   </section>
 
   <section class="pg-section" aria-labelledby="pro-free-heading">
@@ -78,7 +78,7 @@ const providers = TRUST_ORGANIZATIONS.flatMap((o) => {
     <p class="pg-intro">
       Community support is free, in the forums and on Mattermost.
     </p>
-    <a class="pg-link" href="/community/channels">Chat and forums &rarr;</a>
+    <a class="pg-link" href="/community/channels/">Chat and forums &rarr;</a>
   </section>
 </Page>
 

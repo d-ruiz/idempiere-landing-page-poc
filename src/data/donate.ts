@@ -52,8 +52,8 @@ export const ONE_TIME_DONATION: DonationOption = {
   recurring: false,
 };
 
-export const FINANCIAL_REPORTS_URL = '/donate/financial-reports';
-export const SPONSORS_URL = '/donate/sponsors';
+export const FINANCIAL_REPORTS_URL = '/donate/financial-reports/';
+export const SPONSORS_URL = '/donate/sponsors/';
 
 export interface FinancialReport {
   /** Period the report closes, as the old site labelled it. */

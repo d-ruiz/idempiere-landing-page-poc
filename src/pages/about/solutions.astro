@@ -149,7 +149,7 @@ const cards = implementors.flatMap((imp) =>
             </h3>
             {imp.about && <p class="sol-imp-about">{imp.about}</p>}
             {imp.org && (
-              <a class="pg-link" href={`/community/organizations#${orgId(imp.name)}`}>
+              <a class="pg-link" href={`/community/organizations/#${orgId(imp.name)}`}>
                 Organization profile &rarr;
               </a>
             )}
@@ -164,7 +164,7 @@ const cards = implementors.flatMap((imp) =>
     <p class="pg-intro">
       The same system behind every solution above is free to download and run.
     </p>
-    <a href="/download" class="btn btn-primary">Get iDempiere &rarr;</a>
+    <a href="/download/" class="btn btn-primary">Get iDempiere &rarr;</a>
   </section>
 </Page>
 

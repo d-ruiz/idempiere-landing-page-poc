@@ -18,7 +18,7 @@ December 2020 was a great month in the iDempiere project! There were many contri
 
 ---
 
-iDempiere 8.2 “Phong” is here! [Carlos Ruiz](/community/contributors) And [Heng Sin](/community/contributors) worked hard during December to stabilize and prepare the release of the new version. Thanks to all the community who helped with commits, testing, reporting issues, and migrating during this time, it couldn’t be possible without the active participation of everyone.
+iDempiere 8.2 “Phong” is here! [Carlos Ruiz](/community/contributors/) And [Heng Sin](/community/contributors/) worked hard during December to stabilize and prepare the release of the new version. Thanks to all the community who helped with commits, testing, reporting issues, and migrating during this time, it couldn’t be possible without the active participation of everyone.
 
 Additionally, during December there was a [call](https://groups.google.com/g/idempiere/c/cs0LiBmVeD8/m/vf8cieoMAwAJ) for the community to support the project through the contribution of servers as we had to move away from AWS because they decided to end the sponsorship of the project unilaterally. Thankfully, many people responded to the call and now we have servers hosted by the community, especially thanks to Murilo Habermann and Marco Longo for their quick response.
 
@@ -102,7 +102,7 @@ For a complete list and suggest contributions you can refer to this [spreadshee
 
 ---
 
-**[Carlos Ruiz](/community/contributors)** and **[Heng Sin Low](/community/contributors)** were outstanding, as usual, this month and here is an overview of their effort:
+**[Carlos Ruiz](/community/contributors/)** and **[Heng Sin Low](/community/contributors/)** were outstanding, as usual, this month and here is an overview of their effort:
 
 **Heng Sin Low**
 
@@ -156,4 +156,4 @@ For a complete list and suggest contributions you can refer to this [spreadshee
 -   Test servers maintenance
 -   Triage servers creation
 
-_Do you think you should have been added to this list? Please tell us why on the marketing_ [_forums_](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/idempiere-marketing) _or_ [_Mattermost channel_](https://mattermost.idempiere.org/idempiere/channels/marketing)_. Want to be included in the next “Month in iDempiere” post?_ [_Get involved_](/community/get-involved) _with the project._
+_Do you think you should have been added to this list? Please tell us why on the marketing_ [_forums_](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/idempiere-marketing) _or_ [_Mattermost channel_](https://mattermost.idempiere.org/idempiere/channels/marketing)_. Want to be included in the next “Month in iDempiere” post?_ [_Get involved_](/community/get-involved/) _with the project._

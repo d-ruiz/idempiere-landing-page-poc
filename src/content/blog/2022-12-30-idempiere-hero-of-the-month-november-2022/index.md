@@ -14,7 +14,7 @@ wpId: 2597
 
 iDempiere enthusiasts share many examples of how iDempiere changed people’s lives for the better. Here we present to you our hero of the month for his contributions during November.
 
-Matheus Marcelino is an old contributor and a part of the DevCoffee team, a company that is part of our [top organizations](/community/organizations). During November, he contributed actively to the core with some commits that add important functionality to the system.
+Matheus Marcelino is an old contributor and a part of the DevCoffee team, a company that is part of our [top organizations](/community/organizations/). During November, he contributed actively to the core with some commits that add important functionality to the system.
 
 ---
 

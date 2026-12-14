@@ -24,7 +24,7 @@ Want to learn more about the new features directly from the contributors who mad
 
 ---
 
-[Download iDempiere 12 Now](/download)
+[Download iDempiere 12 Now](/download/)
 
 ---
 
@@ -71,13 +71,13 @@ iDempiere 12 is a Long-Term Support version, meaning it will receive bug fixes a
 
 ### Play with iDempiere 12 “Kudos”
 
-See iDempiere 12 in action! Open one of our [test servers](/download/try) and try one of the many new features before you decide to upgrade your system.
+See iDempiere 12 in action! Open one of our [test servers](/download/try/) and try one of the many new features before you decide to upgrade your system.
 
 ---
 
 ### The iDempiere 12 “Kudos” Release Squad
 
-This project thrives thanks to the incredible efforts of our amazing community. To see the top organizations supporting iDempiere, visit our [Organizations Page](/community/organizations).
+This project thrives thanks to the incredible efforts of our amazing community. To see the top organizations supporting iDempiere, visit our [Organizations Page](/community/organizations/).
 
 We’d also like to highlight the individuals listed below who have tirelessly contributed to making this release a reality throughout the year:
 

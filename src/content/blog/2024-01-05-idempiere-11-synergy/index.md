@@ -22,7 +22,7 @@ Experience the power of “Synergy” – introducing a refined system with bug 
 
 **Implementors and companies using iDempiere should upgrade as soon as possible to take full advantage of the many stability, performance, and usability enhancements.** Furthermore, iDempiere “Synergy” is now the officially long-term supported version, meaning, that any important bugs and issues found will be fixed.
 
-[Download iDempiere 11 now](/download)
+[Download iDempiere 11 now](/download/)
 
 ---
 
@@ -120,13 +120,13 @@ This modern and collaborative tool not only provides our documentation with a fr
 
 ### Play with iDempiere 11 “Synergy”
 
-See iDempiere 11 in action! Open one of our [test servers](/download/try) and try one of the many new features before you decide to upgrade your system.
+See iDempiere 11 in action! Open one of our [test servers](/download/try/) and try one of the many new features before you decide to upgrade your system.
 
 ---
 
 ### The iDempiere 11 “Synergy” Release Squad
 
-This project wouldn’t be possible without the effort of its amazing community. To see a list of the top organizations behind iDempiere, please visit our [organizations’ page](/community/organizations). The group of people listed below tirelessly supported the release throughout the year:
+This project wouldn’t be possible without the effort of its amazing community. To see a list of the top organizations behind iDempiere, please visit our [organizations’ page](/community/organizations/). The group of people listed below tirelessly supported the release throughout the year:
 
 **Release Lead:** [Carlos Ruiz](/blog/2021/01/12/december-2020-hero-i/).
 
@@ -166,6 +166,6 @@ iDempiere 11 reflects the countless efforts and passion of its community and wou
 
 Many thanks to all of the community volunteers who contribute to the [support forums](https://groups.google.com/g/idempiere) by answering questions from iDempiere users around the world.
 
-If contributing to iDempiere appeals to you, please join us and get involved. Discover the different teams that come together to [make iDempiere](/community/get-involved).
+If contributing to iDempiere appeals to you, please join us and get involved. Discover the different teams that come together to [make iDempiere](/community/get-involved/).
 
 _This list is made manually, if you feel you should have been included [please let us know!](https://mattermost.idempiere.org/idempiere/channels/marketing)_

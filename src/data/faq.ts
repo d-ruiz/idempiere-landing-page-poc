@@ -39,7 +39,7 @@ export const FAQS: Faq[] = [
       'It is also an OSGi platform for building your own enterprise applications. Some companies use it as the foundation for software that has nothing to do with ERP.',
       `A worldwide community of developers, implementors and users has maintained it since ${FOUNDING_YEAR}.`,
     ],
-    source: { label: 'Why iDempiere', href: '/about/why-idempiere' },
+    source: { label: 'Why iDempiere', href: '/about/why-idempiere/' },
   },
   {
     id: 'is-it-free',
@@ -57,7 +57,7 @@ export const FAQS: Faq[] = [
       'They share a code base. Compiere was an open source ERP first released in 2001. When Compiere moved toward closing its source in 2006, its community continued the code as ADempiere.',
       `In ${FOUNDING_YEAR}, Carlos Ruiz and Heng Sin Low founded iDempiere from ADempiere to make deep architectural changes. The defining one was moving it onto OSGi, which made plugins possible. iDempiere has been developed as its own project ever since.`,
     ],
-    source: { label: 'The founders', href: '/community/contributors' },
+    source: { label: 'The founders', href: '/community/contributors/' },
   },
   {
     id: 'technology',
@@ -66,7 +66,7 @@ export const FAQS: Faq[] = [
       'iDempiere is written in Java and runs on the OSGi module system. Its web interface is built with ZK, it runs on Jetty, and it is built with Maven. A REST API is available.',
       'Screens, tables and processes are defined in its Application Dictionary instead of being written by hand, and new functionality is added as OSGi plugins without changing the core.',
     ],
-    source: { label: 'Developer guide', href: '/develop/guide' },
+    source: { label: 'Developer guide', href: '/develop/guide/' },
   },
   {
     id: 'requirements',
@@ -83,7 +83,7 @@ export const FAQS: Faq[] = [
       `The current stable release is iDempiere ${STABLE.version.replace(/^v/, '')} (${STABLE.name}), released in ${released}. Installers are rebuilt daily from its release branch, so they include the latest fixes.`,
       `Every version has its own release branch on GitHub, and the master branch is the next version in development. A new major version has come out about once a year since the first release in ${firstRelease}. Before each release only bug fixes are merged, and the community runs Testing Days against the release candidate.`,
     ],
-    source: { label: 'Releases and installers', href: '/download/releases' },
+    source: { label: 'Releases and installers', href: '/download/releases/' },
   },
   {
     id: 'features',
@@ -92,7 +92,7 @@ export const FAQS: Faq[] = [
       'ERP: accounting with multiple sets of books, sales, purchasing, inventory, manufacturing and projects. CRM: customers, opportunities, the sales pipeline and service requests, in the same database as the orders and invoices they relate to. SCM: purchasing, warehouses and replenishment across organizations and locations.',
       'One instance can run several companies (multi-tenant), several organizations and several currencies. More than 100 community plugins add more, such as payroll, localizations for specific countries, and themes.',
     ],
-    source: { label: 'What it covers', href: '/about/solutions' },
+    source: { label: 'What it covers', href: '/about/solutions/' },
   },
   {
     id: 'platform',
@@ -100,7 +100,7 @@ export const FAQS: Faq[] = [
     answer: [
       'Yes. iDempiere is also a low-code platform for enterprise applications. Windows defined in its Application Dictionary come with the non-functional requirements already handled, so you build them in minutes instead of writing them from scratch. Your own business logic goes into OSGi plugins.',
     ],
-    source: { label: 'Showcase', href: '/about/showcase' },
+    source: { label: 'Showcase', href: '/about/showcase/' },
   },
   {
     id: 'who-maintains-it',
@@ -109,7 +109,7 @@ export const FAQS: Faq[] = [
       'A worldwide community. No single company owns iDempiere. Its two founders, Carlos Ruiz and Heng Sin Low, lead the project and can veto decisions that go against its values.',
       'A core team reviews and merges code. Membership is earned by contributing good code and being a good member of the community over time. Anyone can open a pull request, and anyone can review one.',
     ],
-    source: { label: 'Governance', href: '/community/governance' },
+    source: { label: 'Governance', href: '/community/governance/' },
   },
   {
     id: 'help',
@@ -118,7 +118,7 @@ export const FAQS: Faq[] = [
       'Free help from the community is available in the forums, in English, Spanish and German, and in the Mattermost chat. The official documentation is at docs.idempiere.org, and the community wiki is at wiki.idempiere.org.',
       'For paid implementation, hosting or training, several companies in the community offer services and contribute back to the project.',
     ],
-    source: { label: 'Support', href: '/support' },
+    source: { label: 'Support', href: '/support/' },
   },
   {
     id: 'try-it',
@@ -126,7 +126,7 @@ export const FAQS: Faq[] = [
     answer: [
       'Public demo servers run the latest stable release and the development build in your browser, with nothing to install. To install it yourself, the official Docker image is the simplest way. Installers for Linux, Windows and macOS and the full source code are also available.',
     ],
-    source: { label: 'Try iDempiere', href: '/download/try' },
+    source: { label: 'Try iDempiere', href: '/download/try/' },
   },
   {
     id: 'funding',
@@ -134,6 +134,6 @@ export const FAQS: Faq[] = [
     answer: [
       'Through donations and sponsors. Donations fund continued development, with a share going to the core team each month, as well as hosting and test servers, and presence at conferences and events. The project publishes its financial reports.',
     ],
-    source: { label: 'Donate', href: '/donate' },
+    source: { label: 'Donate', href: '/donate/' },
   },
 ];

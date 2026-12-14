@@ -30,7 +30,7 @@ iDempiere is web-based so no software needs to be installed on users devices. Th
 
 ---
 
-The easiest way to evaluate iDempiere is to access one of the [demo sites](/download/try) that are available for public use. The sample data in the demo sites refers to the GardenWorld client. GardenWorld is a demonstration business that can be used to test business processes or as a learning tool. The business comes with products, vendors and customers. Most of the demo servers are refreshed daily, so interested persons are encouraged to explore the platform without fear of causing any damage or loss of data or hardware.
+The easiest way to evaluate iDempiere is to access one of the [demo sites](/download/try/) that are available for public use. The sample data in the demo sites refers to the GardenWorld client. GardenWorld is a demonstration business that can be used to test business processes or as a learning tool. The business comes with products, vendors and customers. Most of the demo servers are refreshed daily, so interested persons are encouraged to explore the platform without fear of causing any damage or loss of data or hardware.
 
 **The demo has impressed me, what next?**
 
@@ -38,7 +38,7 @@ The easiest way to evaluate iDempiere is to access one of the [demo sites](/down
 
 Maintaining an iDempiere installation depends on the intended use, as well as the technical skills available to the organisation. Some level of technical knowledge is required to safely and effectively deploy an iDempiere installation, but once the basic concepts are understood, even less technical users will be able to maintain their own installations.
 
-If you just want to download and use iDempiere, [installers](/download) are available for Linux and Windows. For more technical users and/or developers, the source code is maintained at [GitHub](https://github.com/idempiere/idempiere). 
+If you just want to download and use iDempiere, [installers](/download/) are available for Linux and Windows. For more technical users and/or developers, the source code is maintained at [GitHub](https://github.com/idempiere/idempiere). 
 
 **Stuck? Need help?**
 

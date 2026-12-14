@@ -43,9 +43,9 @@ const REASONS: Reason[] = [
     ],
     facts: [],
     links: [
-      { label: 'Meet the contributors', href: '/community/contributors' },
-      { label: 'Organizations behind it', href: '/community/organizations' },
-      { label: 'How decisions are made', href: '/community/governance' },
+      { label: 'Meet the contributors', href: '/community/contributors/' },
+      { label: 'Organizations behind it', href: '/community/organizations/' },
+      { label: 'How decisions are made', href: '/community/governance/' },
     ],
   },
   {
@@ -58,8 +58,8 @@ const REASONS: Reason[] = [
     ],
     facts: ['Java, OSGi, PostgreSQL or Oracle, ZK, Jetty, Maven and a REST API.'],
     links: [
-      { label: 'Developer guide', href: '/develop/guide' },
-      { label: 'Plugins', href: '/develop/plugins' },
+      { label: 'Developer guide', href: '/develop/guide/' },
+      { label: 'Plugins', href: '/develop/plugins/' },
     ],
   },
   {
@@ -76,7 +76,7 @@ const REASONS: Reason[] = [
     ],
     links: [
       { label: 'Read the security audit story', href: AUDIT_POST },
-      { label: 'See real solutions', href: '/about/solutions' },
+      { label: 'See real solutions', href: '/about/solutions/' },
     ],
   },
 ];
@@ -90,19 +90,19 @@ const PATHS = [
   {
     who: 'Running a business',
     desc: 'Use it as your ERP, CRM and supply chain system, and tailor it to how you work.',
-    href: '/about/solutions',
+    href: '/about/solutions/',
     label: 'What it covers',
   },
   {
     who: 'Implementing for clients',
     desc: 'Build the solution your clients need with no license costs to pass on, and share the effort with implementors worldwide.',
-    href: '/community/organizations',
+    href: '/community/organizations/',
     label: 'Organizations in the community',
   },
   {
     who: 'Developing',
     desc: 'Build plugins or whole applications on the platform, and contribute back to the core.',
-    href: '/develop/guide',
+    href: '/develop/guide/',
     label: 'Start developing',
   },
 ];
@@ -179,7 +179,7 @@ const isExternal = (href: string) => href.startsWith('http');
         </li>
       ))}
     </ul>
-    <a href="/download" class="btn btn-primary why-cta">Get iDempiere &rarr;</a>
+    <a href="/download/" class="btn btn-primary why-cta">Get iDempiere &rarr;</a>
   </section>
 </Page>
 

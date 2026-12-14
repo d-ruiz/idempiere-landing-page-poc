@@ -53,7 +53,7 @@ src/
   data/         project facts, survey stats, nav trees, donation info
   layouts/      Base.astro (SEO, Nav, Footer)
   lib/          build-time GitHub fetchers
-  pages/        routes (index, download, donate, design-test)
+  pages/        routes (index, download, donate, short-donate)
 ```
 
 `CLAUDE.md` holds the design system, copy rules and site architecture. Read it

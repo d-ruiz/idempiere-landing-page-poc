@@ -71,4 +71,4 @@ We need continue contribution from the community at large. I hope everyone reali
 
 ---
 
-_Do you want to be the next hero of the month?_ [_Get involved_](/community/get-involved) _with the project_!
+_Do you want to be the next hero of the month?_ [_Get involved_](/community/get-involved/) _with the project_!

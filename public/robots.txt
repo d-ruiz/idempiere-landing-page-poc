@@ -8,7 +8,6 @@
 
 User-agent: *
 Allow: /
-Disallow: /design-test
 
 User-agent: ClaudeBot
 User-agent: Claude-SearchBot
@@ -24,6 +23,5 @@ User-agent: CCBot
 User-agent: meta-externalagent
 User-agent: Amazonbot
 Allow: /
-Disallow: /design-test
 
 Sitemap: https://idempiere.org/sitemap-index.xml

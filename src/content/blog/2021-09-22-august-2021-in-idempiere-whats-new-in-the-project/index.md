@@ -134,7 +134,7 @@ To read the complete changelog in the stable version, check out [this page](http
 
 ---
 
-**[Carlos Ruiz](/community/contributors)** and **[Heng Sin Low](/community/contributors)** were outstanding, as usual, this month, and here is an overview of their effort:
+**[Carlos Ruiz](/community/contributors/)** and **[Heng Sin Low](/community/contributors/)** were outstanding, as usual, this month, and here is an overview of their effort:
 
 **Heng Sin Low**
 
@@ -174,4 +174,4 @@ To read the complete changelog in the stable version, check out [this page](http
 -   Support
 -   Test servers maintenance
 
-_Do you think you should have been added to this list? Please tell us why on the marketing_ [_forums_](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/idempiere-marketing) _or_ [_Mattermost channel_](https://mattermost.idempiere.org/idempiere/channels/marketing)_. Want to be included in the next “Month in iDempiere” post?_ [_Get involved_](/community/get-involved) _with the project._
+_Do you think you should have been added to this list? Please tell us why on the marketing_ [_forums_](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!forum/idempiere-marketing) _or_ [_Mattermost channel_](https://mattermost.idempiere.org/idempiere/channels/marketing)_. Want to be included in the next “Month in iDempiere” post?_ [_Get involved_](/community/get-involved/) _with the project._

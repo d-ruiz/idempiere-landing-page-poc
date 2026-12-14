@@ -26,4 +26,4 @@ The wheels in my mind are turning! I’m already imagining process improvements 
 
 Useful Link:
 
-[https://www.idempiere.org/showcase/](/about/showcase) for the different iDempiere showcases and a link to a discussion on real-world users
+[https://www.idempiere.org/showcase/](/about/showcase/) for the different iDempiere showcases and a link to a discussion on real-world users

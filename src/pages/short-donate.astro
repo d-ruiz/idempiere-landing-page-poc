@@ -19,7 +19,7 @@ import { ACTIVE_DONOR_COUNT, ACTIVE_DONOR_COUNTRIES } from '../data/sponsors';
 
 const site = Astro.site ?? 'https://idempiere.org';
 const donateUrl = new URL('/donate/', site).toString();
-const reportsUrl = new URL(`${FINANCIAL_REPORTS_URL}/`, site).toString();
+const reportsUrl = new URL(FINANCIAL_REPORTS_URL, site).toString();
 ---
 
 <!DOCTYPE html>

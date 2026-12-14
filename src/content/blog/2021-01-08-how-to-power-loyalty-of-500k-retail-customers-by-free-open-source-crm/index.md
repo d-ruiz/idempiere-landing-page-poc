@@ -14,7 +14,7 @@ wpId: 1652
 
 ## iDempiere ERP & CRM is a very capable open source enterprise software platform
 
-> On one hand, it is built upon cutting edge technologies. On the other, it has decades of corporate know-how right in its DNA. In addition to this it is flexible and controllable by an end user company because of its true open source nature and [plugin structure](/develop/plugins). How does iDempiere ERP & CRM fit in the modern world of [multichannel marketing](https://en.wikipedia.org/wiki/Multichannel_marketing) in retail?  
+> On one hand, it is built upon cutting edge technologies. On the other, it has decades of corporate know-how right in its DNA. In addition to this it is flexible and controllable by an end user company because of its true open source nature and [plugin structure](/develop/plugins/). How does iDempiere ERP & CRM fit in the modern world of [multichannel marketing](https://en.wikipedia.org/wiki/Multichannel_marketing) in retail?  
 >   
 > Moscow-based ‘U Palicha’ brand chose iDempiere ERP & CRM as a basis for its project of Retail Loyalty Program implementation for 300 branded food stores situated in Moscow and adjacent regions. Now, several months after the start this project is a resounding success.
 

@@ -18,4 +18,4 @@ export const LICENSE_URL = `${REPO_URL}/blob/master/LICENSE.md`;
 // description, in structured data and in /llms.txt, so that search engines
 // and AI models read the same answer to "what is iDempiere?" everywhere.
 export const SITE_DESCRIPTION =
-  'iDempiere is a free, open source ERP, CRM and SCM system, and an OSGi platform for building your own enterprise applications. GPL v2 licensed and maintained by a worldwide community.';
+  'iDempiere is a free, open source ERP, CRM and SCM system and an OSGi platform for building enterprise apps. GPL v2, maintained by a worldwide community.';

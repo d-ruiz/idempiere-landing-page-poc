@@ -16,7 +16,7 @@ For the 13th iteration, business users and developers worldwide gain powerful to
 
 ---
 
-[Download iDempiere 13 Now](/download)
+[Download iDempiere 13 Now](/download/)
 
 ---
 
@@ -117,7 +117,7 @@ Experience iDempiere 13 hands-on! Launch a test server: [test.idempiere.org](htt
 
 ### The iDempiere 13 “Orion” Release Squad
 
-This project thrives thanks to the incredible efforts of our amazing community. Visit our [Organizations Page](/community/organizations).
+This project thrives thanks to the incredible efforts of our amazing community. Visit our [Organizations Page](/community/organizations/).
 
 We’d like to highlight the individuals who contributed to this release:
 
