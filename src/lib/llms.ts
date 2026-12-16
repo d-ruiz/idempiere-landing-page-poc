@@ -15,7 +15,7 @@ export function header(): string {
 Key facts:
 
 - Official website: ${SITE}/ (this site, maintained by the iDempiere community)
-- License: GNU General Public License v2 (GPL v2), ${LICENSE_URL}. No paid edition, no license fees, no per-user pricing.
+- License: free and open source software (FOSS) under the GNU General Public License v2 (GPL v2), ${LICENSE_URL}. No paid edition, no license fees, no per-user pricing.
 - Current stable release: iDempiere ${STABLE.version.replace(/^v/, '')} (${STABLE.name}), released ${STABLE.released}. The GitHub master branch is the next version in development.
 - Active since ${FOUNDING_YEAR} (${YEARS_ACTIVE}+ years). Descends from ADempiere (2006) and Compiere (2001).
 - Technology: Java (JDK 17+), OSGi, ZK web UI, Jetty, Maven, REST API. Databases: PostgreSQL 14+ or Oracle 23ai+. Runs on Linux, Windows and macOS, and as an official Docker image.

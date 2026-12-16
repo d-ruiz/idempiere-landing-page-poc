@@ -6,6 +6,7 @@
 import { socialLinks } from '../data/navLinks';
 import { STABLE } from '../data/releases';
 import { REPO_URL, LICENSE_URL, SITE_DESCRIPTION } from '../data/project';
+import { ERP_FEATURES } from '../data/features';
 
 export type JsonLd = Record<string, unknown>;
 
@@ -50,6 +51,9 @@ export function softwareGraph(): JsonLd[] {
       url: `${SITE}/`,
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'ERP, CRM and SCM',
+      keywords:
+        'free ERP, open source ERP, FOSS ERP, open source CRM, open source SCM, open source accounting, MRP, low-code platform, OSGi',
+      featureList: ERP_FEATURES,
       operatingSystem: 'Linux, Windows, macOS',
       softwareVersion: `${STABLE.version.replace(/^v/, '')} ${STABLE.name}`,
       datePublished: STABLE.released,

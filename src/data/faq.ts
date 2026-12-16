@@ -45,8 +45,16 @@ export const FAQS: Faq[] = [
     id: 'is-it-free',
     question: 'Is iDempiere really free?',
     answer: [
-      'Yes. iDempiere is licensed under the GNU General Public License version 2 (GPL v2). There are no license fees, no paid edition with features held back, and no per-user pricing. You can give access to as many users as you need.',
-      'You can run it on your own servers or in any cloud, and your data stays in your own database. Companies around it earn their living from services such as implementation, hosting and training, not from selling the software.',
+      'Yes. iDempiere is free and open source software (FOSS), licensed under the GNU General Public License version 2 (GPL v2). There are no license fees, no paid edition with features held back, and no per-user pricing. You can give access to as many users as you need.',
+      'You can self-host it on your own servers or run it in any cloud, and your data stays in your own database. Companies around it earn their living from services such as implementation, hosting and training, not from selling the software.',
+    ],
+    source: { label: 'The license (GPL v2)', href: LICENSE_URL },
+  },
+  {
+    id: 'one-edition',
+    question: 'Is there a paid or enterprise edition of iDempiere?',
+    answer: [
+      'No. Some open source ERP systems are open core: a free community edition, plus a paid edition that keeps some features back. iDempiere has one edition, and all of it is released under GPL v2. There are no license fees and no per-user fees, and every feature the project builds is available to everyone.',
     ],
     source: { label: 'The license (GPL v2)', href: LICENSE_URL },
   },
