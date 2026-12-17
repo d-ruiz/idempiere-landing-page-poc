@@ -83,6 +83,33 @@ const orgs = await Promise.all(
     gap: var(--space-8);
   }
 
+  /* Homepage tiles link here by anchor. A brief tint marks the entry that was
+     opened, then fades, so a short entry near the bottom of the page (which
+     cannot scroll to the top) is still easy to spot. */
+  .org:target {
+    animation: org-target 2.4s ease-out;
+    border-radius: var(--radius-md);
+  }
+
+  /* Entries have no side padding, so the spread shadow carries the tint past
+     the text edge without moving the layout. */
+  @keyframes org-target {
+    from {
+      background-color: var(--color-primary-highlight);
+      box-shadow: 0 0 0 var(--space-4) var(--color-primary-highlight);
+    }
+    to {
+      background-color: transparent;
+      box-shadow: 0 0 0 var(--space-4) transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .org:target {
+      animation: none;
+    }
+  }
+
   .org-logo {
     display: flex;
     align-items: center;
