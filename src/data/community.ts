@@ -11,7 +11,15 @@
 
 import carlosPhoto from '../assets/people/carlos-ruiz.jpg';
 import hengSinPhoto from '../assets/people/heng-sin-low.jpg';
-import { FORUM, MM_MARKETING, MM_SUPPORT } from './contribute';
+import {
+  FORUM,
+  MM_LANG_DE,
+  MM_LANG_ES,
+  MM_LANG_FR,
+  MM_LANG_PT,
+  MM_MARKETING,
+  MM_SUPPORT,
+} from './contribute';
 
 export interface Person {
   name: string;
@@ -96,8 +104,6 @@ export interface Channel {
   name: string;
   href: string;
   desc: string;
-  /** Language name, in that language, for the non-English forums. */
-  lang?: string;
 }
 
 export const SUPPORT_CHANNELS: Channel[] = [
@@ -111,17 +117,49 @@ export const SUPPORT_CHANNELS: Channel[] = [
     href: FORUM,
     desc: 'The main place for support questions, in English. You usually get an answer, as long as you prepare your question well.',
   },
+];
+
+export interface LanguageChannel {
+  kind: 'Chat' | 'Forum';
+  href: string;
+  /** Written in the channel's language. */
+  desc: string;
+}
+
+export interface Language {
+  /** Language name, in that language. */
+  name: string;
+  /** BCP 47 code, for the lang attribute. */
+  code: string;
+  channels: LanguageChannel[];
+}
+
+export const LANGUAGE_CHANNELS: Language[] = [
   {
-    name: 'Spanish support forum',
-    href: 'https://groups.google.com/g/idempiere-es',
-    lang: 'Español',
-    desc: 'Foro de soporte en español.',
+    name: 'Español',
+    code: 'es',
+    channels: [
+      { kind: 'Chat', href: MM_LANG_ES, desc: 'Chat en español en Mattermost.' },
+      { kind: 'Forum', href: 'https://groups.google.com/g/idempiere-es', desc: 'Foro de soporte en español.' },
+    ],
   },
   {
-    name: 'German support forum',
-    href: 'https://groups.google.com/g/idempiere-de',
-    lang: 'Deutsch',
-    desc: 'Deutschsprachiges Support-Forum.',
+    name: 'Português',
+    code: 'pt',
+    channels: [{ kind: 'Chat', href: MM_LANG_PT, desc: 'Chat em português no Mattermost.' }],
+  },
+  {
+    name: 'Deutsch',
+    code: 'de',
+    channels: [
+      { kind: 'Chat', href: MM_LANG_DE, desc: 'Deutschsprachiger Chat auf Mattermost.' },
+      { kind: 'Forum', href: 'https://groups.google.com/g/idempiere-de', desc: 'Deutschsprachiges Support-Forum.' },
+    ],
+  },
+  {
+    name: 'Français',
+    code: 'fr',
+    channels: [{ kind: 'Chat', href: MM_LANG_FR, desc: 'Discussion en français sur Mattermost.' }],
   },
 ];
 

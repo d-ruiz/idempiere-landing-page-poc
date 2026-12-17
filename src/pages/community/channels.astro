@@ -3,6 +3,7 @@ import Page from '../../layouts/Page.astro';
 import {
   CODE_OF_CONDUCT_MD,
   HISTORY_LINKS,
+  LANGUAGE_CHANNELS,
   OTHER_CHANNELS,
   SUPPORT_CHANNELS,
   SUPPORT_GUIDE,
@@ -22,7 +23,6 @@ const find = (href: string) => {
 };
 const chat = find(MM_SUPPORT);
 const forum = find(FORUM);
-const languages = SUPPORT_CHANNELS.filter((c) => c.lang);
 
 // Marketing channels share a card; everything else is development.
 const isMarketing = (href: string) => href === MM_MARKETING || href.includes('idempiere-marketing');
@@ -42,7 +42,7 @@ const work = [
 
 <Page
   title="Chat and forums | iDempiere"
-  description="Where the iDempiere community talks: Mattermost chat, support forums in English, Spanish and German, and the project's social networks."
+  description="Where the iDempiere community talks: Mattermost chat, support forums, channels in Spanish, Portuguese, German and French, and social networks."
   eyebrow="Community"
   heading="Chat and forums"
   lede="Where the community talks, asks for help and helps others. Everyone is welcome, whether you are asking a question or answering one."
@@ -83,14 +83,19 @@ const work = [
 
   <section class="pg-section" id="languages" aria-labelledby="languages-heading">
     <h2 id="languages-heading" class="pg-h2">In <em>your</em> language</h2>
-    <p class="pg-intro">Prefer to ask in Spanish or German? There is a community forum for each.</p>
+    <p class="pg-intro">Prefer to ask in your own language? These community channels speak it.</p>
     <ul class="ch-langs" role="list">
-      {languages.map((c) => (
-        <li>
-          <a class="ch-lang" href={c.href} target="_blank" rel="noopener noreferrer">
-            <span class="ch-lang-name">{c.lang} <span class="ch-arrow">&rarr;</span></span>
-            <span class="ch-lang-desc">{c.desc}</span>
-          </a>
+      {LANGUAGE_CHANNELS.map((l) => (
+        <li class="ch-lang">
+          <h3 class="ch-lang-name" lang={l.code}>{l.name}</h3>
+          <ul class="ch-lang-list" role="list">
+            {l.channels.map((c) => (
+              <li>
+                <a href={c.href} target="_blank" rel="noopener noreferrer">{c.kind} &rarr;</a>
+                <span lang={l.code}>{c.desc}</span>
+              </li>
+            ))}
+          </ul>
         </li>
       ))}
     </ul>
@@ -224,7 +229,7 @@ const work = [
     margin: 0 0 var(--space-4) 0;
   }
 
-  /* ─── Language forums ────────────────────────────────────────────────── */
+  /* ─── Language channels ──────────────────────────────────────────────── */
   .ch-langs {
     list-style: none;
     margin: 0;
@@ -235,22 +240,10 @@ const work = [
   }
 
   .ch-lang {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    height: 100%;
     padding: var(--space-5) var(--space-6);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-divider);
     border-radius: var(--radius-lg);
     background: var(--color-surface);
-    text-decoration: none;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-  }
-
-  .ch-lang:hover,
-  .ch-lang:focus-visible {
-    border-color: var(--color-primary);
-    background: var(--color-primary-highlight);
   }
 
   .ch-lang-name {
@@ -258,16 +251,7 @@ const work = [
     font-size: var(--text-lg);
     font-weight: 700;
     color: var(--color-text);
-  }
-
-  .ch-arrow {
-    font-family: var(--font-body);
-    color: var(--color-primary);
-  }
-
-  .ch-lang-desc {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+    margin: 0 0 var(--space-3) 0;
   }
 
   /* ─── Follow the work ────────────────────────────────────────────────── */
@@ -295,6 +279,7 @@ const work = [
   }
 
   .ch-card-list,
+  .ch-lang-list,
   .ch-history-list {
     list-style: none;
     margin: 0;
@@ -305,6 +290,7 @@ const work = [
   }
 
   .ch-card-list li,
+  .ch-lang-list li,
   .ch-history-list li {
     display: flex;
     flex-direction: column;
@@ -312,6 +298,7 @@ const work = [
   }
 
   .ch-card-list a,
+  .ch-lang-list a,
   .ch-history-list a {
     font-weight: 600;
     color: var(--color-text);
@@ -319,12 +306,14 @@ const work = [
   }
 
   .ch-card-list a:hover,
+  .ch-lang-list a:hover,
   .ch-history-list a:hover {
     color: var(--color-primary);
     text-decoration: underline;
   }
 
   .ch-card-list span,
+  .ch-lang-list span,
   .ch-history-list span {
     font-size: var(--text-sm);
     line-height: 1.55;

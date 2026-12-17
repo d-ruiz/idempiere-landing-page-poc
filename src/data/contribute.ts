@@ -4,8 +4,9 @@
 // Source: https://idempiere.org/makeidempiere/ (checked 2026-11-28). Links are
 // the ones that page uses; prefer docs.idempiere.org where it covers the same
 // topic. Only link Mattermost channels the official site names (support,
-// documentation, marketing): the Mattermost app answers any path, so an
-// unnamed channel cannot be verified.
+// documentation, marketing) or that the project supplied (the lang-* channels,
+// 2026-12-17): the Mattermost app answers any path, so an unnamed channel
+// cannot be verified.
 
 export interface Link {
   label: string;
@@ -16,6 +17,10 @@ export const MATTERMOST = 'https://mattermost.idempiere.org/idempiere/';
 export const MM_SUPPORT = 'https://mattermost.idempiere.org/idempiere/channels/support';
 export const MM_DOCS = 'https://mattermost.idempiere.org/idempiere/channels/documentation';
 export const MM_MARKETING = 'https://mattermost.idempiere.org/idempiere/channels/marketing';
+export const MM_LANG_ES = 'https://mattermost.idempiere.org/idempiere/channels/lang-espanol';
+export const MM_LANG_PT = 'https://mattermost.idempiere.org/idempiere/channels/lang-portugues';
+export const MM_LANG_DE = 'https://mattermost.idempiere.org/idempiere/channels/lang-deutsch';
+export const MM_LANG_FR = 'https://mattermost.idempiere.org/idempiere/channels/lang-francais';
 export const FORUM = 'https://groups.google.com/g/idempiere';
 export const MARKETING_FORUM = 'https://groups.google.com/g/idempiere-marketing';
 export const JIRA = 'https://idempiere.atlassian.net/secure/Dashboard.jspa?selectPageId=10000';
