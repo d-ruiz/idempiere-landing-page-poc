@@ -1,6 +1,6 @@
 ---
 import Page from '../../layouts/Page.astro';
-import { FAQS } from '../../data/faq';
+import { FAQS, answerHtml, answerParts } from '../../data/faq';
 import { faqPage } from '../../lib/schema';
 
 // Plain answers to the questions people (and AI models) ask about iDempiere.
@@ -8,6 +8,7 @@ import { faqPage } from '../../lib/schema';
 // built from the same entries, so it always matches what is on the page.
 
 const isExternal = (href: string) => href.startsWith('http');
+const site = Astro.site!.href.replace(/\/$/, '');
 ---
 
 <Page
@@ -16,7 +17,7 @@ const isExternal = (href: string) => href.startsWith('http');
   eyebrow="About"
   heading="Frequently asked questions"
   lede="Short, direct answers about what iDempiere is, where it comes from and how it works. Each one links to the page it comes from."
-  jsonLd={faqPage(FAQS.map((f) => ({ question: f.question, answer: f.answer.join(' ') })))}
+  jsonLd={faqPage(FAQS.map((f) => ({ question: f.question, answer: answerHtml(f.answer, site) })))}
 >
   <nav class="faq-toc" aria-label="Questions on this page">
     <ol role="list">
@@ -30,7 +31,15 @@ const isExternal = (href: string) => href.startsWith('http');
     {FAQS.map((f) => (
       <section class="faq-item" id={f.id} aria-labelledby={`${f.id}-q`}>
         <h2 id={`${f.id}-q`} class="faq-q">{f.question}</h2>
-        {f.answer.map((p) => <p class="faq-a">{p}</p>)}
+        {f.answer.map((p) => (
+          <p class="faq-a">
+            {answerParts(p).map((x) =>
+              !x.href ? x.text
+              : isExternal(x.href) ? <a href={x.href} target="_blank" rel="noopener noreferrer">{x.text}</a>
+              : <a href={x.href}>{x.text}</a>
+            )}
+          </p>
+        ))}
         <p class="faq-source">
           Source:{' '}
           {isExternal(f.source.href) ? (
@@ -93,6 +102,16 @@ const isExternal = (href: string) => href.startsWith('http');
     line-height: 1.65;
     max-width: 68ch;
     margin: 0 0 var(--space-3) 0;
+  }
+
+  .faq-a a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .faq-a a:hover {
+    color: var(--color-primary-hover);
   }
 
   .faq-source {

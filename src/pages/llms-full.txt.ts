@@ -1,7 +1,7 @@
 // /llms-full.txt: everything an AI agent needs to describe iDempiere
 // correctly, in one fetch: the key facts, every FAQ answer with its source,
 // and the most recent blog posts.
-import { FAQS } from '../data/faq';
+import { FAQS, answerMarkdown } from '../data/faq';
 import { getPosts, isoDate, postHref } from '../lib/blog';
 import { header, linkLine, markdown, SECTIONS, SITE } from '../lib/llms';
 
@@ -10,7 +10,7 @@ const abs = (href: string) => (href.startsWith('http') ? href : `${SITE}${href}`
 
 export async function GET() {
   const faqs = FAQS.map(
-    (f) => `### ${f.question}\n\n${f.answer.join('\n\n')}\n\nSource: [${f.source.label}](${abs(f.source.href)})`,
+    (f) => `### ${f.question}\n\n${answerMarkdown(f.answer, SITE)}\n\nSource: [${f.source.label}](${abs(f.source.href)})`,
   ).join('\n\n');
 
   const posts = (await getPosts())

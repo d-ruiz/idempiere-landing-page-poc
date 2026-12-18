@@ -16,7 +16,13 @@ export interface Faq {
   /** Anchor id on /about/faq. Keep stable: AI answers and other sites link to it. */
   id: string;
   question: string;
-  /** Plain text, one or more paragraphs. Also the FAQPage answer text. */
+  /**
+   * One or more paragraphs of plain text. Links are written `[text](href)`
+   * (internal hrefs end in `/`): rendered as links on the page, as `<a>` in the
+   * FAQPage answer text and as Markdown links in /llms-full.txt, so search
+   * engines and AI crawlers see them too. Use the helpers below, never the raw
+   * strings.
+   */
   answer: string[];
   source: { label: string; href: string };
 }
@@ -26,6 +32,9 @@ const released = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeri
 const firstRelease = Math.min(
   ...ARCHIVE.map((r) => (r.date ? Number(r.date.slice(0, 4)) : Infinity)),
 );
+
+const DOCS_URL = 'https://docs.idempiere.org/';
+const WIKI_URL = 'https://wiki.idempiere.org/';
 
 const PREREQUISITES_URL =
   'https://docs.idempiere.org/docs/basic-installation/installing-for-execution/install-prerequisites';
@@ -54,7 +63,31 @@ export const FAQS: Faq[] = [
     id: 'one-edition',
     question: 'Is there a paid or enterprise edition of iDempiere?',
     answer: [
-      'No. Some open source ERP systems are open core: a free community edition, plus a paid edition that keeps some features back. iDempiere has one edition, and all of it is released under GPL v2. There are no license fees and no per-user fees, and every feature the project builds is available to everyone.',
+      'No. Some open source ERP systems are open core: a free community edition, plus a paid edition that keeps some features back. iDempiere has one edition, and all of it is released under GPL v2. There are no license fees and no per-user fees, and every feature the project builds is available to everyone. Running an ERP still takes setup, training and support, which you can do yourself or get from an experienced implementor (see below).',
+    ],
+    source: { label: 'The license (GPL v2)', href: LICENSE_URL },
+  },
+  {
+    id: 'running-costs',
+    question: 'Does "no license fees" mean iDempiere costs nothing to run?',
+    answer: [
+      'Not quite. The software is free to use, change and share. Hosting, configuration, data migration, training and ongoing support cost either your own time or money paid to someone else. Many companies do part of it themselves and hire help for the rest.',
+    ],
+    source: { label: 'The license (GPL v2)', href: LICENSE_URL },
+  },
+  {
+    id: 'professional-support',
+    question: 'Can I get professional support?',
+    answer: [
+      'Yes. Many companies around the world offer iDempiere services. We recommend starting with our [top makers](/support/professional/), the companies that contribute most to the project.',
+    ],
+    source: { label: 'Professional support', href: '/support/professional/' },
+  },
+  {
+    id: 'selling-products',
+    question: 'Can companies sell their own products built on iDempiere?',
+    answer: [
+      "Yes. GPL v2 allows it. Implementors often add their own extensions, support and maintenance (backported fixes, for example) and sell that under their own brand. These are the implementor's products. They are not editions of iDempiere, and the iDempiere project itself has no paid edition.",
     ],
     source: { label: 'The license (GPL v2)', href: LICENSE_URL },
   },
@@ -123,8 +156,8 @@ export const FAQS: Faq[] = [
     id: 'help',
     question: 'Where can I get help with iDempiere?',
     answer: [
-      'Free help from the community is available in the forums, in English, Spanish and German, and in the Mattermost chat. The official documentation is at docs.idempiere.org, and the community wiki is at wiki.idempiere.org.',
-      'For paid implementation, hosting or training, several companies in the community offer services and contribute back to the project.',
+      `Free help from the community is available in the forums, in English, Spanish and German, and in the Mattermost chat. The official documentation is at [docs.idempiere.org](${DOCS_URL}), and the community wiki is at [wiki.idempiere.org](${WIKI_URL}).`,
+      'For paid implementation, hosting or training, see [professional support](/support/professional/).',
     ],
     source: { label: 'Support', href: '/support/' },
   },
@@ -145,3 +178,42 @@ export const FAQS: Faq[] = [
     source: { label: 'Become a sponsor', href: '/sponsor/' },
   },
 ];
+
+// Answer paragraphs, split into text and links. The site URL makes internal
+// links absolute where the output leaves the site (JSON-LD, llms-full.txt).
+export type AnswerPart = { text: string; href?: string };
+const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+export function answerParts(paragraph: string): AnswerPart[] {
+  const parts: AnswerPart[] = [];
+  let last = 0;
+  for (const m of paragraph.matchAll(LINK)) {
+    if (m.index > last) parts.push({ text: paragraph.slice(last, m.index) });
+    parts.push({ text: m[1], href: m[2] });
+    last = m.index + m[0].length;
+  }
+  if (last < paragraph.length) parts.push({ text: paragraph.slice(last) });
+  if (parts.some((p) => !p.href && /\]\(/.test(p.text))) {
+    throw new Error(`Malformed link in FAQ answer: ${paragraph}`);
+  }
+  return parts;
+}
+
+const absolute = (href: string, site: string) => (href.startsWith('http') ? href : `${site}${href}`);
+const escapeHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** FAQPage answer text: paragraphs as `<p>`, links as `<a>` (Google allows both). */
+export function answerHtml(answer: string[], site: string): string {
+  return answer
+    .map((p) => `<p>${answerParts(p)
+      .map((x) => (x.href ? `<a href="${escapeHtml(absolute(x.href, site))}">${escapeHtml(x.text)}</a>` : escapeHtml(x.text)))
+      .join('')}</p>`)
+    .join('');
+}
+
+/** Markdown for /llms-full.txt, with absolute link URLs. */
+export function answerMarkdown(answer: string[], site: string): string {
+  return answer
+    .map((p) => answerParts(p).map((x) => (x.href ? `[${x.text}](${absolute(x.href, site)})` : x.text)).join(''))
+    .join('\n\n');
+}
