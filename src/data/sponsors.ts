@@ -1,8 +1,8 @@
 // Sponsors of the iDempiere project.
 //
 // Source: idempiere.org/sponsors (wp-export, 2026-12-11). Every name here is
-// on that page. Do not add a sponsor or donor it does not list, and do not
-// move a donor between ACTIVE and INACTIVE without the project's records.
+// on that page. Do not add a sponsor it does not list, and do not move a
+// PayPal sponsor between ACTIVE and INACTIVE without the project's records.
 
 /** Companies that sponsor developers. Names match TRUST_ORGANIZATIONS, for logos. */
 export const DEVELOPER_SPONSORS = [
@@ -14,17 +14,17 @@ export const DEVELOPER_SPONSORS = [
   'Quality Systems and Solutions',
 ];
 
-export interface Donor {
+export interface PaypalSponsor {
   /** Person, or empty when the source names only the company or team. */
   person?: string;
   org: string;
   url: string;
-  /** Left out when the donor asked not to show it. */
+  /** Left out when the sponsor asked not to show it. */
   country?: string;
 }
 
-/** PayPal donors who gave within the last three months. */
-export const ACTIVE_DONORS: Donor[] = [
+/** PayPal sponsors who gave within the last three months. */
+export const ACTIVE_PAYPAL_SPONSORS: PaypalSponsor[] = [
   // No country: he asked for it not to be public (2026-12-11).
   { person: 'Evgeny Barg', org: 'Palich LLC', url: 'https://palich.ru/' },
   { person: 'Hideaki Hagiwara', org: 'OSS ERP Solutions', url: 'https://www.oss-erp.co.jp/', country: 'Japan' },
@@ -41,8 +41,8 @@ export const ACTIVE_DONORS: Donor[] = [
   { person: 'Mohamed Dernoun', org: 'iTBridge', url: 'https://itbridge.dz/', country: 'Algeria / Canada' },
 ];
 
-/** PayPal donors who gave within the last year, but not the last three months. */
-export const INACTIVE_DONORS: Donor[] = [
+/** PayPal sponsors who gave within the last year, but not the last three months. */
+export const INACTIVE_PAYPAL_SPONSORS: PaypalSponsor[] = [
   { person: 'Murilo H. Torquato', org: 'devCoffee', url: 'https://devcoffee.com.br/', country: 'Brazil' },
   { person: 'Jose Orlando', org: 'IT Servicios y Consultoría SA', url: 'https://www.itsc.ec/', country: 'Ecuador' },
   { person: 'Adam Sawtell', org: 'Flamingo Logic', url: 'https://flamingologic.com.au/', country: 'Australia' },
@@ -72,12 +72,12 @@ export const DIGITALOCEAN_REFERRAL =
   'https://www.digitalocean.com/?refcode=316115387226&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge';
 
 /**
- * Counts for the "people who keep this going" lines on the homepage and /donate.
- * Derived from ACTIVE_DONORS, so they can never disagree with /donate/sponsors.
- * A donor listed in two countries ("Algeria / Canada") counts in both; one
- * without a country counts as a donor but adds no country.
+ * Counts for the "people who keep this going" lines on the homepage and /sponsor.
+ * Derived from ACTIVE_PAYPAL_SPONSORS, so they can never disagree with /sponsors.
+ * A sponsor listed in two countries ("Algeria / Canada") counts in both; one
+ * without a country counts as a sponsor but adds no country.
  */
-export const ACTIVE_DONOR_COUNT = ACTIVE_DONORS.length;
-export const ACTIVE_DONOR_COUNTRIES = new Set(
-  ACTIVE_DONORS.flatMap((d) => d.country?.split('/').map((c) => c.trim()) ?? []),
+export const ACTIVE_SPONSOR_COUNT = ACTIVE_PAYPAL_SPONSORS.length;
+export const ACTIVE_SPONSOR_COUNTRIES = new Set(
+  ACTIVE_PAYPAL_SPONSORS.flatMap((d) => d.country?.split('/').map((c) => c.trim()) ?? []),
 ).size;

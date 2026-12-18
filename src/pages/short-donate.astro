@@ -13,12 +13,14 @@
 //     (no font CDN, no analytics), inline CSS only;
 //   - framing must stay allowed: never send X-Frame-Options or a CSP
 //     frame-ancestors that covers this path.
-// Copy uses only facts the site publishes (donate.ts, sponsors.ts).
-import { FINANCIAL_REPORTS_URL } from '../data/donate';
-import { ACTIVE_DONOR_COUNT, ACTIVE_DONOR_COUNTRIES } from '../data/sponsors';
+// The URL keeps "donate" for those installs; the copy says "sponsor", like the
+// rest of the site (2026-12-18). The panel title "Donate" lives in iDempiere.
+// Copy uses only facts the site publishes (sponsorship.ts, sponsors.ts).
+import { FINANCIAL_REPORTS_URL, SPONSOR_URL } from '../data/sponsorship';
+import { ACTIVE_SPONSOR_COUNT, ACTIVE_SPONSOR_COUNTRIES } from '../data/sponsors';
 
 const site = Astro.site ?? 'https://idempiere.org';
-const donateUrl = new URL('/donate/', site).toString();
+const sponsorUrl = new URL(SPONSOR_URL, site).toString();
 const reportsUrl = new URL(FINANCIAL_REPORTS_URL, site).toString();
 ---
 
@@ -83,7 +85,7 @@ const reportsUrl = new URL(FINANCIAL_REPORTS_URL, site).toString();
 
     .lede { margin: 0; color: var(--muted); }
 
-    .donors {
+    .sponsors {
       margin: 0;
       padding: 10px 12px;
       background: var(--surface-2);
@@ -92,7 +94,7 @@ const reportsUrl = new URL(FINANCIAL_REPORTS_URL, site).toString();
       color: var(--text);
     }
 
-    .donors .n {
+    .sponsors .n {
       font-family: var(--display);
       font-weight: 800;
       color: var(--primary);
@@ -135,10 +137,13 @@ const reportsUrl = new URL(FINANCIAL_REPORTS_URL, site).toString();
       .w { padding: 10px 12px; gap: 12px; }
       h1 { font-size: 19px; }
       body { font-size: 13px; }
-      .donors { font-size: 12.5px; padding: 8px 10px; }
+      .sponsors { font-size: 12.5px; padding: 8px 10px; }
+      /* "Become a sponsor" does not fit on one line here: span the column. */
+      .actions { align-items: stretch; }
+      .btn { padding: 9px 10px; text-align: center; }
     }
 
-    /* Maximized panel: copy on the left, donor count as a figure on the right. */
+    /* Maximized panel: copy on the left, sponsor count as a figure on the right. */
     @media (min-width: 560px) {
       .w {
         display: grid;
@@ -158,7 +163,7 @@ const reportsUrl = new URL(FINANCIAL_REPORTS_URL, site).toString();
       h1 { grid-area: title; font-size: clamp(26px, 3.4vw, 36px); }
       .lede { grid-area: lede; font-size: 16px; max-width: 46ch; }
       .actions { grid-area: actions; flex-direction: row; align-items: center; gap: 20px; }
-      .donors {
+      .sponsors {
         grid-area: donors;
         align-self: center;
         padding: 20px;
@@ -166,7 +171,7 @@ const reportsUrl = new URL(FINANCIAL_REPORTS_URL, site).toString();
         font-size: 14px;
         line-height: 1.4;
       }
-      .donors .n { display: block; font-size: 56px; line-height: 1; margin-bottom: 8px; }
+      .sponsors .n { display: block; font-size: 56px; line-height: 1; margin-bottom: 8px; }
     }
   </style>
 </head>
@@ -177,20 +182,20 @@ const reportsUrl = new URL(FINANCIAL_REPORTS_URL, site).toString();
     <h1>You're using iDempiere. <em>Others keep it free.</em></h1>
 
     <p class="lede">
-      No company owns iDempiere. Volunteers build it, and donations fund its
+      No company owns iDempiere. Volunteers build it, and sponsors fund its
       development, servers and events.
     </p>
 
-    {ACTIVE_DONOR_COUNT > 0 && (
-      <p class="donors">
-        <span class="n">{ACTIVE_DONOR_COUNT}</span> people and companies
-        from {ACTIVE_DONOR_COUNTRIES} countries donated in the last three months.
+    {ACTIVE_SPONSOR_COUNT > 0 && (
+      <p class="sponsors">
+        <span class="n">{ACTIVE_SPONSOR_COUNT}</span> people and companies
+        from {ACTIVE_SPONSOR_COUNTRIES} countries sponsored the project in the last three months.
         Join them.
       </p>
     )}
 
     <div class="actions">
-      <a class="btn" href={donateUrl} rel="noopener">Donate</a>
+      <a class="btn" href={sponsorUrl} rel="noopener">Become a sponsor</a>
       <a class="link" href={reportsUrl} rel="noopener">See where the money goes&nbsp;&rarr;</a>
     </div>
   </main>

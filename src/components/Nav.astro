@@ -154,7 +154,7 @@ import {
     <!-- Desktop CTA + Mobile hamburger -->
     <div class="nav-actions">
       <!-- A plain text link, never a button: "Get iDempiere" stays the only CTA. -->
-      <a href="/donate/" class="nav-link nav-donate"><svg class="nav-heart" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3.1 1.5-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg>Donate</a>
+      <a href="/sponsor/" class="nav-link nav-sponsor"><svg class="nav-heart" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3.1 1.5-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg>Become a sponsor</a>
       <a href="/download/" class="btn btn-primary nav-cta">Get iDempiere &rarr;</a>
       <button
         class="nav-hamburger"
@@ -262,7 +262,7 @@ import {
     </div>
 
     <a href="/blog/" class="nav-drawer-link">Blog</a>
-    <a href="/donate/" class="nav-drawer-link nav-donate"><svg class="nav-heart" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3.1 1.5-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg>Donate</a>
+    <a href="/sponsor/" class="nav-drawer-link nav-sponsor"><svg class="nav-heart" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3.1 1.5-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg>Become a sponsor</a>
   </nav>
 
   <div class="nav-drawer-footer">
@@ -378,9 +378,9 @@ import {
     background-color: var(--color-surface-2);
   }
 
-  /* ─── Donate link ────────────────────────────────────────────────── */
+  /* ─── Sponsor link ───────────────────────────────────────────────── */
   /* Same weight as the other nav links. Only the heart carries colour. */
-  .nav-donate {
+  .nav-sponsor {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -543,7 +543,7 @@ import {
     }
 
     .nav-cta,
-    .nav-actions .nav-donate {
+    .nav-actions .nav-sponsor {
       display: none;
     }
 
@@ -697,7 +697,7 @@ import {
     background-color: var(--color-surface-2);
   }
 
-  .nav-drawer-link.nav-donate {
+  .nav-drawer-link.nav-sponsor {
     display: flex;
     gap: var(--space-2);
   }

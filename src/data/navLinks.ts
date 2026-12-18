@@ -50,7 +50,7 @@ export const communityLinks: NavLink[] = [
   { label: 'Chat and Forums', href: '/community/channels/' },
   { label: 'Contributors', href: '/community/contributors/' },
   { label: 'Organizations', href: '/community/organizations/' },
-  { label: 'Sponsors', href: '/donate/sponsors/' },
+  { label: 'Sponsors', href: '/sponsors/' },
   { label: 'Events', href: '/community/events/' },
   { label: 'Code of Conduct', href: '/community/code-of-conduct/' },
   { label: 'Governance', href: '/community/governance/' },

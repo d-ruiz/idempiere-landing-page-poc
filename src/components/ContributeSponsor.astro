@@ -1,6 +1,6 @@
 ---
-import { FUNDS, FINANCIAL_REPORTS_URL, SPONSORS_URL } from '../data/donate';
-import { ACTIVE_DONOR_COUNT, ACTIVE_DONOR_COUNTRIES } from '../data/sponsors';
+import { FUNDS, FINANCIAL_REPORTS_URL, SPONSORS_URL, SPONSOR_URL } from '../data/sponsorship';
+import { ACTIVE_SPONSOR_COUNT, ACTIVE_SPONSOR_COUNTRIES } from '../data/sponsors';
 import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
 ---
 
@@ -47,15 +47,15 @@ import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
         </a>
       </div>
 
-      <div class="cd-path cd-donate" aria-labelledby="cd-donate-heading">
-        <h3 id="cd-donate-heading" class="cd-path-h3">Support the project</h3>
+      <div class="cd-path cd-sponsor" aria-labelledby="cd-sponsor-heading">
+        <h3 id="cd-sponsor-heading" class="cd-path-h3">Support the project</h3>
         <p class="cd-path-lede">
           No company underwrites this project. It runs on volunteer time and the
-          donations of people and organizations who get value from it and want it
+          sponsorship of people and organizations who get value from it and want it
           to keep going. Every contribution, of any size, funds real work.
         </p>
 
-        <p class="cd-funds-label">What donations fund</p>
+        <p class="cd-funds-label">What sponsorship funds</p>
         <ul class="cd-funds-list" role="list">
           {FUNDS.map((f) => (
             <li>
@@ -65,14 +65,14 @@ import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
           ))}
         </ul>
 
-        <p class="cd-donors">
-          {ACTIVE_DONOR_COUNT} people and companies from {ACTIVE_DONOR_COUNTRIES} countries
-          donated in the last three months.{" "}
+        <p class="cd-sponsors">
+          {ACTIVE_SPONSOR_COUNT} people and companies from {ACTIVE_SPONSOR_COUNTRIES} countries
+          sponsored the project in the last three months.{" "}
           <a href={SPONSORS_URL}>See who they are</a>, or read the{" "}
           <a href={FINANCIAL_REPORTS_URL}>financial reports</a>.
         </p>
 
-        <a href="/donate/" class="btn btn-primary">Donate to iDempiere</a>
+        <a href={SPONSOR_URL} class="btn btn-primary">Become a sponsor</a>
       </div>
 
     </div>
@@ -164,8 +164,8 @@ import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
     color: var(--color-primary);
   }
 
-  /* ─── Donate card ─────────────────────────────────────────────────── */
-  .cd-donate {
+  /* ─── Sponsor card ────────────────────────────────────────────────── */
+  .cd-sponsor {
     background: var(--color-primary-highlight);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -216,7 +216,7 @@ import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
 
   /* Real, derived counts: proof that a small group carries the project, and
      where to check it. Text links only, so the column keeps one CTA. */
-  .cd-donors {
+  .cd-sponsors {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     line-height: 1.6;
@@ -224,7 +224,7 @@ import { HOMEPAGE_PATHS as PATHS } from '../data/contribute';
     margin: 0 0 var(--space-6) 0;
   }
 
-  .cd-donors a {
+  .cd-sponsors a {
     font-weight: 600;
     color: var(--color-primary);
   }

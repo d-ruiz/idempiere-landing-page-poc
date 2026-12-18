@@ -1,16 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-import Page from '../../layouts/Page.astro';
-import DonorList from '../../components/DonorList.astro';
-import { TRUST_ORGANIZATIONS } from '../../data/trustProof';
-import { ORG_PROFILES } from '../../data/organizations';
+import Page from '../layouts/Page.astro';
+import SponsorList from '../components/SponsorList.astro';
+import { TRUST_ORGANIZATIONS } from '../data/trustProof';
+import { ORG_PROFILES } from '../data/organizations';
+import { SPONSOR_URL } from '../data/sponsorship';
 import {
-  ACTIVE_DONORS,
+  ACTIVE_PAYPAL_SPONSORS,
   DEVELOPER_SPONSORS,
   DIGITALOCEAN_REFERRAL,
-  INACTIVE_DONORS,
+  INACTIVE_PAYPAL_SPONSORS,
   INFRA_SPONSORS,
-} from '../../data/sponsors';
+} from '../data/sponsors';
 
 const devSponsors = DEVELOPER_SPONSORS.map((name) => {
   const org = TRUST_ORGANIZATIONS.find((o) => o.name === name);
@@ -22,8 +23,8 @@ const devSponsors = DEVELOPER_SPONSORS.map((name) => {
 
 <Page
   title="Sponsors | iDempiere"
-  description="The companies, donors and infrastructure providers who sponsor the iDempiere project and keep it free for everyone."
-  eyebrow="Donate"
+  description="The companies, people and infrastructure providers who sponsor the iDempiere project and keep it free for everyone."
+  eyebrow="Sponsorship"
   heading="Our sponsors"
   lede="iDempiere is free because these companies and people pay for what it costs: developers’ time, servers and the tools the project runs on. Thank you."
 >
@@ -40,18 +41,18 @@ const devSponsors = DEVELOPER_SPONSORS.map((name) => {
     </ul>
   </section>
 
-  <section class="pg-section" aria-labelledby="sp-donors-heading">
-    <h2 id="sp-donors-heading" class="pg-h2">Donors</h2>
+  <section class="pg-section" aria-labelledby="sp-paypal-heading">
+    <h2 id="sp-paypal-heading" class="pg-h2">PayPal sponsors</h2>
     <p class="pg-intro">
-      People and companies who donated through PayPal in the last three months.
-      To be listed, add a note to your payment with the name and country to
-      show. Without a note, your donation stays anonymous.
+      People and companies who sponsored the project through PayPal in the last
+      three months. To be listed, add a note to your payment with the name and
+      country to show. Without a note, your sponsorship stays anonymous.
     </p>
-    <DonorList donors={ACTIVE_DONORS} />
+    <SponsorList sponsors={ACTIVE_PAYPAL_SPONSORS} />
 
     <h3 class="sp-h3">In the last year</h3>
-    <p class="pg-intro">Donated in the last year, but not in the last three months.</p>
-    <DonorList donors={INACTIVE_DONORS} />
+    <p class="pg-intro">Sponsored in the last year, but not in the last three months.</p>
+    <SponsorList sponsors={INACTIVE_PAYPAL_SPONSORS} />
   </section>
 
   <section class="pg-section" aria-labelledby="sp-infra-heading">
@@ -80,11 +81,11 @@ const devSponsors = DEVELOPER_SPONSORS.map((name) => {
   <section class="pg-section sp-next" aria-labelledby="sp-next-heading">
     <h2 id="sp-next-heading" class="pg-h2">You are next</h2>
     <p class="pg-intro">
-      Donate any amount, or read how donations are managed.
+      Sponsor with any amount, or read how sponsorship is managed.
     </p>
     <div class="sp-actions">
-      <a class="btn btn-primary" href="/donate/">Donate to iDempiere &rarr;</a>
-      <a class="pg-link" href="/community/governance/#finances">How donations are managed &rarr;</a>
+      <a class="btn btn-primary" href={SPONSOR_URL}>Become a sponsor &rarr;</a>
+      <a class="pg-link" href="/community/governance/#finances">How sponsorship is managed &rarr;</a>
     </div>
   </section>
 </Page>

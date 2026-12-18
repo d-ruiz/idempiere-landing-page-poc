@@ -1,4 +1,4 @@
-// Ways to contribute. Shared by the homepage (ContributeDonate.astro shows the
+// Ways to contribute. Shared by the homepage (ContributeSponsor.astro shows the
 // short HOMEPAGE_PATHS) and /community/get-involved (the full AREAS list).
 //
 // Source: https://idempiere.org/makeidempiere/ (checked 2026-11-28). Links are

@@ -79,9 +79,9 @@ const showCover = data.cover && !post.body?.trimStart().startsWith('![');
     <p class="bp-tags"><span>Tags:</span> {data.tags.join(', ')}</p>
   )}
 
-  <p class="bp-donate">
+  <p class="bp-sponsor">
     iDempiere is free and community funded.{" "}
-    <a href="/donate/">Donate to keep it that way &rarr;</a>
+    <a href="/sponsor/">Become a sponsor to keep it that way &rarr;</a>
   </p>
 
   <nav class="bp-pager" aria-label="More posts">
@@ -121,14 +121,14 @@ const showCover = data.cover && !post.body?.trimStart().startsWith('![');
   }
 
   /* Outside the post body, so imported Markdown stays untouched. */
-  .bp-donate {
+  .bp-sponsor {
     max-width: 72ch;
     margin: var(--space-8) 0 0 0;
     font-size: var(--text-sm);
     color: var(--color-text-muted);
   }
 
-  .bp-donate a {
+  .bp-sponsor a {
     font-weight: 600;
     color: var(--color-primary);
   }

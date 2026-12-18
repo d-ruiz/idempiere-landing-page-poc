@@ -79,7 +79,7 @@ const CATEGORY_TARGET = {
   'community-events': '/community/events',
   'case-studies': '/about/showcase',
   testimonials: '/about/showcase',
-  finances: '/donate/financial-reports',
+  finances: '/financial-reports',
 };
 for (const c of categories) {
   const to = CATEGORY_TARGET[c.slug] ?? '/blog/';

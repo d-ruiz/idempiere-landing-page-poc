@@ -12,7 +12,7 @@ coverAlt: "Donate"
 wpId: 3152
 ---
 
-In line with our commitment to transparency and openness, we have published our first [financial report](/donate/financial-reports/). Moving forward, we will regularly share updates to provide insight into our financials.
+In line with our commitment to transparency and openness, we have published our first [financial report](/financial-reports/). Moving forward, we will regularly share updates to provide insight into our financials.
 
 ---
 
@@ -32,6 +32,6 @@ When you donate you help us ensure that the project can be sustainable in the lo
 
 ## Your Support Matters
 
-**Your support is crucial in sustaining iDempiere’s mission**. We invite you to contribute to our project’s longevity by [making a donation today](/donate/). Together, we can keep iDempiere open, free, and thriving for years to come.
+**Your support is crucial in sustaining iDempiere’s mission**. We invite you to contribute to our project’s longevity by [making a donation today](/sponsor/). Together, we can keep iDempiere open, free, and thriving for years to come.
 
-[Donate](/donate/)
+[Donate](/sponsor/)

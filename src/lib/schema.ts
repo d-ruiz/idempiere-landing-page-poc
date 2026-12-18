@@ -99,7 +99,6 @@ export function breadcrumbs(crumbs: Crumb[]): JsonLd {
 const SECTIONS: Record<string, string> = {
   blog: 'Blog',
   community: 'Community',
-  donate: 'Donate',
   download: 'Get iDempiere',
   support: 'Support',
 };

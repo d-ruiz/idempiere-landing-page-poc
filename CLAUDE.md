@@ -8,7 +8,7 @@ This is the official website for **iDempiere**, a powerful open-source enterpris
 2. Show the **community** behind the project: active, skilled, welcoming
 3. Make it unmistakably clear that this is **100% free and open source** — no open-core, no vendor lock-in, no tricks
 4. Encourage people to **join the community and contribute**
-5. Promote **donations** as a key way to sustain the project
+5. Promote **sponsorship** as a key way to sustain the project
 
 iDempiere is used both as a **full ERP/CRM/SCM system out of the box** and as a **low-code enterprise application framework** for companies that build custom enterprise software on top of it (not ERP). Both audiences must feel seen on the homepage.
 
@@ -127,15 +127,15 @@ Use standard 4px spacing tokens: `--space-1` (4px) through `--space-32` (128px).
 
 ### Navigation (6 top-level items)
 
-Logo | About ▾ | Community ▾ | Develop ▾ | Support ▾ | Blog | ♥ Donate | [Get iDempiere →]
-**"Get iDempiere →"** is the only CTA button in the nav. "♥ Donate" is a plain text link styled like the other nav links (only the heart is blue), never a button. Every comparable project (Godot, Django, KDE, Krita, LibreOffice) keeps one quiet Donate link in its header; it was added on 2026-12-11 because donations were too hard to find.
+Logo | About ▾ | Community ▾ | Develop ▾ | Support ▾ | Blog | ♥ Become a sponsor | [Get iDempiere →]
+**"Get iDempiere →"** is the only CTA button in the nav. "♥ Become a sponsor" is a plain text link styled like the other nav links (only the heart is blue), never a button. Every comparable project (Godot, Django, KDE, Krita, LibreOffice) keeps one quiet giving link in its header; it was added on 2026-12-11 because giving was too hard to find.
 
 **About** — click-triggered panel with two columns:
 - Left column "Why iDempiere": Community Governed, No Vendor Lock-in, OSGi Platform, Proven & Audited
 - Right column "Explore": Solutions, Showcase, FAQ
 - Panel footer tagline: "Used as a full ERP out of the box — or as a foundation to build your own enterprise apps."
 
-**Community** submenu: Get Involved, Chat and Forums, Contributors, Organizations, Sponsors, Events, Code of Conduct, Governance (8 items; Sponsors lives at `/donate/sponsors`. The `/community` index is not in the menu)
+**Community** submenu: Get Involved, Chat and Forums, Contributors, Organizations, Sponsors, Events, Code of Conduct, Governance (8 items; Sponsors lives at `/sponsors`. The `/community` index is not in the menu)
 
 **Develop** submenu: Developer Guide, Plugin Development, Contributing. Label is "Develop" to signal this is for builders and contributors, not just end-users.
 
@@ -143,7 +143,7 @@ Logo | About ▾ | Community ▾ | Develop ▾ | Support ▾ | Blog | ♥ Donate
 
 **Blog** — standalone link, no submenu
 
-On mobile: hamburger icon. Full-screen or bottom-sheet drawer with accordion sections for each submenu. A "♥ Donate" drawer link after Blog. "Get iDempiere →" pinned at the bottom of the drawer.
+On mobile: hamburger icon. Full-screen or bottom-sheet drawer with accordion sections for each submenu. A "♥ Become a sponsor" drawer link after Blog. "Get iDempiere →" pinned at the bottom of the drawer.
 
 Dropdown behavior: click-triggered only, never hover. Panels close on outside click or Escape key. Keyboard navigable (arrow keys between items, Tab to move between top-level items).
 
@@ -154,7 +154,7 @@ Dropdown behavior: click-triggered only, never hover. Panels close on outside cl
 The page was deliberately consolidated from nine sections down to these six. The rules that drove it are standing guidance — hold the line on them:
 
 - **Each claim is made once**, in the section that owns it. If you catch yourself restating "no lock-in" or "community governed" in a new section, fold it into the value card that already owns it instead.
-- **Vary the rhythm.** Not every section gets the eyebrow + h2 + body triplet, and section padding deliberately differs (Trust & Community and Contribute & Donate breathe wider; Core Values is tighter).
+- **Vary the rhythm.** Not every section gets the eyebrow + h2 + body triplet, and section padding deliberately differs (Trust & Community and Contribute & Sponsor breathe wider; Core Values is tighter).
 - **One destination per path.** No two links to the same content in one section.
 
 #### 1. Hero — `Hero.astro`
@@ -197,32 +197,32 @@ Do not add a separate "Open Source Promise" section back. Avoid icon-in-colored-
 - No platform (non-ERP) story here: the platform use is covered by How People Use iDempiere, and the platform story lives on `/about/showcase`
 - Stories come from `STORIES` in `src/data/showcase.ts`, shared with `/about/showcase` (which opens with the same video)
 
-#### 6. Contribute & Donate — `ContributeDonate.astro`
+#### 6. Contribute & Sponsor — `ContributeSponsor.astro`
 Merged from the old Get Involved + Support the Project. One heading frames both: contribute time or money.
 
-- Two paths side by side: **Contribute** (5 routes in: code, docs, testing, community support, translation/design/events) and **Donate**
+- Two paths side by side: **Contribute** (5 routes in: code, docs, testing, community support, translation/design/events) and **Sponsor**
 - Framing: "iDempiere is free because people choose to keep it that way"
-- Donate column explains what donations fund, from `FUNDS` in `src/data/donate.ts` (development incl. a share to the core team, infrastructure, promotion and events). These mirror the real idempiere.org donate page. Never add a use of funds it does not state. Warm visual treatment — grateful, not a fundraising campaign.
-- The donate column is headed "Support the project" and ends with a line of real counts from `ACTIVE_DONOR_COUNT` / `ACTIVE_DONOR_COUNTRIES` (`src/data/sponsors.ts`), linking the sponsors page and the financial reports.
-- **Exactly one CTA per column**: "Join the Community" and "Donate to iDempiere". Other links in the column are text links.
+- Sponsor column explains what sponsorship funds, from `FUNDS` in `src/data/sponsorship.ts` (development incl. a share to the core team, infrastructure, promotion and events). These mirror the old idempiere.org donate page. Never add a use of funds it does not state. Warm visual treatment — grateful, not a fundraising campaign.
+- The sponsor column is headed "Support the project" and ends with a line of real counts from `ACTIVE_SPONSOR_COUNT` / `ACTIVE_SPONSOR_COUNTRIES` (`src/data/sponsors.ts`), linking the sponsors page and the financial reports.
+- **Exactly one CTA per column**: "Join the Community" and "Become a sponsor". Other links in the column are text links.
 
-#### Where the site asks for donations
+#### Where the site asks for sponsorship
 
-Wording: short links say **"Donate"** (people who want to give look for that word, and "Support" already names the help menu). Headings and sentences use the "support the project" framing. The ask appears only where it is calm and earned:
+Wording: the project says **"sponsor" and "sponsorship", never "donate" or "donation"** (team decision, 2026-12-18). Short links say **"Become a sponsor"** ("Support" already names the help menu). PayPal givers are "PayPal sponsors". Headings and sentences use the "support the project" framing. Only PayPal's own URLs and the `/short-donate` path still say "donate". Historical blog post wording is left as written. The ask appears only where it is calm and earned:
 
-- Nav and footer text links (see above), the homepage donate column, and `/donate`.
-- `DonateNote.astro`, a tinted aside with one text link, at the end of `/download` and `/download/releases`: the moment someone has just been given something.
+- Nav and footer text links (see above), the homepage sponsor column, and `/sponsor`.
+- `SponsorNote.astro`, a tinted aside with one text link, at the end of `/download` and `/download/releases`: the moment someone has just been given something.
 - One muted line after every blog post (`blog/[...slug].astro`, outside the Markdown body), and a "Build a business on iDempiere?" section on `/support/professional`.
-- `/donate` credits recent donors by name (`DonorList` with `ACTIVE_DONORS`).
+- `/sponsor` credits recent PayPal sponsors by name (`SponsorList` with `ACTIVE_PAYPAL_SPONSORS`).
 - `/short-donate`, the "Donate" widget inside iDempiere itself (see "Key Pages"). It reaches people actively using iDempiere, so it speaks to them directly.
 
-Never: pop-ups, banners (sticky or dismissible), countdowns, fake urgency, a donate button styled like the primary CTA, or a funding goal or progress bar the project has not supplied.
+Never: pop-ups, banners (sticky or dismissible), countdowns, fake urgency, a sponsor button styled like the primary CTA, or a funding goal or progress bar the project has not supplied.
 
 #### Footer — `Footer.astro` (via `Base.astro`)
 - Full nav tree in columns (where the subpages live without crowding the header)
 - Logo + one-line mission statement (uses `YEARS_ACTIVE`)
 - License info (GPL v2) + an icon row (44px tiles in the brand column, under the CTA) of official channels from `socialLinks` in `navLinks.ts`: GitHub, YouTube, LinkedIn, Facebook, Mattermost, Google Groups. Single-color inline SVG, each with an `aria-label` and `title`. X/Twitter is deliberately not listed.
-- "Get iDempiere" repeated once as a footer CTA, with a "♥ Donate to keep it free" text link under it (Donate is not in the Support column: there "Support" means getting help)
+- "Get iDempiere" repeated once as a footer CTA, with a "♥ Become a sponsor" text link under it (it is not in the Support column: there "Support" means getting help)
 - Copyright
 
 ---
@@ -233,8 +233,8 @@ All built. Rules that still apply when changing them:
 
 - `/about/showcase` must include both ERP deployments and custom app builds
 - `/support/professional` lists only organizations already on `/community/organizations` with a service role. No new claims about any company.
-- `/donate/sponsors` and `/donate/financial-reports` list only what the project publishes. Never add a sponsor, donor or report it has not.
-- `/short-donate` is not a site page: it is the "Donate" panel of the iDempiere home dashboard, which every install since 8.2 embeds as `<iframe src="https://www.idempiere.org/short-donate/" style="...height:450px">` (migration `i8.2z/202109161712_IDEMPIERE-4906.sql`). That iframe cannot change in existing installs, so: never redirect or remove the URL, it must fit 450px high in a ~200px column without scrolling (and look right maximized), links open a new tab (`<base target="_blank">`), no JS and no third-party requests (no font CDN), and framing must stay allowed (no `X-Frame-Options`/`frame-ancestors` on that path). Standalone: no `Base`, `noindex`, out of the sitemap.
+- `/sponsors` and `/financial-reports` list only what the project publishes. Never add a sponsor or report it has not.
+- `/short-donate` is not a site page: it is the "Donate" panel of the iDempiere home dashboard, which every install since 8.2 embeds as `<iframe src="https://www.idempiere.org/short-donate/" style="...height:450px">` (migration `i8.2z/202109161712_IDEMPIERE-4906.sql`). That iframe cannot change in existing installs, so: never redirect or remove the URL (its copy says "sponsor", its path stays), it must fit 450px high in a ~200px column without scrolling (and look right maximized), links open a new tab (`<base target="_blank">`), no JS and no third-party requests (no font CDN), and framing must stay allowed (no `X-Frame-Options`/`frame-ancestors` on that path). Standalone: no `Base`, `noindex`, out of the sitemap.
 - Pages with no WordPress source (e.g. a new events, policy or governance page): ask before writing anything, and build only from facts the project supplies.
 
 ---
@@ -249,13 +249,13 @@ All built. Rules that still apply when changing them:
 - **`src/data/navLinks.ts`** — nav trees shared by `Nav.astro` and `Footer.astro`, plus `socialLinks` for the footer icon row.
 - **`src/data/contribute.ts`** — contribution areas and their verified links: `HOMEPAGE_PATHS` (the homepage's 5) and `AREAS` (the full list on `/community/get-involved`). Sourced from idempiere.org/makeidempiere. Only link Mattermost channels the official site names.
 - **`src/data/solutions.ts`** — `IMPLEMENTORS`: 26 real solutions from 7 implementors, sourced from idempiere.org/solutions. Never add an entry that isn't from that source or confirmed by the implementor. Each entry has a preview image in `src/assets/solutions` (downloaded by `scripts/fetch-solution-images.mjs`). `/about/solutions` renders them alphabetically and then shuffles the cards and implementors in the browser on every load, as the old site did, so no implementor is favored. Keep it that way: do not sort them editorially or shuffle them at build time, which would freeze one order until the next deploy.
-- **`src/data/donate.ts`** — `FUNDS`, PayPal donation links, `FINANCIAL_REPORTS` (the PDFs, served from `public/wp-content/uploads/` at their old paths), and the sponsor and report page URLs. Shared by `ContributeDonate.astro` and `/donate`. Sourced from idempiere.org/donate.
+- **`src/data/sponsorship.ts`** — `FUNDS`, PayPal sponsorship links (`SPONSORSHIP_OPTIONS`, `ONE_TIME_SPONSORSHIP`), `FINANCIAL_REPORTS` (the PDFs, served from `public/wp-content/uploads/` at their old paths), and the sponsor, sponsors and report page URLs. Shared by `ContributeSponsor.astro`, `/sponsor` and `/short-donate`. Sourced from the old idempiere.org/donate.
 - **`src/data/organizations.ts`** — `ORG_PROFILES` (url, roles, about) keyed by `TRUST_ORGANIZATIONS` names, and `orgId()` for their anchors on `/community/organizations`. Pages throw at build time if an organization has no profile.
 - **`src/data/community.ts`** — core team, founders, contributors, support channels and the code of conduct URL, from the old contributors, founders and forums pages.
 - **`src/data/showcase.ts`** — `STORIES` (homepage + `/about/showcase`), awards and the testimonial.
 - **`src/data/events.ts`** — data for `/community/events`. `CONFERENCES`: one entry per world conference edition, newest first, with its blog posts, YouTube talks playlist and photos (files in `src/assets/events/<edition id>/`, resolved by `src/lib/events.ts`; the build throws on a missing file). The first photo is the large mosaic tile, the next four the small ones, the rest are lightbox-only. Editions with one photo render in the "Earlier conferences" row. `CONFERENCE_VIDEOS`: the Watch strip (posters self-hosted in `src/assets/events/posters/`, a 9:16 `aspect` for Shorts). `EVENT_GROUPS`: Hacktoberfest and community days, blog post ids plus optional photos. New event photos must be real, resized to ≤2400px and **stripped of metadata (EXIF/GPS)** before committing. Alt text describes the scene and never names someone a blog post does not. The mosaic and lightbox are `EventGallery.astro` (native `<dialog>`, scroll-snap, works as plain image links without JS). No carousel.
 - **`src/data/releases.ts`** — `STABLE`, `DEVELOPMENT` and `ARCHIVE` installer links (SourceForge). `/download/releases` warns at build time when `STABLE.version` falls behind GitHub's latest `release-N` branch: update it then.
-- **`src/data/sponsors.ts`** — developer sponsors, PayPal donors and infrastructure sponsors, from idempiere.org/sponsors.
+- **`src/data/sponsors.ts`** — developer sponsors, PayPal sponsors and infrastructure sponsors, from idempiere.org/sponsors.
 - **`src/data/faq.ts`** — `FAQS` for `/about/faq`, its `FAQPage` structured data and `/llms-full.txt`. Every answer links its source (a page on this site, the docs or the repo). Never add a claim that is not published on one of them. Versions and years come from `releases.ts` / `project.ts`. Anchor ids are linked from outside: keep them stable.
 - **`src/data/project.ts`** also holds `SITE_DESCRIPTION`, the one-sentence definition of iDempiere (default meta description, structured data, `/llms.txt`), plus `REPO_URL` and `LICENSE_URL`.
 
@@ -294,7 +294,8 @@ Defined in `src/content.config.ts`:
 
 ```
 src/pages/
-  index.astro  download.astro  donate.astro  404.astro  short-donate.astro
+  index.astro  download.astro  sponsor.astro  sponsors.astro  financial-reports.astro
+  404.astro  short-donate.astro
   rss.xml.ts  llms.txt.ts  llms-full.txt.ts
   about/      why-idempiere  solutions  showcase  faq
   community/  index  get-involved  channels  contributors  organizations
@@ -302,7 +303,6 @@ src/pages/
   develop/    guide  plugins  contributing
   download/   releases  try
   support/    index  docs  bugs  professional
-  donate/     sponsors  financial-reports
   blog/       index  [...slug]
 ```
 
@@ -310,7 +310,7 @@ src/pages/
 
 **Layouts:** content pages use `src/layouts/Page.astro` (wraps `Base`; props `title`, `description`, `heading`, `eyebrow?`, `lede?`, `image?`). It provides shared content classes under `.pg-body`: `pg-section`, `pg-h2`, `pg-intro`, `pg-list`, `pg-item`, `pg-item-title`, `pg-item-desc`, `pg-links`, `pg-link`, and an optional `header` slot rendered under the lede. Every page except the homepage and `short-donate` uses it. All pages share one container width, `--container` (1200px) in `global.css`; narrow the reading measure on text, never the container.
 
-**Old WordPress URLs** redirect via `redirects` in `astro.config.mjs`, built from two sources (see "WordPress migration"). Never redirect a path that is a real page; the config skips those automatically.
+**Old URLs** (WordPress, and `/donate/*` from before the sponsorship rename) redirect via `redirects` in `astro.config.mjs`, built from two sources (see "WordPress migration"). Never redirect a path that is a real page; the config skips those automatically.
 
 ### WordPress migration
 
@@ -372,7 +372,7 @@ Cloudflare Workers, static assets only (`wrangler.jsonc`, no Worker script). The
 - [ ] Trust stats are real (fetched or manually verified against the survey)
 - [ ] Years active and license are never hardcoded — years come from `YEARS_ACTIVE`, the license is GPL v2
 - [ ] "Get iDempiere" is the clearest primary action on every page
-- [ ] Donation section has context, not just a button
+- [ ] Sponsorship section has context, not just a button
 - [ ] `/about/showcase` includes at least one non-ERP use case
 - [ ] No placeholder content shipped, and **no invented people or fabricated data** — contributor names, avatars and counts must be real (live API or the committed snapshot), never mock
 - [ ] No claim is restated across sections

@@ -1,32 +1,33 @@
 ---
-// A calm donation pointer for the moments people have just been given
+// A calm sponsorship pointer for the moments people have just been given
 // something (the download pages). A tinted aside with one text link, never a
 // button: the page's own primary action stays the only CTA.
+import { SPONSOR_URL } from '../data/sponsorship';
 interface Props {
   heading?: string;
 }
 
 const { heading = 'Support the project that keeps it free' } = Astro.props;
 // Used at most once per page, so a fixed id is safe.
-const id = 'dn-note-heading';
+const id = 'sn-note-heading';
 ---
 
-<aside class="dn-note" aria-labelledby={id}>
-  <h2 id={id} class="dn-note-h2">{heading}</h2>
-  <p class="dn-note-desc"><slot /></p>
-  <a href="/donate/" class="dn-note-link">Donate to iDempiere &rarr;</a>
+<aside class="sn-note" aria-labelledby={id}>
+  <h2 id={id} class="sn-note-h2">{heading}</h2>
+  <p class="sn-note-desc"><slot /></p>
+  <a href={SPONSOR_URL} class="sn-note-link">Become a sponsor &rarr;</a>
 </aside>
 
 <style>
-  /* Same tint as the homepage donate card, so every ask reads as one family. */
-  .dn-note {
+  /* Same tint as the homepage sponsor card, so every ask reads as one family. */
+  .sn-note {
     background: var(--color-primary-highlight);
     border-radius: var(--radius-lg);
     padding: var(--space-8);
     margin-top: var(--space-8);
   }
 
-  .dn-note-h2 {
+  .sn-note-h2 {
     font-family: var(--font-display);
     font-size: var(--text-lg);
     font-weight: 700;
@@ -34,7 +35,7 @@ const id = 'dn-note-heading';
     margin: 0 0 var(--space-2) 0;
   }
 
-  .dn-note-desc {
+  .sn-note-desc {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     line-height: 1.6;
@@ -42,7 +43,7 @@ const id = 'dn-note-heading';
     margin: 0 0 var(--space-3) 0;
   }
 
-  .dn-note-link {
+  .sn-note-link {
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-primary);

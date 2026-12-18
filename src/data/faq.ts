@@ -140,8 +140,8 @@ export const FAQS: Faq[] = [
     id: 'funding',
     question: 'How is iDempiere funded?',
     answer: [
-      'Through donations and sponsors. Donations fund continued development, with a share going to the core team each month, as well as hosting and test servers, and presence at conferences and events. The project publishes its financial reports.',
+      'Through sponsorship. Sponsors fund continued development, with a share going to the core team each month, as well as hosting and test servers, and presence at conferences and events. The project publishes its financial reports.',
     ],
-    source: { label: 'Donate', href: '/donate/' },
+    source: { label: 'Become a sponsor', href: '/sponsor/' },
   },
 ];

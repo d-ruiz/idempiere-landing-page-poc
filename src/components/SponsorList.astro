@@ -1,29 +1,29 @@
 ---
-// Donor rows for /donate and /donate/sponsors: person (if named), linked
-// organization, country (if the donor agreed to show it).
-import type { Donor } from '../data/sponsors';
+// PayPal sponsor rows for /sponsor and /sponsors: person (if named), linked
+// organization, country (if the sponsor agreed to show it).
+import type { PaypalSponsor } from '../data/sponsors';
 
 interface Props {
-  donors: Donor[];
+  sponsors: PaypalSponsor[];
 }
 
-const { donors } = Astro.props;
+const { sponsors } = Astro.props;
 ---
 
-<ul class="donors" role="list">
-  {donors.map((d) => (
-    <li class="donor">
-      <span class="donor-who">
-        {d.person && <span class="donor-person">{d.person}</span>}
+<ul class="sponsor-rows" role="list">
+  {sponsors.map((d) => (
+    <li class="sponsor-row">
+      <span class="sponsor-row-who">
+        {d.person && <span class="sponsor-row-person">{d.person}</span>}
         <a href={d.url} target="_blank" rel="noopener noreferrer">{d.org}</a>
       </span>
-      {d.country && <span class="donor-country">{d.country}</span>}
+      {d.country && <span class="sponsor-row-country">{d.country}</span>}
     </li>
   ))}
 </ul>
 
 <style>
-  .donors {
+  .sponsor-rows {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
     gap: 0 var(--space-8);
@@ -32,7 +32,7 @@ const { donors } = Astro.props;
     padding: 0;
   }
 
-  .donor {
+  .sponsor-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -41,23 +41,23 @@ const { donors } = Astro.props;
     border-top: 1px solid var(--color-divider);
   }
 
-  .donor-who {
+  .sponsor-row-who {
     display: flex;
     flex-direction: column;
   }
 
-  .donor-person {
+  .sponsor-row-person {
     font-weight: 700;
     color: var(--color-text);
   }
 
-  .donor a {
+  .sponsor-row a {
     color: var(--color-primary);
     font-size: var(--text-sm);
     font-weight: 600;
   }
 
-  .donor-country {
+  .sponsor-row-country {
     flex: none;
     font-size: var(--text-sm);
     color: var(--color-text-muted);

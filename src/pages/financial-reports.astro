@@ -1,6 +1,6 @@
 ---
-import Page from '../../layouts/Page.astro';
-import { FINANCIAL_REPORTS } from '../../data/donate';
+import Page from '../layouts/Page.astro';
+import { FINANCIAL_REPORTS, SPONSOR_URL } from '../data/sponsorship';
 
 // Source: the old idempiere.org /financial-reports page (wp-export, 2026-12-11).
 const STEPS = [
@@ -16,10 +16,10 @@ const STEPS = [
 
 <Page
   title="Financial reports | iDempiere"
-  description="The iDempiere project's financial reports: donations received and expenses by account, published as PDFs since February 2024 and kept in iDempiere itself."
-  eyebrow="Donate"
+  description="The iDempiere project's financial reports: sponsorship received and expenses by account, published as PDFs since February 2024 and kept in iDempiere itself."
+  eyebrow="Sponsorship"
   heading="Financial reports"
-  lede="Transparency is a core value of the project. The reports below show the donations received and what they were spent on, account by account."
+  lede="Transparency is a core value of the project. The reports below show the sponsorship received and what they were spent on, account by account."
 >
   <section class="pg-section" aria-labelledby="fr-reports-heading">
     <h2 id="fr-reports-heading" class="pg-h2">Reports</h2>
@@ -56,7 +56,7 @@ const STEPS = [
     </p>
     <ul class="pg-links" role="list">
       <li><a class="pg-link" href="/community/governance/">Governance &rarr;</a></li>
-      <li><a class="pg-link" href="/donate/">Make a donation &rarr;</a></li>
+      <li><a class="pg-link" href={SPONSOR_URL}>Become a sponsor &rarr;</a></li>
     </ul>
   </section>
 </Page>

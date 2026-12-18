@@ -66,7 +66,7 @@ export const SECTIONS: { title: string; links: Link[] }[] = [
       { label: 'Contributors', path: '/community/contributors/', desc: 'The founders, the core team and everyone who has committed code.' },
       { label: 'Organizations', path: '/community/organizations/', desc: 'Companies that contribute back to the project.' },
       { label: 'Events', path: '/community/events/', desc: 'World conferences, Hacktoberfest and community days.' },
-      { label: 'Governance', path: '/community/governance/', desc: 'Project leaders, the core team, how code gets in, and how donations are spent.' },
+      { label: 'Governance', path: '/community/governance/', desc: 'Project leaders, the core team, how code gets in, and how sponsorship money is spent.' },
       { label: 'Code of conduct', path: '/community/code-of-conduct/', desc: 'How community members treat each other.' },
     ],
   },
@@ -80,11 +80,11 @@ export const SECTIONS: { title: string; links: Link[] }[] = [
     ],
   },
   {
-    title: 'Donate',
+    title: 'Sponsorship',
     links: [
-      { label: 'Donate', path: '/donate/', desc: 'What donations fund and how to give.' },
-      { label: 'Sponsors', path: '/donate/sponsors/', desc: 'Companies, donors and infrastructure providers who sponsor the project.' },
-      { label: 'Financial reports', path: '/donate/financial-reports/', desc: 'Donations received and expenses, published as PDFs.' },
+      { label: 'Become a sponsor', path: '/sponsor/', desc: 'What sponsorship funds and how to give.' },
+      { label: 'Sponsors', path: '/sponsors/', desc: 'Companies, people and infrastructure providers who sponsor the project.' },
+      { label: 'Financial reports', path: '/financial-reports/', desc: 'Sponsorship received and expenses, published as PDFs.' },
     ],
   },
   {

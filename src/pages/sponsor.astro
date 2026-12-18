@@ -2,80 +2,80 @@
 import Page from '../layouts/Page.astro';
 import {
   FUNDS,
-  DONATION_OPTIONS,
-  ONE_TIME_DONATION,
+  SPONSORSHIP_OPTIONS,
+  ONE_TIME_SPONSORSHIP,
   FINANCIAL_REPORTS_URL,
   SPONSORS_URL,
-} from '../data/donate';
+} from '../data/sponsorship';
 import { MM_MARKETING } from '../data/contribute';
-import { ACTIVE_DONORS, ACTIVE_DONOR_COUNT, ACTIVE_DONOR_COUNTRIES } from '../data/sponsors';
-import DonorList from '../components/DonorList.astro';
+import { ACTIVE_PAYPAL_SPONSORS, ACTIVE_SPONSOR_COUNT, ACTIVE_SPONSOR_COUNTRIES } from '../data/sponsors';
+import SponsorList from '../components/SponsorList.astro';
 ---
 
 <Page
-  title="Donate to iDempiere"
-  description="iDempiere is free because people choose to keep it that way. Donations fund development, infrastructure, and the events that grow the community."
+  title="Become a sponsor of iDempiere"
+  description="iDempiere is free because people choose to keep it that way. Sponsorship funds development, infrastructure, and the events that grow the community."
   heading="Keep iDempiere free"
-  lede="No company underwrites this project. It runs on volunteer time and on the donations of people and organizations who get value from it. If iDempiere saves you license fees, a small part of that saving keeps it going for everyone."
+  lede="No company underwrites this project. It runs on volunteer time and on the sponsorship of people and organizations who get value from it. If iDempiere saves you license fees, a small part of that saving keeps it going for everyone."
 >
-  <div class="dn-grid">
+  <div class="sh-grid">
 
-    <div class="dn-give card" aria-labelledby="dn-give-heading">
-      <h2 id="dn-give-heading" class="dn-h2">Give monthly</h2>
-      <p class="dn-desc">
-        Recurring donations let the project plan ahead. Cancel any time
+    <div class="sh-give card" aria-labelledby="sh-give-heading">
+      <h2 id="sh-give-heading" class="sh-h2">Give monthly</h2>
+      <p class="sh-desc">
+        Recurring sponsorship lets the project plan ahead. Cancel any time
         from your PayPal account.
       </p>
 
-      <ul class="dn-tiers" role="list">
-        {DONATION_OPTIONS.map((o) => (
+      <ul class="sh-tiers" role="list">
+        {SPONSORSHIP_OPTIONS.map((o) => (
           <li>
             <a
               href={o.href}
-              class:list={['btn', 'dn-tier', o.recommended ? 'btn-primary dn-tier-recommended' : 'btn-ghost']}
+              class:list={['btn', 'sh-tier', o.recommended ? 'btn-primary sh-tier-recommended' : 'btn-ghost']}
               target="_blank"
               rel="noopener noreferrer"
             >
               {o.label}
-              {o.recommended && <span class="dn-tier-tag">Recommended</span>}
+              {o.recommended && <span class="sh-tier-tag">Recommended</span>}
             </a>
           </li>
         ))}
       </ul>
 
-      <div class="dn-once">
-        <p class="dn-desc">Prefer a single donation of your own choosing?</p>
-        <a href={ONE_TIME_DONATION.href} class="btn btn-ghost dn-once-btn" target="_blank" rel="noopener noreferrer">
-          {ONE_TIME_DONATION.label} &rarr;
+      <div class="sh-once">
+        <p class="sh-desc">Prefer a single payment of your own choosing?</p>
+        <a href={ONE_TIME_SPONSORSHIP.href} class="btn btn-ghost sh-once-btn" target="_blank" rel="noopener noreferrer">
+          {ONE_TIME_SPONSORSHIP.label} &rarr;
         </a>
       </div>
 
-      <p class="dn-note">
-        Donations are processed by PayPal. To give by international bank
+      <p class="sh-note">
+        Sponsorship is processed by PayPal. To give by international bank
         transfer, SEPA or Western Union, ask in the <a href={MM_MARKETING} target="_blank" rel="noopener noreferrer">marketing channel on Mattermost</a>.
       </p>
     </div>
 
-    <div class="dn-funds" aria-labelledby="dn-funds-heading">
-      <h2 id="dn-funds-heading" class="dn-h2">Where the money goes</h2>
-      <ul class="dn-funds-list" role="list">
+    <div class="sh-funds" aria-labelledby="sh-funds-heading">
+      <h2 id="sh-funds-heading" class="sh-h2">Where the money goes</h2>
+      <ul class="sh-funds-list" role="list">
         {FUNDS.map((f) => (
           <li>
-            <h3 class="dn-fund-label">{f.label}</h3>
-            <p class="dn-desc">{f.desc}</p>
+            <h3 class="sh-fund-label">{f.label}</h3>
+            <p class="sh-desc">{f.desc}</p>
           </li>
         ))}
       </ul>
 
-      <p class="dn-desc">
-        Sponsors can suggest the work they would like their donation to
+      <p class="sh-desc">
+        Sponsors can suggest the work they would like their money to
         support. Tell us in the <a href={MM_MARKETING} target="_blank" rel="noopener noreferrer">marketing channel</a>.
       </p>
 
-      <p class="dn-desc">
+      <p class="sh-desc">
         The project publishes its financial reports and a list of its sponsors.
       </p>
-      <p class="dn-links">
+      <p class="sh-links">
         <a href={FINANCIAL_REPORTS_URL}>Read the financial reports &rarr;</a>
         <a href={SPONSORS_URL}>See our sponsors &rarr;</a>
       </p>
@@ -83,27 +83,27 @@ import DonorList from '../components/DonorList.astro';
 
   </div>
 
-  <section class="pg-section dn-donors" aria-labelledby="dn-donors-heading">
-    <h2 id="dn-donors-heading" class="dn-h2">Who keeps it going</h2>
-    <p class="dn-desc">
-      {ACTIVE_DONOR_COUNT} people and companies from {ACTIVE_DONOR_COUNTRIES} countries
-      donated in the last three months. To be listed here, add a note to your
-      payment with the name and country to show. Without a note, your
-      donation stays anonymous.
+  <section class="pg-section sh-recent" aria-labelledby="sh-recent-heading">
+    <h2 id="sh-recent-heading" class="sh-h2">Who keeps it going</h2>
+    <p class="sh-desc">
+      {ACTIVE_SPONSOR_COUNT} people and companies from {ACTIVE_SPONSOR_COUNTRIES} countries
+      sponsored the project in the last three months. To be listed here, add a
+      note to your payment with the name and country to show. Without a note,
+      your sponsorship stays anonymous.
     </p>
-    <DonorList donors={ACTIVE_DONORS} />
+    <SponsorList sponsors={ACTIVE_PAYPAL_SPONSORS} />
   </section>
 </Page>
 
 <style>
-  .dn-grid {
+  .sh-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: clamp(var(--space-10), 5vw, var(--space-16));
     align-items: start;
   }
 
-  .dn-h2 {
+  .sh-h2 {
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-weight: 800;
@@ -112,7 +112,7 @@ import DonorList from '../components/DonorList.astro';
     margin: 0 0 var(--space-3) 0;
   }
 
-  .dn-desc {
+  .sh-desc {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     line-height: 1.6;
@@ -121,13 +121,13 @@ import DonorList from '../components/DonorList.astro';
   }
 
   /* ─── Give column ─────────────────────────────────────────────────── */
-  /* Same warm tint as the homepage donate panel, so the two read as one ask. */
-  .dn-give {
+  /* Same warm tint as the homepage sponsor panel, so the two read as one ask. */
+  .sh-give {
     background: var(--color-primary-highlight);
     padding: var(--space-8);
   }
 
-  .dn-tiers {
+  .sh-tiers {
     list-style: none;
     margin: 0 0 var(--space-8) 0;
     padding: 0;
@@ -137,28 +137,28 @@ import DonorList from '../components/DonorList.astro';
     gap: var(--space-5) var(--space-3);
   }
 
-  .dn-tier {
+  .sh-tier {
     width: 100%;
     justify-content: center;
   }
 
-  .dn-tier.btn-ghost,
-  .dn-once-btn {
+  .sh-tier.btn-ghost,
+  .sh-once-btn {
     background: var(--color-surface);
   }
 
   /* The tier the project suggests. Solid primary is enough to lead the eye;
      the tag says why, and sits on the button's top edge so the 2x2 grid of
      tiers keeps equal row heights. */
-  .dn-tiers {
+  .sh-tiers {
     padding-top: var(--space-2);
   }
 
-  .dn-tier-recommended {
+  .sh-tier-recommended {
     position: relative;
   }
 
-  .dn-tier-tag {
+  .sh-tier-tag {
     position: absolute;
     top: 0;
     left: 50%;
@@ -174,30 +174,30 @@ import DonorList from '../components/DonorList.astro';
     white-space: nowrap;
   }
 
-  .dn-once {
+  .sh-once {
     padding-top: var(--space-6);
     border-top: 1px solid var(--color-border);
   }
 
-  .dn-note {
+  .sh-note {
     font-size: var(--text-xs);
     color: var(--color-text-muted);
     margin: var(--space-6) 0 0 0;
   }
 
   /* ─── Funds column ────────────────────────────────────────────────── */
-  .dn-funds-list {
+  .sh-funds-list {
     list-style: none;
     margin: 0 0 var(--space-6) 0;
     padding: 0;
   }
 
-  .dn-funds-list li {
+  .sh-funds-list li {
     padding: var(--space-5) 0 0 0;
     border-top: 1px solid var(--color-divider);
   }
 
-  .dn-fund-label {
+  .sh-fund-label {
     font-family: var(--font-display);
     font-size: var(--text-base);
     font-weight: 800;
@@ -205,39 +205,39 @@ import DonorList from '../components/DonorList.astro';
     margin: 0 0 var(--space-2) 0;
   }
 
-  .dn-note a,
-  .dn-desc a {
+  .sh-note a,
+  .sh-desc a {
     font-weight: 600;
     color: var(--color-primary);
   }
 
-  .dn-links {
+  .sh-links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3) var(--space-6);
     margin: 0;
   }
 
-  .dn-links a {
+  .sh-links a {
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-primary);
   }
 
-  /* ─── Recent donors ───────────────────────────────────────────────── */
-  .dn-donors {
+  /* ─── Recent sponsors ──────────────────────────────────────────────── */
+  .sh-recent {
     margin-top: clamp(var(--space-12), 6vw, var(--space-20));
   }
 
   /* ─── Responsive ──────────────────────────────────────────────────── */
   @media (max-width: 900px) {
-    .dn-grid {
+    .sh-grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
   @media (max-width: 480px) {
-    .dn-once .btn {
+    .sh-once .btn {
       width: 100%;
       justify-content: center;
     }

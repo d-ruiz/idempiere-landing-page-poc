@@ -1,6 +1,6 @@
 ---
 import Page from '../../layouts/Page.astro';
-import DonateNote from '../../components/DonateNote.astro';
+import SponsorNote from '../../components/SponsorNote.astro';
 import DownloadList from '../../components/DownloadList.astro';
 import { ARCHIVE, DEVELOPMENT, STABLE } from '../../data/releases';
 import { getRepoStats } from '../../lib/github';
@@ -81,11 +81,11 @@ const fileLabel = (label: string) => label.replace(/bits$/, '-bit');
       <li><a class="pg-link" href="https://sourceforge.net/projects/idempiere/files/" target="_blank" rel="noopener noreferrer">All files on SourceForge &rarr;</a></li>
     </ul>
 
-    <DonateNote>
+    <SponsorNote>
       iDempiere costs nothing to download, and it never will. No company
       underwrites it. If it saves your organization license fees, consider
       giving a small part of that back.
-    </DonateNote>
+    </SponsorNote>
   </section>
 </Page>
 

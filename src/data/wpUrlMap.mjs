@@ -55,11 +55,14 @@ export const WP_PAGE_MAP = {
   '/documentation': '/support/docs',
   '/support': '/support/bugs',
 
-  // Donate
-  '/donate': '/donate',
+  // Sponsorship. The project says "sponsor", not "donate" (2026-12-18).
+  // /sponsors and /financial-reports are real pages again, at their old paths.
+  '/donate': '/sponsor',
   // '/short-donate' is a real page (the iDempiere dashboard widget): never redirect it.
-  '/sponsors': '/donate/sponsors',
-  '/financial-reports': '/donate/financial-reports',
+  // Not WordPress paths: where this site had them before the rename. Already
+  // linked from outside, so they keep redirecting.
+  '/donate/sponsors': '/sponsors',
+  '/donate/financial-reports': '/financial-reports',
 
   // Blog
   '/blog': '/blog/',
